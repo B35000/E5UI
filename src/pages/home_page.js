@@ -6151,7 +6151,7 @@ class home_page extends Component {
     async when_coin_object_clicked(item, item_object){
         this.setState({selected_coin_item: item})
         this.set_detail_data()
-        this.add_to_tab(item_object['symbol'], item, 'w', this.props.app_state.loc['1264j']/* 'coins 🪙' */, item_object['image'])
+        this.add_to_tab(item_object['symbol'], item, 'w', this.props.app_state.loc['1264j']/* 'coins 🪙' */, this.props.app_state.coins[item]['image'])
         if(this.props.screensize == 's' && this.state.view_post_bottomsheet == false){
             this.open_view_object_bottomsheet()
         }

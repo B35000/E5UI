@@ -1885,8 +1885,6 @@ class ToneEffectsProcessor {
   }
 }
 
-
-
 class CallRecorder {
   constructor() {
     this.mediaRecorder = null;
@@ -1988,6 +1986,97 @@ class CallRecorder {
       this.mediaRecorder.stop();
     });
   }
+}
+
+const VERT = `#version 300 es
+in vec2 a_pos;
+out vec2 v_uv;
+void main() {
+  v_uv = a_pos * 0.5 + 0.5;
+  v_uv.y = 1.0 - v_uv.y; // flip so image isn't upside down
+  gl_Position = vec4(a_pos, 0.0, 1.0);
+}`;
+
+const FRAG = `#version 300 es
+precision highp float;
+uniform sampler2D u_tex;
+uniform vec3 u_main;
+uniform float u_tol;
+in vec2 v_uv;
+out vec4 outColor;
+
+bool close3(vec3 c, float target) {
+  return all(lessThanEqual(abs(c - vec3(target)), vec3(u_tol)));
+}
+
+void main() {
+  vec4 c = texture(u_tex, v_uv);
+  vec3 rgb = c.rgb * 255.0;
+
+  if (c.a > 0.0 &&
+      (close3(rgb, 179.0) || close3(rgb, 128.0) || close3(rgb, 255.0))) {
+    c.rgb = u_main;
+  }
+  outColor = c;
+}`;
+
+function compile(gl, type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS))
+    throw new Error(gl.getShaderInfoLog(s));
+  return s;
+}
+
+function createRecolorer(width, height) {
+  const canvas = document.createElement('canvas')
+  canvas.width = width;
+  canvas.height = height;
+  // const canvas = new OffscreenCanvas(width, height); // or document.createElement('canvas')
+  const gl = canvas.getContext('webgl2', {
+    premultipliedAlpha: false,
+    preserveDrawingBuffer: true,
+  });
+
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VERT));
+  gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, FRAG));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+
+  // Fullscreen quad
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER,
+    new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'a_pos');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+  const tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+  const uMain = gl.getUniformLocation(prog, 'u_main');
+  const uTol  = gl.getUniformLocation(prog, 'u_tol');
+  gl.uniform1f(uTol, 6.0 / 255.0 * 255.0); // tolerance in 0-255 space (matches shader math)
+
+  return {
+    canvas,
+    run(source, main_rgba) {
+      // source: ImageBitmap, ImageData, canvas, etc.
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+      gl.uniform3f(uMain, main_rgba.r / 255, main_rgba.g / 255, main_rgba.b / 255);
+      gl.viewport(0, 0, width, height);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      return canvas; // draw it, or call transferToImageBitmap()
+    },
+  };
 }
 
 class App extends Component {
@@ -3382,12 +3471,14 @@ class App extends Component {
     }
   }
 
-  set_dogecoin_logo_to_second(){
+  async set_dogecoin_logo_to_second(){
     const clone = structuredClone(this.state.coins);
     clone['DOGE']['image'] = dogecoin2_logo;
     clone['DOGE']['label']['image'] = dogecoin2_logo;
     clone['DOGE']['banner-icon']['image'] = dogecoin2_logo;
     this.setState({coins: clone})
+    await this.wait(700)
+    await this.transform_dogecoin_icon_to_fit_theme()
   }
 
   get_default_addresses(){
@@ -7822,7 +7913,7 @@ class App extends Component {
   get_web3_url_from_e5(e5){
     // console.log('get_web3_url_from_e5', e5)
     var random = this.state.e5s[e5].url
-    // console.log('get_web3_url_from_e5', random)
+    console.log('get_web3_url_from_e5', e5, 'url being used', this.state.e5s[e5].web3[random])
     return this.state.e5s[e5].web3[random]
   }
 
@@ -12136,6 +12227,22 @@ class App extends Component {
     }, (1 * 1000));
   }
 
+  async transform_dogecoin_icon_to_fit_theme(){
+    const theme = this.state.theme['name'];
+    if(theme == this.getLocale()['1417']/* 'light' */ || theme == this.getLocale()['1418']/* 'dark' */ || theme == this.getLocale()['2740']/* midnight */ || theme == this.getLocale()['1593a']/* 'auto' */) return;
+
+    const original_coin_settings = this.get_coin_data()
+    const coin = 'DOGE'
+    const image_to_use = this.state.coins[coin]['label']['image']
+    const recolorer = createRecolorer(400, 400);
+    const updated_image = await this.transform_image_by_theme(image_to_use, theme, recolorer)
+
+    const coin_state_clone = structuredClone(this.state.coins)
+    coin_state_clone[coin]['label']['image'] = updated_image
+    coin_state_clone[coin]['banner-icon']['image'] = updated_image
+    this.setState({coins: coin_state_clone})
+  }
+
   reset_coin_and_token_images = async (theme, previous_theme) => {
     if(theme == this.getLocale()['1417']/* 'light' */ || theme == this.getLocale()['1418']/* 'dark' */ || theme == this.getLocale()['2740']/* midnight */ || theme == this.getLocale()['1593a']/* 'auto' */){
       if(previous_theme == this.getLocale()['1417']/* 'light' */ || previous_theme == this.getLocale()['1418']/* 'dark' */ || previous_theme == this.getLocale()['2740']/* midnight */ || previous_theme == this.getLocale()['1593a']/* 'auto' */) return;
@@ -12180,26 +12287,18 @@ class App extends Component {
       const original_ether_settings = this.get_e5s()
       var ether_state_clone = structuredClone(this.state.e5s)
       var e5s = ether_state_clone['data']
-      
+
+      const state_list = this.state.ether_data
+      const valid_e5s = []
+      state_list.forEach(ether_desc => {
+        if(ether_desc['disabled'] == false) valid_e5s.push(ether_desc['e5'])
+      });
 
       for(var i=0; i<e5s.length; i++){
         var e5 = e5s[i]
-        if(typeof original_ether_settings[e5].ether_image === "string") continue;
+        if(!valid_e5s.includes(e5)) continue;
         this.image_transformation_counter[transformation_id]++;
         await this.update_ether_image(e5, original_ether_settings, theme, transformation_id)
-        // const updated_image = this.existing_image_data[theme][e5] == null ? await this.transform_image_by_theme(original_ether_settings[e5].ether_image, theme) : this.existing_image_data[theme][e5]
-
-        // if(this.existing_image_data[theme][e5] == null){
-        //   this.existing_image_data[theme][e5] = updated_image
-        //   should_update_storage = true
-        // }
-
-        // if(this.state.theme['name'] != theme && i > 7 && should_update_storage == true){
-        //   return;
-        // }
-        
-        // ether_state_clone[e5].ether_image = updated_image
-        // this.setState({e5s: ether_state_clone})
       }
 
       const original_coin_settings = this.get_coin_data()
@@ -12209,28 +12308,6 @@ class App extends Component {
         var coin = coin_keys[j]
         this.image_transformation_counter[transformation_id]++;
         await this.update_coin_image(coin, original_coin_settings, theme, transformation_id)
-        // var image_to_use = original_coin_settings[coin]['label']['image']
-        // if(coin == 'ALGO'){
-        //   image_to_use = algorand2_logo
-        // }
-        // else if(coin == 'SOL'){
-        //   image_to_use = solana2_logo
-        // }
-  
-        // const updated_image = this.existing_image_data[theme][coin] == null ? await this.transform_image_by_theme(image_to_use, theme) : this.existing_image_data[theme][coin]
-
-        // if(this.existing_image_data[theme][coin] == null){
-        //   this.existing_image_data[theme][coin] = updated_image
-        //   should_update_storage = true
-        // }
-
-        // if(this.state.theme['name'] != theme && j > 7 && should_update_storage == true){
-        //   return;
-        // }
-
-        // coin_state_clone[coin]['label']['image'] = updated_image
-        // coin_state_clone[coin]['banner-icon']['image'] = updated_image
-        // this.setState({coins: coin_state_clone})
       }
       
       while (this.image_transformation_counter[transformation_id] > 0) {
@@ -12257,7 +12334,10 @@ class App extends Component {
       image_to_use = solana2_logo
     }
 
-    const updated_image = this.existing_image_data[transformation_id][theme][coin] == null ? await this.transform_image_by_theme(image_to_use, theme) : this.existing_image_data[transformation_id][theme][coin]
+    const recolorer = createRecolorer(400, 400);
+    const updated_image = this.existing_image_data[transformation_id][theme][coin] == null ? 
+    await this.transform_image_by_theme(image_to_use, theme, recolorer) : 
+    this.existing_image_data[transformation_id][theme][coin]
 
     if(this.existing_image_data[transformation_id][theme][coin] == null){
       this.existing_image_data[transformation_id][theme][coin] = updated_image
@@ -12272,7 +12352,11 @@ class App extends Component {
   }
 
   update_ether_image = async (e5, original_ether_settings, theme, transformation_id) => {
-    const updated_image = this.existing_image_data[transformation_id][theme][e5] == null ? await this.transform_image_by_theme(original_ether_settings[e5].ether_image, theme) : this.existing_image_data[transformation_id][theme][e5]
+    const recolorer = createRecolorer(400, 400);
+
+    const updated_image = this.existing_image_data[transformation_id][theme][e5] == null ? 
+    await this.transform_image_by_theme(original_ether_settings[e5].ether_image, theme, recolorer) : 
+    this.existing_image_data[transformation_id][theme][e5]
 
     if(this.existing_image_data[transformation_id][theme][e5] == null){
       this.existing_image_data[transformation_id][theme][e5] = updated_image
@@ -12325,7 +12409,7 @@ class App extends Component {
     return obj
   }
 
-  transform_image_by_theme = (image_url, theme) => {
+  transform_image_by_theme = (image_url, theme, recolorer) => {
     const theme_data = this.get_theme_data(theme)
     const main_rgba = this.hexToRgba(theme_data['primary_text_color'])
     const darker_rgba = this.hexToRgba(theme_data['secondary_text_color'])
@@ -12335,17 +12419,25 @@ class App extends Component {
       const maxWidth = 400 
   
       img.onload = async () => {
-        const canvas = document.createElement('canvas');
-        canvas.width = maxWidth;
-        canvas.height = maxWidth;
-  
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        const imageData = ctx.getImageData(0, 0, maxWidth, maxWidth);
-        const updated_image_data = await this.transform_image(imageData, main_rgba);
-        ctx.putImageData(updated_image_data, 0, 0);
-        var return_blob = canvas.toDataURL("image/jpeg", 1.0);
-        resolve(return_blob);
+        try{  
+          const canvas = document.createElement('canvas');
+          canvas.width = maxWidth;
+          canvas.height = maxWidth;
+          const ctx = canvas.getContext('2d');
+          // ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          // const imageData = ctx.getImageData(0, 0, maxWidth, maxWidth);
+          // const updated_image_data = await this.transform_image(imageData, main_rgba);
+          // ctx.putImageData(updated_image_data, 0, 0);
+          // var return_blob = canvas.toDataURL("image/jpeg", 1.0);
+          // resolve(return_blob);
+          ctx.drawImage(img, 0, 0, maxWidth, maxWidth);
+          const glCanvas = recolorer.run(canvas, main_rgba);
+          resolve(glCanvas.toDataURL("image/png", 1.0));
+        }
+        catch(err){
+          console.error('transform_image_by_theme failed:', err);
+          reject(err);
+        }
       };
   
       img.src = image_url;
@@ -35494,6 +35586,8 @@ class App extends Component {
     let loaded = 0;
     const load_root_config_function = async () => {
       await this.load_root_config()
+      await this.wait(700)
+      await this.check_and_set_default_rpc()
       console.log('load_e5_data2', 'loaded root config')
       this.inc_synch_progress()
       await this.wait(500)
@@ -35504,8 +35598,14 @@ class App extends Component {
       await this.load_coin_and_externals_data()
       console.log('load_e5_data2', 'loaded coin and externals data')
       this.inc_synch_progress()
+      await this.wait(600)
+
+      await this.load_coin_and_ether_coin_prices()
+      console.log('load_e5_data2', 'loaded coin and ether coin prices')
+      this.inc_synch_progress()
       await this.wait(500)
-      loaded++;
+
+      // loaded++;
     }
 
     const set_sunrise_sunset_times_function = async () => {
@@ -35528,14 +35628,6 @@ class App extends Component {
       await this.wait(500)
       loaded++;
     }
-
-    const load_coin_prices = async () => {
-      await this.load_coin_and_ether_coin_prices()
-      console.log('load_e5_data2', 'loaded coin and ether coin prices')
-      this.inc_synch_progress()
-      await this.wait(500)
-      loaded++;
-    }
     
 
     load_root_config_function();
@@ -35545,13 +35637,11 @@ class App extends Component {
     set_sunrise_sunset_times_function();
     await this.wait(1000)
     check_if_beacon_node_is_online_function();
-    await this.wait(70)
-    load_coin_prices();
     
 
     await new Promise(resolve => {
       const checkReady = () => {
-        if (loaded == 5) {
+        if (loaded == 3) {
           resolve();
         } else {
           setTimeout(checkReady, 100);
@@ -35561,12 +35651,6 @@ class App extends Component {
     });
 
 
-    // await this.load_root_config()
-    // console.log('load_e5_data', 'loaded root config')
-    // await this.wait(500)
-    // await this.load_coin_and_externals_data()
-    // console.log('load_e5_data', 'loaded coin and externals data')
-    // await this.wait(500)
     if(this.is_allowed_in_e5()){
       this.enableConsole()
       if(this.state.device_country == null || this.state.device_city == null){
@@ -35594,16 +35678,18 @@ class App extends Component {
     await this.check_and_set_default_rpc()
     console.log('load_e5_data2', 'set default rpc')
     this.inc_synch_progress()
-    await this.wait(500)
+    await this.wait(800)
 
     await this.update_nitro_privacy_signature(false)
     console.log('load_e5_data2', 'updated nitro privacy signature')
     this.inc_synch_progress()
-    await this.wait(500)
+    await this.wait(800)
 
     let loaded = 0;
     const load_root_config_function = async () => {
       await this.load_root_config()
+      await this.wait(700)
+      await this.check_and_set_default_rpc()
       console.log('load_e5_data2', 'loaded root config')
       this.inc_synch_progress()
       await this.wait(500)
@@ -35614,8 +35700,14 @@ class App extends Component {
       await this.load_coin_and_externals_data()
       console.log('load_e5_data2', 'loaded coin and externals data')
       this.inc_synch_progress()
+      await this.wait(600)
+
+      await this.load_coin_and_ether_coin_prices()
+      console.log('load_e5_data2', 'loaded coin and ether coin prices')
+      this.inc_synch_progress()
       await this.wait(500)
-      loaded++;
+
+      // loaded++;
     }
 
     const set_sunrise_sunset_times_function = async () => {
@@ -35632,17 +35724,10 @@ class App extends Component {
 
     const check_if_beacon_node_is_online_function = async () => {
       if(this.state.manual_beacon_node_disabled == 'e'){
+        console.log('load_e5_data2', 'loading manual beacon node...')
         await this.check_if_beacon_node_is_online()
       }
       console.log('load_e5_data2', 'manual beacon node loaded')
-      await this.wait(500)
-      loaded++;
-    }
-
-    const load_coin_prices = async () => {
-      await this.load_coin_and_ether_coin_prices()
-      console.log('load_e5_data2', 'loaded coin and ether coin prices')
-      this.inc_synch_progress()
       await this.wait(500)
       loaded++;
     }
@@ -35655,12 +35740,10 @@ class App extends Component {
     set_sunrise_sunset_times_function();
     await this.wait(1000)
     check_if_beacon_node_is_online_function();
-    await this.wait(70)
-    load_coin_prices();
 
     await new Promise(resolve => {
       const checkReady = () => {
-        if (loaded == 5) {
+        if (loaded == 3) {
           resolve();
         } else {
           setTimeout(checkReady, 100);
@@ -35845,8 +35928,8 @@ class App extends Component {
     console.log('check_and_set_default_rpc', 'blockNumber', blockNumber)
     if(blockNumber == null || blockNumber == 0){
       const clone = structuredClone(this.state.e5s)
-      clone[e5].url ++
-      if(e5 == 'E25') clone['E35'].url ++;
+      clone[e5].url ++;
+      if(e5 == 'E25') clone['E35'].url = clone[e5].url;
       if(clone[e5].url < clone[e5].web3.length){
         this.setState({e5s: clone})
         await this.wait(1500)
@@ -35863,7 +35946,7 @@ class App extends Component {
     }
   }
 
-  load_coin_and_externals_data = async () => {
+  load_coin_and_externals_data = async (count=0) => {
     const cached_load_coin_and_externals_data = (await this.get_cache_data_in_local_forage('load_coin_and_externals_data')) || {};
     console.log('load_coin_and_externals_data', 'cached_load_coin_and_externals_data', cached_load_coin_and_externals_data)
     const cached_time = (cached_load_coin_and_externals_data['time'] || 0) > Date.now() - (1000*60*60)
@@ -35897,7 +35980,12 @@ class App extends Component {
       const response = await fetch(request);
       // console.log('load_coin_and_externals_data', 'response', response)
       if (!response.ok) {
-        throw new Error(`Failed to retrieve data. Status: ${response}`);
+        if(count == 0){
+          await this.wait(3000);
+          return this.load_coin_and_externals_data(count+1);
+        }else{
+          throw new Error(`Failed to retrieve data. Status: ${response}`);
+        }
       }
       const data = await response.text();
       // console.log('load_coin_and_externals_data', 'data', data)
@@ -40059,13 +40147,13 @@ class App extends Component {
         const allowed_countries = root_data.data['allowed_countries']
         const logo_title = this.get_selected_item(root_data.get_logo_title_tags_object, 'e')
         const selected_dark_emblem_country = root_data.selected_dark_emblem_country
-        const get_theme_stage_tags_object = this.get_selected_item(root_data.get_theme_stage_tags_object, 'e')
+        const get_theme_stage_tags_object = this.get_selected_item(root_data.get_theme_stage_tags_object, 'e') /* 'all-available' */
         const get_content_channeling_tags_object = this.get_selected_item(root_data.get_content_channeling_tags_object, 'e')
         var beacon_chain_url = `${process.env.REACT_APP_BEACON_NITRO_NODE_BASE_URL}`; /* root_data.data['beacon_chain_url']; */
         console.log('load_root_config', 'resetting beacon chain url to', beacon_chain_url)
         // beacon_chain_url = 'http://localhost:4000';
         const e5_ether_override = root_data.get_ether_e5_softwrite_object == null ? 'e' : this.get_selected_item(root_data.get_ether_e5_softwrite_object, 'e');
-        const e5s = e5_ether_override == 'e' ? this.update_e5_images(structuredClone(this.state.e5s)) : this.update_e5_images(root_data.data['e5s'])
+        const e5s = e5_ether_override == 'e' || true ? this.update_e5_images(structuredClone(this.state.e5s)) : this.update_e5_images(root_data.data['e5s'])
 
         if(this.my_active_e5s != null){
           var final_e5_list = []
@@ -40080,7 +40168,7 @@ class App extends Component {
           e5s['data'] = final_e5_list
         }
 
-        const ether_data = e5_ether_override == 'e' ? this.get_ether_data() : root_data.data['ether_data']
+        const ether_data = e5_ether_override == 'e' || true ? this.get_ether_data() : root_data.data['ether_data']
         const all_locales = root_data.data['all_locales']
         const dialer_addresses = root_data.data['dialer_addresses']
         const theme_images = root_data.data['theme_images']
@@ -40147,7 +40235,7 @@ class App extends Component {
           get_content_channeling_tags_object: get_content_channeling_tags_object, 
           beacon_chain_url: beacon_chain_url, 
           e5s: e5s,
-          original_e5s_data: e5s,
+          original_e5s_data: this.state.e5s,
           ether_data: ether_data, 
           dialer_addresses: dialer_addresses, 
           theme_images: theme_images, 
