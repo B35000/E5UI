@@ -1,6 +1,6 @@
 /* eslint-disable no-undef */
 /* eslint-disable no-restricted-globals */
-const version = '11.23(beta)';
+const version = '11.24(beta)';
 self.addEventListener('push', event => {
   const data = event.data.json();
   const get_language = () => {
