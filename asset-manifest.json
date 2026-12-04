@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.d564296a.css",
-    "main.js": "/static/js/main.8ba2416e.js",
+    "main.js": "/static/js/main.217e8646.js",
     "static/js/54.cad70c9d.chunk.js": "/static/js/54.cad70c9d.chunk.js",
     "static/js/420.c1eea049.chunk.js": "/static/js/420.c1eea049.chunk.js",
     "static/js/774.b4432299.chunk.js": "/static/js/774.b4432299.chunk.js",
@@ -18,12 +18,17 @@
     "static/js/363.4c86528a.chunk.js": "/static/js/363.4c86528a.chunk.js",
     "static/js/38.734eb9b5.chunk.js": "/static/js/38.734eb9b5.chunk.js",
     "module.wasm": "/05ee3df54a195ec8138b.module.wasm",
+    "static/media/custom_background2_dark.png": "/static/media/custom_background2_dark.fc716cd09cf47de437b5.png",
+    "static/media/custom_background3_dark.png": "/static/media/custom_background3_dark.71021f808b538acdccfe.png",
+    "static/media/custom_background3.png": "/static/media/custom_background3.4d74d3894e1141ffea5a.png",
     "static/media/default_page_background_orange_dark.png": "/static/media/default_page_background_orange_dark.2482a839fc59e6e20f5f.png",
     "static/media/default_page_background_pink_dark.png": "/static/media/default_page_background_pink_dark.99d21f7feb711104ad78.png",
     "static/media/default_page_background_yellow_dark.png": "/static/media/default_page_background_yellow_dark.593f2f4bb577d7526773.png",
     "static/media/default_page_background_green_dark.png": "/static/media/default_page_background_green_dark.9d1b173bdebd3786976e.png",
     "static/media/default_page_background_red_dark.png": "/static/media/default_page_background_red_dark.b197560d762ca78f2715.png",
+    "static/media/custom_background2.png": "/static/media/custom_background2.399b49a09a852c259ee8.png",
     "static/media/default_page_background_blue_dark.png": "/static/media/default_page_background_blue_dark.0f5b138b8fea846044dd.png",
+    "static/media/custom_background_dark.png": "/static/media/custom_background_dark.365e44436c03109c6609.png",
     "static/media/tutorial_image_add_transaction.png": "/static/media/tutorial_image_add_transaction.03807c09aa76f9a3aa0f.png",
     "static/media/End25.png": "/static/media/End25.f8e47801dcd7bcaff28a.png",
     "static/media/default_page_background_dark.png": "/static/media/default_page_background_dark.fa58dfbba548968665a5.png",
@@ -35,6 +40,7 @@
     "static/media/stack_icon_pink.png": "/static/media/stack_icon_pink.7c804fb6e47e4ca37646.png",
     "static/media/stack_icon_orange.png": "/static/media/stack_icon_orange.32ff875507e154f7e841.png",
     "static/media/tutorial_image_new_object.png": "/static/media/tutorial_image_new_object.de8482ef0f90a43d475a.png",
+    "static/media/custom_background.png": "/static/media/custom_background.65ee952746168777a4db.png",
     "static/media/stack_icon_darkyellow.png": "/static/media/stack_icon_darkyellow.e79d8d3452460e733084.png",
     "static/media/stack_icon_darkblue.png": "/static/media/stack_icon_darkblue.bdc8eaf39610a4669947.png",
     "static/media/explore_icon_pink.png": "/static/media/explore_icon_pink.b2c7fd61858a73df0864.png",
@@ -430,6 +436,6 @@
   },
   "entrypoints": [
     "static/css/main.d564296a.css",
-    "static/js/main.8ba2416e.js"
+    "static/js/main.217e8646.js"
   ]
 }
