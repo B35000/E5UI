@@ -265,7 +265,7 @@ class HomepageSideBar extends Component {
         
         const me = this;
         const filtered_events = all_events.filter((event) => {
-            return (types.includes(event['event_type'])  || types.length == 0) && (parseInt(event['time']) >= me.props.app_state.last_notification_view_time['?'] / 1000) && (event['sender'] != this.props.app_state.user_account_id[event['e5']])
+            return (types.includes(event['event_type'])  || types.length == 0) && (parseInt(event['time']) >= me.props.app_state.last_notification_view_time['?'] / 1000) && (event['sender'] != this.props.app_state.user_account_id[event['e5']] && event['time'] > (Date.now()/1000) - (60*60*24*7*13))
         });
 
         return this.sortByAttributeDescending(filtered_events, 'time')
@@ -300,7 +300,7 @@ class HomepageSideBar extends Component {
         
         const me = this;
         const filtered_events = all_events.filter((event) => {
-            return (types.includes(event['event_type'])  || types.length == 0) && (parseInt(event['time']) >= me.props.app_state.last_notification_view_time['e'] / 1000) && (event['sender'] != this.props.app_state.user_account_id[event['e5']])
+            return (types.includes(event['event_type'])  || types.length == 0) && (parseInt(event['time']) >= me.props.app_state.last_notification_view_time['e'] / 1000) && (event['sender'] != this.props.app_state.user_account_id[event['e5']] && event['time'] > (Date.now()/1000) - (60*60*24*7*13))
         });
 
         return this.sortByAttributeDescending(filtered_events, 'time')
@@ -320,7 +320,7 @@ class HomepageSideBar extends Component {
         
         const me = this;
         const filtered_events = all_events.filter((event) => {
-            return (types.includes(event['event_type'])  || types.length == 0)  && (parseInt(event['time']) >= me.props.app_state.last_notification_view_time['w'] / 1000) && (event['sender'] != this.props.app_state.user_account_id[event['e5']])
+            return (types.includes(event['event_type'])  || types.length == 0)  && (parseInt(event['time']) >= me.props.app_state.last_notification_view_time['w'] / 1000) && (event['sender'] != this.props.app_state.user_account_id[event['e5']] && event['time'] > (Date.now()/1000) - (60*60*24*7*13))
         });
 
         return this.sortByAttributeDescending(filtered_events, 'time')
@@ -1856,6 +1856,8 @@ class HomepageSideBar extends Component {
             const start_time2 = nitro_graphs_data['average'] != null ? nitro_graphs_data['average']['chart_starting_time'] : null
             amount = nitro_graphs_data['event_count'] != null ? nitro_graphs_data['event_count'] : 
             events.length
+
+            if(amount == 0) return;
             return(
                 <div>
                     {this.render_detail_item('3', {'title':this.props.app_state.loc['2317']/* 'Data Throughput' */, 'details':this.props.app_state.loc['2318']/* `Chart containing the data throughput over time.` */, 'size':'l'})}

@@ -1429,7 +1429,7 @@ class home_page extends Component {
 
         const me = this;
         const filtered_events = all_events.filter((event) => {
-            return (types.includes(event['event_type']) || types.length == 0) && (parseInt(event['time']) >= me.props.app_state.last_notification_view_time['?'] / 1000) && (event['sender'] != this.props.app_state.user_account_id[event['e5']])
+            return (types.includes(event['event_type']) || types.length == 0) && (parseInt(event['time']) >= me.props.app_state.last_notification_view_time['?'] / 1000) && (event['sender'] != this.props.app_state.user_account_id[event['e5']] && event['time'] > (Date.now()/1000) - (60*60*24*7*13))
         });
 
         return this.sortByAttributeDescending(filtered_events, 'time')
@@ -1464,7 +1464,7 @@ class home_page extends Component {
 
         const me = this
         const filtered_events = all_events.filter((event) => {
-            return (types.includes(event['event_type'])  || types.length == 0)  && (parseInt(event['time']) >= me.props.app_state.last_notification_view_time['e'] / 1000) && (event['sender'] != this.props.app_state.user_account_id[event['e5']])
+            return (types.includes(event['event_type'])  || types.length == 0)  && (parseInt(event['time']) >= me.props.app_state.last_notification_view_time['e'] / 1000) && (event['sender'] != this.props.app_state.user_account_id[event['e5']] && event['time'] > (Date.now()/1000) - (60*60*24*7*13))
         });
 
         return this.sortByAttributeDescending(filtered_events, 'time')
@@ -1483,7 +1483,7 @@ class home_page extends Component {
         const all_events = token.concat(bill_request, signature, ether_coin_request, ether_coin_receipt, mempool_notification, quick_itransfer)
         const me = this;
         const filtered_events = all_events.filter((event) => {
-            return (types.includes(event['event_type']) || types.length == 0) && (parseInt(event['time']) >= me.props.app_state.last_notification_view_time['w'] / 1000) && (event['sender'] != this.props.app_state.user_account_id[event['e5']])
+            return (types.includes(event['event_type']) || types.length == 0) && (parseInt(event['time']) >= me.props.app_state.last_notification_view_time['w'] / 1000) && (event['sender'] != this.props.app_state.user_account_id[event['e5']] && event['time'] > (Date.now()/1000) - (60*60*24*7*13))
         });
 
         return this.sortByAttributeDescending(filtered_events, 'time')

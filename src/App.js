@@ -372,6 +372,13 @@ import default_page_background_blue from './assets/default_page_background_blue_
 import default_page_background_pink from './assets/default_page_background_pink_dark.png'
 import default_page_background_orange from './assets/default_page_background_orange_dark.png'
 
+import custom_background from './assets/custom_background.png'
+import custom_background2 from './assets/custom_background2.png'
+import custom_background3 from './assets/custom_background3.png'
+import custom_background_dark from './assets/custom_background_dark.png'
+import custom_background2_dark from './assets/custom_background2_dark.png'
+import custom_background3_dark from './assets/custom_background3_dark.png'
+
 // import  from './assets/'
 // import  from './assets/'
 // import  from './assets/'
@@ -2103,7 +2110,7 @@ class App extends Component {
     account:null, size:'s', height: window.innerHeight, width: window.innerWidth, beacon_node_enabled:false, country_data:this.get_country_data(),
 
     theme: this.get_theme_data(this.getLocale()['1593a']/* 'auto' */), storage_option:this.getLocale()['1593cw']/* 'nitro 🛰️' *//* infura, arweave */,
-    details_orientation: this.getLocale()['1419']/* 'right' */, refresh_speed:this.getLocale()['1421']/* 'sluggish' */, masked_content:'e', content_channeling:this.getLocale()['1233']/* 'international' */, device_language:this.get_language(), section_tags_setting:this.getLocale()['1202']/* 'all' */, visible_tabs:'e', storage_permissions: 'e', stack_optimizer: 'e'/* this.getLocale()['1428'] *//* 'enabled' */, homepage_tags_position:this.getLocale()['1593k']/* 'top' */, font:'Sans-serif', auto_skip_nsfw_warning:'e', graph_type:1/* splineArea */, remember_account:'e', hide_pip:'e', preferred_currency:this.getLocale()['1593ef']/* 'USD' */, minified_content:'e', auto_run:'e', explore_display_type:this.getLocale()['1593gv']/* 'default' */, audiplayer_position:this.getLocale()['1593gz']/* 'bottom-right' */, rating_denomination: this.getLocale()['1593hj']/* 'percentage' */, disable_moderation:'e', link_handler:'e', show_floating_close_button:'e', floating_close_button_position:this.getLocale()['1593jt']/* 'left' */, page_background_setting:'e', message_comment_fulfilment:this.getLocale()['1593cw']/* 'nitro 🛰️' */, rounded_edges:this.getLocale()['1593li']/* sharp */, notifications_permissions:'e', locked_wallet:'e', preserve_state: this.getLocale()['1593mk']/* 'only-necessary' */, minimalist_mode:'e',
+    details_orientation: this.getLocale()['1419']/* 'right' */, refresh_speed:this.getLocale()['1421']/* 'sluggish' */, masked_content:'e', content_channeling:this.getLocale()['1233']/* 'international' */, device_language:this.get_language(), section_tags_setting:this.getLocale()['1202']/* 'all' */, visible_tabs:'e', storage_permissions: 'e', stack_optimizer: 'e'/* this.getLocale()['1428'] *//* 'enabled' */, homepage_tags_position:this.getLocale()['1593k']/* 'top' */, font:'Sans-serif', auto_skip_nsfw_warning:'e', graph_type:1/* splineArea */, remember_account:'e', hide_pip:'e', preferred_currency:this.getLocale()['1593ef']/* 'USD' */, minified_content:'e', auto_run:'e', explore_display_type:this.getLocale()['1593gv']/* 'default' */, audiplayer_position:this.getLocale()['1593gz']/* 'bottom-right' */, rating_denomination: this.getLocale()['1593hj']/* 'percentage' */, disable_moderation:'e', link_handler:'e', show_floating_close_button:'e', floating_close_button_position:this.getLocale()['1593jt']/* 'left' */, page_background_setting:'e', message_comment_fulfilment:this.getLocale()['1593cw']/* 'nitro 🛰️' */, rounded_edges:this.getLocale()['1593li']/* sharp */, notifications_permissions:'e', locked_wallet:'e', preserve_state: this.getLocale()['1593mk']/* 'only-necessary' */, minimalist_mode:'e', background_pattern:-1,
 
     new_object_target: '0', edit_object_target:'0',
     account_balance:{}, stack_items:[],
@@ -3516,7 +3523,10 @@ class App extends Component {
       '0xb41ddb764ae6e1ba964768e855f9e19f13d98eaebc04a463fdb8205bdf63f0e0',
       'Hbo45L26rrK4RyvejanPmGQ95h7bsp3XBYBKjPHmtC19',
       'f1jobvrpnwagat2p3qwthuvmswn7alla7gq7vkjgy',
-      'erd1jx808y7j4k0c922yzlggnv0lkt7un4xr9r90utsz5xhrfqu4ymkqxuuum0'
+      'erd1jx808y7j4k0c922yzlggnv0lkt7un4xr9r90utsz5xhrfqu4ymkqxuuum0',
+      'bc1ql9xjk5t2zfzdulgq58spw3z2fyhq88ss40a6pf',
+      'ltc1q3k4qhmgm8hyeqgvx7ncuwl5ttkjfarkr8zcqfn',
+      'bitcoincash:qpjxmcpmackpd086vuyxhkdmn6c5sr943s0gcwuj8h'
     ]
     return default_addresses
   }
@@ -5994,6 +6004,7 @@ class App extends Component {
       broadcast_config: this.state.broadcast_config,
 
       minimalist_mode: this.state.minimalist_mode,
+      background_pattern: this.state.background_pattern,
     }
   }
 
@@ -6271,6 +6282,7 @@ class App extends Component {
       var broadcast_config = state.broadcast_config || this.state.broadcast_config
 
       var minimalist_mode = state.minimalist_mode || this.state.minimalist_mode
+      var background_pattern = state.background_pattern || this.state.background_pattern
 
       this.setState({
         theme: theme,
@@ -6372,7 +6384,8 @@ class App extends Component {
         password_tries: password_tries,
         content_language: content_language,
         broadcast_config: broadcast_config,
-        minimalist_mode: minimalist_mode
+        minimalist_mode: minimalist_mode,
+        background_pattern: background_pattern,
       })
       var me = this;
       setTimeout(function() {
@@ -7913,7 +7926,7 @@ class App extends Component {
   get_web3_url_from_e5(e5){
     // console.log('get_web3_url_from_e5', e5)
     var random = this.state.e5s[e5].url
-    console.log('get_web3_url_from_e5', e5, 'url being used', this.state.e5s[e5].web3[random])
+    // console.log('get_web3_url_from_e5', e5, 'url being used', this.state.e5s[e5].web3[random])
     return this.state.e5s[e5].web3[random]
   }
 
@@ -8050,6 +8063,7 @@ class App extends Component {
         'backgrounds':[],
         'page_background':default_page_background,
         'puzzle_background':puzzle_background,
+        'custom_page_backgrounds':[custom_background, custom_background2, custom_background3]
       }
     }
     else if(theme == this.getLocale()['1418']/* 'dark' */){
@@ -8098,6 +8112,7 @@ class App extends Component {
         'backgrounds':[],
         'page_background':default_page_background_dark_grey,
         'puzzle_background':puzzle_background_dark_grey,
+        'custom_page_backgrounds':[custom_background_dark, custom_background2_dark, custom_background3_dark]
       }
     }
     else if(theme == this.getLocale()['2740']/* midnight */){
@@ -8145,6 +8160,7 @@ class App extends Component {
         'backgrounds':[],
         'page_background':default_page_background_dark,
         'puzzle_background':puzzle_background_dark,
+        'custom_page_backgrounds':[custom_background_dark, custom_background2_dark, custom_background3_dark]
       }
     }
 
@@ -8197,6 +8213,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkgreen4.jpg', 
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkgreen5.jpg'],
         'page_background':default_page_background_green,
+        'custom_page_backgrounds':[],
       }
     }
     if(theme == this.getLocale()['3056']/* 'light-green' */){
@@ -8246,6 +8263,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightgreen4.jpg', 
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightgreen5.jpg'],
         'page_background':default_page_background_green,
+        'custom_page_backgrounds':[],
       }
     }
 
@@ -8298,6 +8316,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkred4.jpg', 
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkred5.jpg'],
         'page_background':default_page_background_red,
+        'custom_page_backgrounds':[],
       }
     }
     if(theme == this.getLocale()['3058']/* 'light-red' */){
@@ -8347,6 +8366,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightred4.jpg', 
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightred5.jpg'],
         'page_background':default_page_background_red,
+        'custom_page_backgrounds':[],
       }
     }
 
@@ -8400,6 +8420,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkblue4.jpg', 
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkblue5.jpg'],
         'page_background':default_page_background_blue,
+        'custom_page_backgrounds':[],
       }
     }
     if(theme == this.getLocale()['3060']/* 'light-blue' */){
@@ -8450,6 +8471,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightblue4.jpg', 
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightblue5.jpg'],
         'page_background':default_page_background_blue,
+        'custom_page_backgrounds':[],
       }
     }
 
@@ -8503,6 +8525,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkyellow4.jpg', 
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkyellow5.jpg'],
         'page_background':default_page_background_yellow,
+        'custom_page_backgrounds':[],
       }
     }
     if(theme == this.getLocale()['3062']/* 'light-yellow' */){
@@ -8552,6 +8575,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightyellow4.jpg', 
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightyellow5.jpg'],
         'page_background':default_page_background_yellow,
+        'custom_page_backgrounds':[],
       }
     }
 
@@ -8604,6 +8628,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkpink4.jpg', 
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkpink5.jpg'],
         'page_background':default_page_background_pink,
+        'custom_page_backgrounds':[],
       }
     }
     if(theme == this.getLocale()['3064']/* 'light-pink' */){
@@ -8653,6 +8678,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightpink4.jpg', 
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightpink5.jpg'],
         'page_background':default_page_background_pink,
+        'custom_page_backgrounds':[],
       }
     }
 
@@ -8705,6 +8731,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkorange4.jpg', 
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkorange5.jpg'],
         'page_background':default_page_background_orange,
+        'custom_page_backgrounds':[],
       }
     }
     if(theme == this.getLocale()['3066']/* 'light-orange' */){
@@ -8754,6 +8781,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightorange4.jpg', 
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightorange5.jpg'],
         'page_background':default_page_background_orange,
+        'custom_page_backgrounds':[],
       }
     }
 
@@ -9917,8 +9945,14 @@ class App extends Component {
       return;
     }
     if(this.is_allowed_in_e5()){
-      return this.state.theme['page_background']
-    }else{
+      const default_background =  this.state.theme['page_background']
+      const theme_backgrounds = this.state.theme['custom_page_backgrounds']
+      if(this.state.background_pattern != -1 && theme_backgrounds.length > 0){
+        return theme_backgrounds[this.state.background_pattern]
+      }
+      return default_background
+    }
+    else{
       return this.state.theme['puzzle_background']
     }
   }
@@ -10757,48 +10791,93 @@ class App extends Component {
 
   create_and_broadcast_bitcoin_transaction = async (item, fee, transfer_amount, recipient_address, sender_address, data, for_swap=false, memo=null) => {
     var seed = this.state.final_seed
-    const path = "m/44'/0'/0'/0/0" // bitcoin mainnet
-    const network = bitcoin.networks.bitcoin;
-    var wallet = await this.get_bitcoin_wallet(seed, network, path)
+    // const path = "m/44'/0'/0'/0/0" // bitcoin mainnet
+    // const network = bitcoin.networks.bitcoin;
+    var wallet = await this.get_bitcoin_wallet(seed, 'bitcoin')
     const utxos = data['utxos']
+    const network = utxolib.networks.bitcoin;
 
-    const txb = new bitcoin.TransactionBuilder(network);
-    var input = 0;
+    const keyPair = utxolib.ECPair.fromWIF(wallet.privateKey, network);
+    const senderScript = utxolib.address.toOutputScript(wallet.address, network);
+
+    const amount = parseInt(transfer_amount.toString())
+    const receiver = recipient_address
+
+    const selected = [];
+    let totalIn = 0;
     var input_count = 0
+    for (const utxo of utxos['unspent_outputs']) {
+      selected.push(utxo);
+      input_count++
+      totalIn += utxo.value;
+      if (totalIn >= amount + fee) break;
+    }
+    var size = this.get_tx_size(selected.length, 2)
+    const change = totalIn - amount - fee;
 
-    for (let utx of utxos['unspent_outputs']) {
-      txb.addInput(utx['tx_hash_big_endian'], utx['tx_output_n']);
-      input_count++;
-      input += utx['value'];
-      if (input >= transfer_amount) break;
+    const psbt = utxolib.bitgo.createPsbtForNetwork({ network });
+    selected.forEach((utxo) => {
+      psbt.addInput({
+        hash: utxo['tx_hash_big_endian'],
+        index: utxo['tx_output_n'],
+        witnessUtxo: { script: senderScript, value: utxo['value'] },
+      });
+    });
+
+    psbt.addOutput({ script: utxolib.address.toOutputScript(receiver, network), value: amount });
+    if (change > 546) {
+      psbt.addOutput({ script: senderScript, value: change });
     }
 
-    const change = input - (transfer_amount + fee);
-    var size = this.get_tx_size(input_count, 2)
+    selected.forEach((_, i) => psbt.signInput(i, keyPair));
+    psbt.validateSignaturesOfAllInputs();
+    psbt.finalizeAllInputs();
+    const raw = psbt.extractTransaction().toHex();
 
-    /* recipient output */
-    const scriptPubKey = bitcoin.address.toOutputScript(recipient_address, network)
-    txb.addOutput(scriptPubKey, transfer_amount)
 
-    /* my change output */
-    if(change > 0){
-      const changeScript = bitcoin.address.toOutputScript(sender_address, network);
-      txb.addOutput(changeScript, change);
-    }
 
-    if(memo != null){
-      const memoBuffer = Buffer.from(memo, 'utf8');
-      const memoScript = bitcoin.script.compile([ bitcoin.opcodes.OP_RETURN, memoBuffer ]);
-      txb.addOutput(memoScript, 0);
-      size = this.get_tx_size(input_count, 3)
-    }
 
-    /* signature stuff */
-    const key = bitcoin.ECPair.fromWIF(wallet.privateKey, network);
-    for (let i = 0; i < input_count; i++) {
-      txb.sign(i, key);
-    }
-    const raw = txb.build().toHex();
+    // const txb = new bitcoin.TransactionBuilder(network);
+    // var input = 0;
+    // var input_count = 0
+
+    // for (let utx of utxos['unspent_outputs']) {
+    //   txb.addInput(utx['tx_hash_big_endian'], utx['tx_output_n']);
+    //   input_count++;
+    //   input += utx['value'];
+    //   if (input >= transfer_amount) break;
+    // }
+
+    // const change = input - (transfer_amount + fee);
+    // var size = this.get_tx_size(input_count, 2)
+
+    // /* recipient output */
+    // const scriptPubKey = bitcoin.address.toOutputScript(recipient_address, network)
+    // txb.addOutput(scriptPubKey, transfer_amount)
+
+    // /* my change output */
+    // if(change > 0){
+    //   const changeScript = bitcoin.address.toOutputScript(sender_address, network);
+    //   txb.addOutput(changeScript, change);
+    // }
+
+    // if(memo != null){
+    //   const memoBuffer = Buffer.from(memo, 'utf8');
+    //   const memoScript = bitcoin.script.compile([ bitcoin.opcodes.OP_RETURN, memoBuffer ]);
+    //   txb.addOutput(memoScript, 0);
+    //   size = this.get_tx_size(input_count, 3)
+    // }
+
+    // /* signature stuff */
+    // const key = bitcoin.ECPair.fromWIF(wallet.privateKey, network);
+    // for (let i = 0; i < input_count; i++) {
+    //   txb.sign(i, key);
+    // }
+    // const raw = txb.build().toHex();
+
+
+
+
     // await this.wait(2500)
     // this.show_dialog_bottomsheet({'hash':raw, 'chain':'BTC'}, 'manual_transaction_broadcast')
     // return;
@@ -10854,48 +10933,82 @@ class App extends Component {
 
   create_and_broadcast_bitcoin_cash_transaction = async (item, fee, transfer_amount, recipient_address, sender_address, data, for_swap=false) => {
     var seed = this.state.final_seed
-    const network = bitcoin.networks.bitcoin;
-    const path = "m/44'/145'/0'/0/0" // bitcoin cash mainnet
-    const wallet = await this.get_bitcoin_wallet(seed, network, path)
+    // const network = bitcoin.networks.bitcoin;
+    // const path = "m/44'/145'/0'/0/0" // bitcoin cash mainnet
+    const wallet = await this.get_bitcoin_wallet(seed, 'bitcoin_cash')
     const utxos = data['utxos']
+    const network = utxolib.networks.bitcoincash;
 
-    var wif = wallet.privateKey
-    var input_utxo = []
-    var input = 0;
+    const keyPair = utxolib.ECPair.fromWIF(wallet.privateKey, network);
+    const senderScript = utxolib.addressFormat.toOutputScriptTryFormats(wallet.address, network);
+    const receiverScript = utxolib.addressFormat.toOutputScriptTryFormats(recipient_address, network);
+    const amount = parseInt(transfer_amount.toString())
+
+    const selected = [];
+    let totalIn = 0;
     var input_count = 0
-    for (let utx of utxos['utxos']) {
-      input_utxo.push({
-        'txid': utx['tx_hash'],
-        'vout': utx['tx_pos'],
-        'scriptPubKey': '',
-        'satoshis': utx['value'],
-      })
-      input_count++;
-      input += utx['value'];
-      if (input >= transfer_amount) break;
+    for (const utxo of utxos['utxos']) {
+      selected.push(utxo);
+      input_count++
+      totalIn += utxo.value;
+      if (totalIn >= amount + fee) break;
+    }
+    var size = this.get_tx_size(selected.length, 2)
+    const change = totalIn - amount - fee;
+
+    const txBuilder = utxolib.bitgo.createTransactionBuilderForNetwork(network);
+    selected.forEach((utxo) => {
+      txBuilder.addInput(utxo['tx_hash'], utxo['tx_pos'])
+    });
+
+    txBuilder.addOutput(receiverScript, amount);
+    if (change > 546) {
+      txBuilder.addOutput(senderScript, change);
     }
 
-    var size = this.get_tx_size(input_count, 2)
-    const change = input - (transfer_amount + fee);
-
-    const ecPair = BITBOX.ECPair.fromWIF(wif);
-    const transactionBuilder = new BITBOX.TransactionBuilder('mainnet');
-
-    //inputs for transaction
-    input_utxo.forEach((utxo) => {
-      transactionBuilder.addInput(utxo['txid'], utxo['vout']);
+    const hashType = utxolib.Transaction.SIGHASH_ALL | utxolib.bitgo.getDefaultSigHash(network);
+    selected.forEach((utxo, i) => {
+      txBuilder.sign(i, keyPair, undefined, hashType, utxo.value);
     });
+    const txHex = txBuilder.build().toHex();
 
-    transactionBuilder.addOutput(recipient_address, transfer_amount);
-    const changeAddress = BITBOX.ECPair.toCashAddress(ecPair);
-    transactionBuilder.addOutput(changeAddress, change);
+    // var wif = wallet.privateKey
+    // var input_utxo = []
+    // var input = 0;
+    // var input_count = 0
+    // for (let utx of utxos['utxos']) {
+    //   input_utxo.push({
+    //     'txid': utx['tx_hash'],
+    //     'vout': utx['tx_pos'],
+    //     'scriptPubKey': '',
+    //     'satoshis': utx['value'],
+    //   })
+    //   input_count++;
+    //   input += utx['value'];
+    //   if (input >= transfer_amount) break;
+    // }
 
-    input_utxo.forEach((utxo, index) => {
-      transactionBuilder.sign(index, ecPair, null, transactionBuilder.hashTypes.SIGHASH_ALL, utxo.satoshis);
-    });
+    // var size = this.get_tx_size(input_count, 2)
+    // const change = input - (transfer_amount + fee);
 
-    const tx = transactionBuilder.build();
-    const txHex = tx.toHex();
+    // const ecPair = BITBOX.ECPair.fromWIF(wif);
+    // const transactionBuilder = new BITBOX.TransactionBuilder('mainnet');
+
+    // //inputs for transaction
+    // input_utxo.forEach((utxo) => {
+    //   transactionBuilder.addInput(utxo['txid'], utxo['vout']);
+    // });
+
+    // transactionBuilder.addOutput(recipient_address, transfer_amount);
+    // const changeAddress = BITBOX.ECPair.toCashAddress(ecPair);
+    // transactionBuilder.addOutput(changeAddress, change);
+
+    // input_utxo.forEach((utxo, index) => {
+    //   transactionBuilder.sign(index, ecPair, null, transactionBuilder.hashTypes.SIGHASH_ALL, utxo.satoshis);
+    // });
+
+    // const tx = transactionBuilder.build();
+    // const txHex = tx.toHex();
     const hash = await this.broadcast_bitcoin_cash_transaction(txHex)
 
     if(hash != null && hash != ""){
@@ -10932,38 +11045,86 @@ class App extends Component {
 
   create_and_broadcast_litecoin_transaction = async (item, fee, transfer_amount, recipient_address, sender_address, data, for_swap=false) => {
     var seed = this.state.final_seed
-    const network = bitcoin.networks.litecoin;
-    const path = "m/44'/2'/0'/0/0" // litecoin mainnet
-    const wallet = await this.get_bitcoin_wallet(seed, network, path)
+    // const network = bitcoin.networks.litecoin;
+    // const path = "m/44'/2'/0'/0/0" // litecoin mainnet
+    const wallet = await this.get_bitcoin_wallet(seed, 'litecoin')
     const utxos = data['utxos']
 
-    const txb = new bitcoin.TransactionBuilder(network);
-    var input = 0;
+
+    const network = utxolib.networks.litecoin;
+    const keyPair = utxolib.ECPair.fromWIF(wallet.privateKey, network);
+    const senderScript = utxolib.address.toOutputScript(wallet.address, network);
+
+    const amount = parseInt(transfer_amount.toString())
+    const receiver = recipient_address
+
+    const selected = [];
+    let totalIn = 0;
     var input_count = 0
-    for (let utx of utxos) {
-      txb.addInput(utx['txid'], utx['vout']);
-      input_count++;
-      input += utx['value'];
-      if (input >= transfer_amount) break;
+    for (const utxo of utxos) {
+      selected.push(utxo);
+      input_count++
+      totalIn += utxo.value;
+      if (totalIn >= amount + fee) break;
+    }
+    var size = this.get_tx_size(selected.length, 2)
+    const change = totalIn - amount - fee;
+
+    const psbt = utxolib.bitgo.createPsbtForNetwork({ network });
+    selected.forEach((utxo) => {
+      psbt.addInput({
+        hash: utxo['txid'],
+        index: utxo['vout'],
+        witnessUtxo: { script: senderScript, value: utxo['value'] },
+      });
+    });
+
+    psbt.addOutput({ script: utxolib.address.toOutputScript(receiver, network), value: amount });
+    if (change > 0) {
+      psbt.addOutput({ script: senderScript, value: change });
     }
 
-    const change = input - (transfer_amount + fee);
-    var size = this.get_tx_size(input_count, 2)
-
-    var scriptPubKey = bitcoin.address.toOutputScript(recipient_address, network)
-    txb.addOutput(scriptPubKey, transfer_amount)
-
-    if(change > 0){
-      const changeScript = bitcoin.address.toOutputScript(sender_address, network);
-      txb.addOutput(changeScript, change);
-    }
+    selected.forEach((_, i) => psbt.signInput(i, keyPair));
+    psbt.validateSignaturesOfAllInputs();
+    psbt.finalizeAllInputs();
+    const raw = psbt.extractTransaction().toHex();
 
 
-    const key = bitcoin.ECPair.fromWIF(wallet.privateKey, network);
-    for (let i = 0; i < input_count; i++) {
-      txb.sign(i, key);
-    }
-    const raw = txb.build().toHex();
+
+
+
+
+
+
+
+
+    // const txb = new bitcoin.TransactionBuilder(network);
+    // var input = 0;
+    // var input_count = 0
+    // for (let utx of utxos) {
+    //   txb.addInput(utx['txid'], utx['vout']);
+    //   input_count++;
+    //   input += utx['value'];
+    //   if (input >= transfer_amount) break;
+    // }
+
+    // const change = input - (transfer_amount + fee);
+    // var size = this.get_tx_size(input_count, 2)
+
+    // var scriptPubKey = bitcoin.address.toOutputScript(recipient_address, network)
+    // txb.addOutput(scriptPubKey, transfer_amount)
+
+    // if(change > 0){
+    //   const changeScript = bitcoin.address.toOutputScript(sender_address, network);
+    //   txb.addOutput(changeScript, change);
+    // }
+
+
+    // const key = bitcoin.ECPair.fromWIF(wallet.privateKey, network);
+    // for (let i = 0; i < input_count; i++) {
+    //   txb.sign(i, key);
+    // }
+    // const raw = txb.build().toHex();
     // await this.wait(2500)
     // this.show_dialog_bottomsheet({'hash':raw, 'chain':'LTC'}, 'manual_transaction_broadcast')
     // return;
@@ -12174,6 +12335,8 @@ class App extends Component {
       add_renew_alias_transaction_to_stack={this.add_renew_alias_transaction_to_stack.bind(this)}
       when_rounded_edges_option_changed={this.when_rounded_edges_option_changed.bind(this)} load_targets_obligation_data={this.load_targets_obligation_data.bind(this)} load_target_or_object_accounts_obligation_data={this.load_target_or_object_accounts_obligation_data.bind(this)} get_signature_for_obligation_data={this.get_signature_for_obligation_data.bind(this)} add_fulfil_obligations_transaction_to_stack={this.add_fulfil_obligations_transaction_to_stack.bind(this)} set_emit_tagged_addresses_for_current_run_in_state={this.set_emit_tagged_addresses_for_current_run_in_state.bind(this)} check_for_any_tagged_accounts_in_object={this.check_for_any_tagged_accounts_in_object.bind(this)} when_notifications_permissions_option_changed={this.when_notifications_permissions_option_changed.bind(this)} reload_end_spend_balance={this.reload_end_spend_balance.bind(this)} set_up_socket_connection_and_initialize_listeners={this.set_up_socket_connection_and_initialize_listeners.bind(this)} show_quick_send_bottomsheet={this.show_quick_send_bottomsheet.bind(this)} set_hash={this.set_hash.bind(this)} when_language_selected={this.when_language_selected.bind(this)} remove_content_languag_setting={this.remove_content_languag_setting.bind(this)} when_e5_link_tapped={this.when_e5_link_tapped.bind(this)} fetch_last_transaction_time={this.fetch_last_transaction_time.bind(this)} stop_sharing_with_target={this.stop_sharing_with_target.bind(this)} pause_sharing_on_all={this.pause_sharing_on_all.bind(this)} show_view_map_location_pins={this.show_view_map_location_pins.bind(this)} show_terms_of_service_bottomsheet={this.show_terms_of_service_bottomsheet.bind(this)} when_minimalist_mode_option_changed={this.when_minimalist_mode_option_changed.bind(this)}
       is_minimalist_mode_enabled={this.is_minimalist_mode_enabled.bind(this)}
+
+      when_device_theme_background_pattern_changed={this.when_device_theme_background_pattern_changed.bind(this)}
       />
     )
   }
@@ -13135,7 +13298,12 @@ class App extends Component {
   }
 
   when_device_theme_image_changed(item){
-    this.setState({theme_image: (this.state.theme_image == item ? '' : item)})
+    const new_theme_image = this.state.theme_image == item ? '' : item
+    const background_setting = new_theme_image == '' ? this.state.page_background_setting : this.getLocale()['1593kb']/* 'invisible' */
+    this.setState({
+      theme_image: new_theme_image, 
+      page_background_setting: background_setting
+    })
     var me = this;
     setTimeout(function() {
       me.set_cookies()
@@ -13444,6 +13612,14 @@ class App extends Component {
 
   when_minimalist_mode_option_changed(item){
     this.setState({minimalist_mode: item})
+    var me = this;
+    setTimeout(function() {
+      me.set_cookies()
+    }, (1 * 1000));
+  }
+
+  when_device_theme_background_pattern_changed(index, theme_name){
+    this.setState({background_pattern: index})
     var me = this;
     setTimeout(function() {
       me.set_cookies()
@@ -36717,7 +36893,7 @@ class App extends Component {
     try{
       const path = "m/44'/0'/0'/0/0" // bitcoin mainnet
       const network = bitcoin.networks.bitcoin;
-      var wallet = await this.get_bitcoin_wallet(seed, network, path)
+      var wallet = await this.get_bitcoin_wallet(seed, 'bitcoin')
       const address = wallet.address
       var utxos = await this.get_bitcoin_utxos(address)
       var balance = this.get_total_bitcoin_balance_from_utxos(utxos)
@@ -36739,15 +36915,47 @@ class App extends Component {
     
   }
 
-  get_bitcoin_wallet = async (mnemonic, network, path) => {
+  get_bitcoin_wallet_old = async (mnemonic, network, path) => { 
     const seed = mnemonicToSeedSync(mnemonic); 
     const master = bitcoin.HDNode.fromSeedBuffer(seed, network);
     const derived = master.derivePath(path);
     const address = derived.getAddress();
     const privateKey = derived.keyPair.toWIF();
     return {address: address, privateKey: privateKey}
+  }
 
-    
+  get_bitcoin_wallet = async (mnemonic, coin) => {
+    const cleanSeed = await this.generate_mnemonic_from_seed(mnemonic)
+    const data = {
+      bitcoin:  { network: utxolib.networks.bitcoin,  coinType: 0,   segwit: true  },
+      bitcoin_cash: { network: utxolib.networks.bitcoincash, coinType: 145, segwit: false, addressFormat: 'cashaddr' },
+      litecoin: { network: utxolib.networks.litecoin, coinType: 2,   segwit: true  },
+      dogecoin: { network: utxolib.networks.dogecoin, coinType: 3,   segwit: false },
+      dash:     { network: utxolib.networks.dash,     coinType: 5,   segwit: false },
+      zcash:    { network: utxolib.networks.zcash,    coinType: 133, segwit: false },
+    };
+    const seed = mnemonicToSeedSync(cleanSeed);
+    const config = data[coin]
+    const network = config.network;
+    const useSegwit = config.segwit;
+    const purpose = useSegwit ? 84 : 44;
+    const path =  `m/${purpose}'/${config.coinType}'/0'/0/0`;
+    const node = utxolib.bip32.fromSeed(seed, network).derivePath(path);
+    const pubkey = Buffer.from(node.publicKey);
+    let address;
+    if (useSegwit) {
+      address = utxolib.payments.p2wpkh({ pubkey, network }).address;
+    } else {
+      // Going through the output script keeps this working for networks
+      // with non-standard address encoding (e.g. Zcash).
+      const { output } = utxolib.payments.p2pkh({ pubkey });
+      address = utxolib.address.fromOutputScript(output, network);
+      if(coin == 'bitcoin_cash'){
+        address = utxolib.addressFormat.fromOutputScriptWithFormat(output, 'cashaddr', network);
+      }
+    }
+
+    return {address: address, privateKey: node.toWIF(), publicKey: pubkey.toString('hex')}
   }
 
   get_bitcoin_utxos = async (address) => {
@@ -36818,7 +37026,7 @@ class App extends Component {
     try{
       const network = bitcoin.networks.bitcoin;
       const path = "m/44'/145'/0'/0/0" // bitcoin cash mainnet
-      var wallet = await this.get_bitcoin_wallet(seed, network, path)
+      var wallet = await this.get_bitcoin_wallet(seed, 'bitcoin_cash')
       const address = wallet.address
       var utxos = await this.get_bitcoin_cash_utxos(address)
       var balance = this.get_total_bitcoin_cash_balance_from_utxos(utxos)
@@ -36889,7 +37097,7 @@ class App extends Component {
   get_and_set_litecoin_wallet_info = async (seed) => {
     const network = bitcoin.networks.litecoin;
     const path = "m/44'/2'/0'/0/0" // litecoin mainnet
-    var wallet = await this.get_bitcoin_wallet(seed, network, path)
+    var wallet = await this.get_bitcoin_wallet(seed, 'litecoin')
     const address = wallet.address
 
     var utxos = await this.get_litecoin_utxos(address)
@@ -39374,11 +39582,14 @@ class App extends Component {
       const exchange_rates = this.state.exchange_rates || {}
       var my_currency = await this.get_country_currency()
       var my_currency_exchange_rate = parseFloat(exchange_rates[my_currency])
+
+      console.log('load_coin_and_ether_coin_prices','my_currency_exchange_rate', my_currency, exchange_rates, my_currency_exchange_rate)
       
-      if(my_currency_exchange_rate == null){
+      if(isNaN(my_currency_exchange_rate)){
         my_currency_exchange_rate = 1.0;
         my_currency = 'USD';
       } 
+      
       this.setState({my_currency_exchange_rate: my_currency_exchange_rate})
       this.set_currency_name_in_locale(my_currency)
       for(var i=0; i<asset_ids.length; i++){
@@ -39961,12 +40172,15 @@ class App extends Component {
     const contractInstance = new web3.eth.Contract(contractArtifact.abi, contractAddress);
     const address_account = _account
 
+    this.get_wallet_data_for_specific_e5(e5, true)
+
     var contract_addresses = null;
     if(pre_launch_data[e5] != null){
       contract_addresses = pre_launch_data[e5]['contract_addresses']
     }else{
       var contract_addresses_events = await contractInstance.getPastEvents('e7', { fromBlock: this.get_first_block(e5), toBlock: this.get_first_block(e5)+20 }, (error, events) => {})
       contract_addresses = contract_addresses_events[0].returnValues.p5
+      console.log('get_all_events_from_e5', 'all_e5_addresses', e5, contract_addresses)
     }
     
     if(this.e5_contract_addresses == null) this.e5_contract_addresses = {}

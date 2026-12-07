@@ -17067,6 +17067,8 @@ class StackPage extends Component {
                     {this.render_content_language_setting()}
 
                     {this.render_minimalist_mode_setting()}
+
+                    {this.render_background_image_setting_if_any()}
                 </div>
             </div>
         )
@@ -17426,6 +17428,8 @@ class StackPage extends Component {
                     {this.render_content_language_setting()}
 
                     {this.render_minimalist_mode_setting()}
+
+                    {this.render_background_image_setting_if_any()}
                 </div>
             </div>
         )
@@ -17606,6 +17610,77 @@ class StackPage extends Component {
                 
             </div>
         )
+    }
+
+    render_background_image_setting_if_any(){
+        const render_no_theme_image_settings = () => {
+            const items = [0,0,0]
+            return(
+                <div style={{opacity: 0.5}}>
+                    {this.does_title_details_contain_searched_text('1593nx', '1593ny') && (
+                        <div /* style={{width: this.state.screen_width-20}} */>
+                            {this.render_detail_item('3',{'title':this.props.app_state.loc['1593nx']/* 'Background Pattern Image' */, 'details':this.props.app_state.loc['1593ny']/* 'Set the background pattern image for the webapp. */, 'size':'l'})}
+                            <div style={{height: 10}}/>
+                            <div style={{'margin':'3px 0px 0px 0px','padding': '0px 0px 0px 0px', 'background-color': 'transparent'}}>
+                                <ul style={{'list-style': 'none', 'padding': '0px 0px 0px 0px', 'overflow': 'auto', 'white-space': 'nowrap', 'border-radius': '1px', 'margin':'0px 0px 0px 0px','overflow-y': 'hidden'}}>
+                                    {items.map((item, index) => (
+                                        <li style={{'display': 'inline-block', 'margin': '0px 2px 1px 2px', '-ms-overflow-style':'none'}} onClick={() => this.set_background_image(item)}>
+                                            {this.render_empty_horizontal_list_item()}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                            {this.render_detail_item('0')}
+                        </div>
+                    )}
+                    
+                </div>
+            )
+        }
+
+        const render_image2 = (item, index) => {
+            return(
+                <div>
+                    {this.render_detail_item('4', {'text':this.props.app_state.loc['1593nz']/* 'Pattern #$' */.replace('$', index+1), 'textsize':'13px', 'font':this.props.app_state.font})}
+                    {this.props.app_state.background_pattern == index && (
+                        <div style={{height:'1px', 'background-color':this.props.app_state.theme['line_color'], 'margin': '4px 5px 0px 5px'}}/>
+                    )}
+                </div>
+            )
+        }
+
+        const set_background_pattern_image = (index) => {
+            var theme_name = this.props.app_state.theme['name']
+            const final_index = this.props.app_state.background_pattern == index ? -1 : index
+            this.props.when_device_theme_background_pattern_changed(final_index, theme_name)
+        }
+
+        var items = this.props.app_state.theme['custom_page_backgrounds']
+        if(items.length > 0){
+            return(
+                <div>
+                    {this.does_title_details_contain_searched_text('1593nx', '1593ny') && (
+                        <div>
+                            {this.render_detail_item('3',{'title':this.props.app_state.loc['1593nx']/* 'Background Pattern Image' */, 'details':this.props.app_state.loc['1593ny']/* 'Set the background pattern image for the webapp. */, 'size':'l'})}
+                            <div style={{height: 10}}/>
+                            <div style={{'margin':'3px 0px 0px 0px','padding': '0px 0px 0px 0px', 'background-color': 'transparent'}}>
+                                <ul style={{'list-style': 'none', 'padding': '0px 0px 0px 0px', 'overflow': 'auto', 'white-space': 'nowrap', 'border-radius': '1px', 'margin':'0px 0px 0px 0px','overflow-y': 'hidden'}}>
+                                    {items.map((item, index) => (
+                                        <li style={{'display': 'inline-block', 'margin': '0px 2px 1px 2px', '-ms-overflow-style':'none'}} onClick={() => set_background_pattern_image(index)}>
+                                            {render_image2(item, index)}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                            {this.render_detail_item('0')}
+                        </div>
+                    )}
+                    
+                </div>
+            )
+        }else{
+            return render_no_theme_image_settings()
+        }
     }
 
     render_theme_image_setting_if_any(){
