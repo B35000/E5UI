@@ -379,6 +379,48 @@ import custom_background_dark from './assets/custom_background_dark.png'
 import custom_background2_dark from './assets/custom_background2_dark.png'
 import custom_background3_dark from './assets/custom_background3_dark.png'
 
+import custom_background_green from './assets/custom_background_image_green.png'
+import custom_background2_green from './assets/custom_background_image2_green.png'
+import custom_background3_green from './assets/custom_background_image3_green.png'
+import custom_background_darkgreen from './assets/custom_background_darkgreen.png'
+import custom_background2_darkgreen from './assets/custom_background2_darkgreen.png'
+import custom_background3_darkgreen from './assets/custom_background3_darkgreen.png'
+
+import custom_background_red from './assets/custom_background_image_red.png'
+import custom_background2_red from './assets/custom_background_image2_red.png'
+import custom_background3_red from './assets/custom_background_image3_red.png'
+import custom_background_darkred from './assets/custom_background_darkred.png'
+import custom_background2_darkred from './assets/custom_background2_darkred.png'
+import custom_background3_darkred from './assets/custom_background3_darkred.png'
+
+import custom_background_blue from './assets/custom_background_image_blue.png'
+import custom_background2_blue from './assets/custom_background_image2_blue.png'
+import custom_background3_blue from './assets/custom_background_image3_blue.png'
+import custom_background_darkblue from './assets/custom_background_darkblue.png'
+import custom_background2_darkblue from './assets/custom_background2_darkblue.png'
+import custom_background3_darkblue from './assets/custom_background3_darkblue.png'
+
+import custom_background_yellow from './assets/custom_background_image_yellow.png'
+import custom_background2_yellow from './assets/custom_background_image2_yellow.png'
+import custom_background3_yellow from './assets/custom_background_image3_yellow.png'
+import custom_background_darkyellow from './assets/custom_background_darkyellow.png'
+import custom_background2_darkyellow from './assets/custom_background2_darkyellow.png'
+import custom_background3_darkyellow from './assets/custom_background3_darkyellow.png'
+
+import custom_background_pink from './assets/custom_background_image_pink.png'
+import custom_background2_pink from './assets/custom_background_image2_pink.png'
+import custom_background3_pink from './assets/custom_background_image3_pink.png'
+import custom_background_darkpink from './assets/custom_background_darkpink.png'
+import custom_background2_darkpink from './assets/custom_background2_darkpink.png'
+import custom_background3_darkpink from './assets/custom_background3_darkpink.png'
+
+import custom_background_orange from './assets/custom_background_image_orange.png'
+import custom_background2_orange from './assets/custom_background_image2_orange.png'
+import custom_background3_orange from './assets/custom_background_image3_orange.png'
+import custom_background_darkorange from './assets/custom_background_darkorange.png'
+import custom_background2_darkorange from './assets/custom_background2_darkorange.png'
+import custom_background3_darkorange from './assets/custom_background3_darkorange.png'
+
 // import  from './assets/'
 // import  from './assets/'
 // import  from './assets/'
@@ -4542,7 +4584,7 @@ class App extends Component {
   }
 
   get_all_dominance_targets(){
-    return ['BTC', 'ETH', 'ETC', 'DOT', '???']
+    return ['BTC', 'ETH', 'ETC', 'ALGO', '???']
   }
 
   get_decentralization_data(){
@@ -8213,7 +8255,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkgreen4.jpg', 
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkgreen5.jpg'],
         'page_background':default_page_background_green,
-        'custom_page_backgrounds':[],
+        'custom_page_backgrounds':[custom_background_green, custom_background2_green, custom_background3_green],
       }
     }
     if(theme == this.getLocale()['3056']/* 'light-green' */){
@@ -8263,7 +8305,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightgreen4.jpg', 
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightgreen5.jpg'],
         'page_background':default_page_background_green,
-        'custom_page_backgrounds':[],
+        'custom_page_backgrounds':[custom_background_darkgreen, custom_background2_darkgreen, custom_background3_darkgreen],
       }
     }
 
@@ -8316,7 +8358,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkred4.jpg', 
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkred5.jpg'],
         'page_background':default_page_background_red,
-        'custom_page_backgrounds':[],
+        'custom_page_backgrounds':[custom_background_red, custom_background2_red, custom_background3_red],
       }
     }
     if(theme == this.getLocale()['3058']/* 'light-red' */){
@@ -8366,7 +8408,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightred4.jpg', 
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightred5.jpg'],
         'page_background':default_page_background_red,
-        'custom_page_backgrounds':[],
+        'custom_page_backgrounds':[custom_background_darkred, custom_background2_darkred, custom_background3_darkred],
       }
     }
 
@@ -8420,7 +8462,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkblue4.jpg', 
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkblue5.jpg'],
         'page_background':default_page_background_blue,
-        'custom_page_backgrounds':[],
+        'custom_page_backgrounds':[custom_background_blue, custom_background2_blue, custom_background3_blue],
       }
     }
     if(theme == this.getLocale()['3060']/* 'light-blue' */){
@@ -8471,7 +8513,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightblue4.jpg', 
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightblue5.jpg'],
         'page_background':default_page_background_blue,
-        'custom_page_backgrounds':[],
+        'custom_page_backgrounds':[custom_background_darkblue, custom_background2_darkblue, custom_background3_darkblue],
       }
     }
 
@@ -8525,7 +8567,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkyellow4.jpg', 
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkyellow5.jpg'],
         'page_background':default_page_background_yellow,
-        'custom_page_backgrounds':[],
+        'custom_page_backgrounds':[custom_background_yellow, custom_background2_yellow, custom_background3_yellow],
       }
     }
     if(theme == this.getLocale()['3062']/* 'light-yellow' */){
@@ -8575,7 +8617,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightyellow4.jpg', 
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightyellow5.jpg'],
         'page_background':default_page_background_yellow,
-        'custom_page_backgrounds':[],
+        'custom_page_backgrounds':[custom_background_darkyellow, custom_background2_darkyellow, custom_background3_darkyellow],
       }
     }
 
@@ -8628,7 +8670,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkpink4.jpg', 
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkpink5.jpg'],
         'page_background':default_page_background_pink,
-        'custom_page_backgrounds':[],
+        'custom_page_backgrounds':[custom_background_pink, custom_background2_pink, custom_background3_pink],
       }
     }
     if(theme == this.getLocale()['3064']/* 'light-pink' */){
@@ -8678,7 +8720,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightpink4.jpg', 
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightpink5.jpg'],
         'page_background':default_page_background_pink,
-        'custom_page_backgrounds':[],
+        'custom_page_backgrounds':[custom_background_darkpink, custom_background2_darkpink, custom_background3_darkpink],
       }
     }
 
@@ -8731,7 +8773,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkorange4.jpg', 
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkorange5.jpg'],
         'page_background':default_page_background_orange,
-        'custom_page_backgrounds':[],
+        'custom_page_backgrounds':[custom_background_orange, custom_background2_orange, custom_background3_orange],
       }
     }
     if(theme == this.getLocale()['3066']/* 'light-orange' */){
@@ -8781,7 +8823,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightorange4.jpg', 
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightorange5.jpg'],
         'page_background':default_page_background_orange,
-        'custom_page_backgrounds':[],
+        'custom_page_backgrounds':[custom_background_darkorange, custom_background2_darkorange, custom_background3_darkorange],
       }
     }
 
