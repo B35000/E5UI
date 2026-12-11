@@ -7326,7 +7326,7 @@ return data['data']
 
     render_coin_object(item, index){
         const label = item['label']
-        label['footer'] = this.get_object_views_text(item['id'])
+        // label['footer'] = this.get_object_views_text(item['id'])
         label['image_width'] = 'auto'
         return ( 
             <div onClick={() => this.when_coin_object_clicked(index, item)}>
@@ -7389,8 +7389,28 @@ return data['data']
         // this.setState({ animate_click: item['id'] }, () => {
         //     setTimeout(() => this.setState({ animate_click: null }), animate_time); // match animation duration
         // });
+        let me = this;
+        if(Date.now() - this.last_all_click_time2 < 200){
+            clearTimeout(this.all_timeout);
+            //double tap
+            if(!this.props.app_state.has_wallet_been_set && !this.props.app_state.has_account_been_loaded_from_storage){
+                this.props.notify(this.props.app_state.loc['2509ew']/* 'You need to set your wallet first.' */, 5000)
+            }
+            else if(this.props.app_state.default_addresses.includes(this.props.app_state.coin_data[item['symbol']]['address'])){
+                this.props.notify(this.props.app_state.loc['2509ey']/* 'Wait for your wallet to finish synching.' */, 8000)
+            }
+            else{
+                me.props.show_dialog_bottomsheet({'item':item, 'type':'coin'}, 'show_wallet_address_qr_code')
+            }
+        }else{
+            this.all_timeout = setTimeout(function() {
+                clearTimeout(this.all_timeout);
+                // single tap
+                setTimeout(() => me.props.when_coin_object_clicked(item['id'], item), animate_time);
+            }, 200);
+        }
+        this.last_all_click_time2 = Date.now();
         
-        setTimeout(() => this.props.when_coin_object_clicked(item['id'], item), animate_time);
     }
 
 
@@ -7495,7 +7515,7 @@ return data['data']
         var clone = structuredClone(item['label'])
         clone['title'] = this.get_ethers_wallet_status_icon(item)+clone['title']
         const label = item['label']
-        label['footer'] = this.get_object_views_text(item['id'])
+        // label['footer'] = this.get_object_views_text(item['id'])
         label['image_width'] = 'auto'
         return (
             <div onClick={() => this.when_ether_object_clicked(index, item)}>
@@ -7626,8 +7646,23 @@ return data['data']
         // this.setState({ animate_click: item['id'] }, () => {
         //     setTimeout(() => this.setState({ animate_click: null }), animate_time); // match animation duration
         // });
-        
-        setTimeout(() => this.props.when_ether_object_clicked(index, item['id'], item['e5']), animate_time);
+        let me = this;
+        if(Date.now() - this.last_all_click_time2 < 200){
+            clearTimeout(this.all_timeout);
+            //double tap
+            if(!this.props.app_state.has_wallet_been_set && !this.props.app_state.has_account_been_loaded_from_storage){
+                this.props.notify(this.props.app_state.loc['2509ew']/* 'You need to set your wallet first.' */, 5000)
+            }else{
+                me.props.show_dialog_bottomsheet({'item':item, 'type':'ether'}, 'show_wallet_address_qr_code')
+            }
+        }else{
+            this.all_timeout = setTimeout(function() {
+                clearTimeout(this.all_timeout);
+                // single tap
+                setTimeout(() => me.props.when_ether_object_clicked(index, item['id'], item['e5']), animate_time);
+            }, 200);
+        }
+        this.last_all_click_time2 = Date.now();
     }
 
 

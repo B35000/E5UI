@@ -1189,8 +1189,8 @@ class home_page extends Component {
 
     renderBottomSheet(view, open, onOpenChange, height) {
         var background_color = this.props.theme['send_receive_ether_background_color'];
-        const padding = this.props.app_state.rounded_edges == this.props.app_state.loc['1593li']/* sharp */ ? 0 : 10;
-        const radius = this.props.app_state.rounded_edges == this.props.app_state.loc['1593li']/* sharp */ ? '0px' : '25px 25px 0px 0px';
+        const padding = this.props.app_state.rounded_edges == this.props.app_state.loc['1593li']/* sharp */ ? 0 : 0;
+        const radius = this.props.app_state.rounded_edges == this.props.app_state.loc['1593li']/* sharp */ ? '0px' : '35px 35px 0px 0px';
         const is_bottomsheet_at_top = this.props.is_function_at_complete_top_of_stack(onOpenChange.name)
         const filter = is_bottomsheet_at_top == false ? "blur(1px)" : "none";
         const transform = is_bottomsheet_at_top == false ? "scale(0.99)" : "scale(1.0)"

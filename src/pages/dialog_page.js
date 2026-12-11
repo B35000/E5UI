@@ -41,6 +41,7 @@ import DurationPicker from './../components/duration_picker';
 
 import { SwipeableList, SwipeableListItem } from '@sandstreamdev/react-swipeable-list';
 import '@sandstreamdev/react-swipeable-list/dist/styles.css';
+import QRCode from "react-qr-code";
 
 var bigInt = require("big-integer");
 const { toBech32, fromBech32,} = require('@harmony-js/crypto');
@@ -824,6 +825,9 @@ class DialogPage extends Component {
         }
         else if(option == 'set_prepurchase_credit_value'){
             return this.view_set_prepurchase_credit_value_ui()
+        }
+        else if(option == 'show_wallet_address_qr_code'){
+            return this.view_wallet_address_qr_code()
         }
     }
 
@@ -21993,6 +21997,91 @@ return data['data']
         this.props.open_dialog_bottomsheet()
     }
 
+
+
+
+
+
+
+
+
+
+
+    view_wallet_address_qr_code(){
+        var size = this.props.size
+        if(size == 's'){
+            return(
+                <div>
+                    {this.view_wallet_address_qr_code_data()}
+                    {this.render_detail_item('0')}
+                    {this.render_detail_item('0')}
+                </div>
+            )
+        }
+        else if(size == 'm'){
+            return(
+                <div className="row">
+                    <div className="col-6" style={{'padding': '10px 10px 10px 10px'}}>
+                        {this.view_wallet_address_qr_code_data()}
+                        {this.render_detail_item('0')}
+                        {this.render_detail_item('0')}
+                    </div>
+                    <div className="col-6" style={{'padding': '10px 10px 10px 10px'}}>
+                        {this.render_empty_views(3)}
+                    </div>
+                </div>
+                
+            )
+        }
+        else if(size == 'l'){
+            return(
+                <div className="row">
+                    <div className="col-5" style={{'padding': '10px 10px 10px 10px'}}>
+                        {this.view_wallet_address_qr_code_data()}
+                        {this.render_detail_item('0')}
+                        {this.render_detail_item('0')}
+                    </div>
+                    <div className="col-5" style={{'padding': '10px 10px 10px 10px'}}>
+                        {this.render_empty_views(3)}
+                    </div>
+                </div>
+            )
+        }
+    }
+
+    view_wallet_address_qr_code_data(){
+        const item = this.state.data['item']
+        const type = this.state.data['type']
+        const image = item['image'];
+        const name = item['name'];
+        const address = type == 'coin' ? this.props.app_state.coin_data[item['symbol']]['address'] : this.format_address(this.props.app_state.accounts[item['e5']].address, item['e5']);
+        
+        return(
+            <div>
+                {this.render_detail_item('8', {'title':name, 'details':this.props.app_state.loc['3055zi']/* Receive Coin or Ether in your address shown below.'' */, 'image': image, 'size':'l'})}
+                <div style={{height: 10}}/>
+
+                <div onClick={() => this.when_copy_to_clipboard_selected(address)}>
+                    {this.render_detail_item('3', {'title':this.props.app_state.loc['2917']/* Wallet Address.' */, 'details':address, 'size':'l', 'footer':this.props.app_state.loc['2509ex']/* Tap to copy to clipboard.' */})}
+                </div>
+                <div style={{height: 10}}/>
+
+                <div style={{height: 200, width:'100%','display': 'flex', 'align-items':'center','justify-content':'center', 'margin':'30px 0px 0px 0px'}}>
+                    <QRCode
+                        size={150}
+                        style={{ height: "auto", maxWidth: "100%", width: "50%" }}
+                        value={address}
+                        viewBox={`0 0 100 100`}
+                    />
+                </div>
+
+                <p style={{'margin':'5% 0% 0% 0%', 'text-align': 'center', 'color':this.props.theme['primary_text_color']}}>{item['symbol']}</p>
+
+                <div style={{height: 30}}/>
+            </div>
+        )
+        
+    }
 
 
 

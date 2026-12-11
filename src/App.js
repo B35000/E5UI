@@ -2346,7 +2346,7 @@ class App extends Component {
         end_token_power_limit: 990, type:'1559', spend_access:this.get_allowed_countries(), public_enabled:true, id: null, changenow_object:null, external_swappers:[]
       },
       'E25':{
-        web3:['https://0xrpc.io/etc', 'https://rpc.etcmc.xyz', 'https://geth-at.etc-network.info'], 
+        web3:['https://rpc.classix.dev', 'https://rpc.etcmc.xyz', 'https://geth-at.etc-network.info'], 
         token:'ETC',
         e5_address:'0xF3895fe95f423A4EBDdD16232274091a320c5284', 
         first_block:19151130, end_image:end25_image/* 'https://nftstorage.link/ipfs/bafkreiechh4ndeaxlannymv664bp6alq2w7ydp2e2ayt4bdz7meypeifj4' */, spend_image:spend25_image/* 'https://nftstorage.link/ipfs/bafkreifm7bcvh45uw2rra7svi4fphxrwxaik5lzskzxnizttoo4owivs34' */, ether_image:ethereum_classic_logo/* 'https://nftstorage.link/ipfs/bafkreidedjpi2oy3xau4wa2sio7o5js7l4wkdmyo2kfw5vx5kdqey5wrrm' */, 
@@ -2354,7 +2354,7 @@ class App extends Component {
         end_token_power_limit: 72, spend_access:this.get_allowed_countries(), public_enabled:true, notification_blocks:20_000, masked_image:true, id: null, external_swappers:['changenow'], changenow_object: get_changenow_object("Ethereum Classic")
       },
       'E35':{
-        web3:['https://0xrpc.io/etc','https://rpc.etcmc.xyz', 'https://geth-at.etc-network.info'],
+        web3:['https://rpc.classix.dev','https://rpc.etcmc.xyz', 'https://geth-at.etc-network.info'],
         token:'ETC',
         e5_address:'0xEBDDD02c5106143B0DfB10513DeEc546F90c2152',
         first_block:24411397, end_image:end35_image, spend_image:spend35_image, ether_image:ethereum_classic_logo, iteration:400_000, url:0, active:true, e5_img:E5_E35_image,
@@ -9853,8 +9853,8 @@ class App extends Component {
   }
 
   renderBottomSheet(view, open, onOpenChange, height, disable_background_interaction=true, snap_points=[], active_snap_point=0, set_active_snap_point={}, background_size='cover', background_color=this.state.theme['send_receive_ether_background_color'], ignore_radius=false, dismissable=true, disable_blur=false, content_height) {
-    const padding = this.state.rounded_edges == this.getLocale()['1593li']/* sharp */ || ignore_radius == true ? 0 : 10;
-    const radius = this.state.rounded_edges == this.getLocale()['1593li']/* sharp */ || ignore_radius == true ? '0px' : '25px';
+    const padding = this.state.rounded_edges == this.getLocale()['1593li']/* sharp */ || ignore_radius == true ? 0 : 0;
+    const radius = this.state.rounded_edges == this.getLocale()['1593li']/* sharp */ || ignore_radius == true ? '0px' : '35px 35px 0px 0px';
 
     const is_bottomsheet_at_top = this.is_function_at_complete_top_of_stack(onOpenChange.name)
     const filter = is_bottomsheet_at_top == false && disable_blur == false ? "blur(1px)" : "none";
@@ -23238,6 +23238,7 @@ class App extends Component {
       'view_storefront_refund_request_item':550,
       'view_contract_current_year_expenditure_info':550,
       'set_prepurchase_credit_value':650,
+      'show_wallet_address_qr_code':500,
     };
     var size = obj[id] || 650
     if(id == 'song_options'){
@@ -62753,6 +62754,16 @@ class App extends Component {
       const chunk = chunks[i]
       await this.perform_bulk_translation_of_objects(chunk, true)
     }
+
+
+    const socket_posts_e5s = this.state.e5s['data'];
+    for(var p=0; p<socket_posts_e5s.length; p++){
+      const focused_e5 = socket_posts_e5s[p];
+      const posts = this.state.socket_created_posts[focused_e5] || []
+      const jobs = this.state.socket_created_jobs[focused_e5] || []
+      const e5_ids = posts.map(obj => obj['e5_id']).concat(jobs.map(obj => obj['e5_id']))
+      if(e5_ids.length > 0) await this.fetch_and_set_loaded_object_views(e5_ids, focused_e5)
+    } 
   }
 
   split_into_chunks(arr, chunkSize) {
