@@ -1288,19 +1288,19 @@ class home_page extends Component {
             return ( 
                 <div className="row" style={{'padding':'0px 0px 0px 10px', height:'100%', width:navbar_width}}>
                         <div className="col" style={{'background-color': this.get_navbar_normal_or_highlighted_button_background('?'),'padding': padding_object_width, 'border-radius': '0px 0px 0px 0px', position: 'relative'}} onClick={()=> this.when_bottom_navbar_button_clicked('?')}>
-                            {this.render_navbar_button('l','4px 0px 0px 12px', this.props.theme['JobIcon'], 'auto', '70px','3px 12px 3px 19px','????',this.props.app_state.loc['1223']/* 'Work Contracts' */, this.get_notification_count('?'))}
+                            {this.render_navbar_button('l','4px 0px 0px 17px', this.props.theme['JobIcon'], 'auto', '70px','3px 12px 3px 19px','????',this.props.app_state.loc['1223']/* 'Work Contracts' */, this.get_notification_count('?'))}
                         </div>
 
                         <div className="col" style={{'padding':'5px 0px 0px 30px','background-color': this.get_navbar_normal_or_highlighted_button_background('e'), position: 'relative'}} onClick={() => this.when_bottom_navbar_button_clicked('e')}>
-                            {this.render_navbar_button('l','5px 0px 0px 3px', this.props.theme['ExploreIcon'], 'auto', '60px','5px 11px 0px 20px',this.props.app_state.loc['1224']/* 'Explore' */,this.props.app_state.loc['1225']/* 'Deployed E5s' */, this.get_notification_count('e'))}
+                            {this.render_navbar_button('l','5px 0px 0px 10px', this.props.theme['ExploreIcon'], 'auto', '60px','5px 11px 0px 20px',this.props.app_state.loc['1224']/* 'Explore' */,this.props.app_state.loc['1225']/* 'Deployed E5s' */, this.get_notification_count('e'))}
                         </div>
 
                         <div className="col" style={{'padding':'5px 0px 0px 30px', 'background-color': this.get_navbar_normal_or_highlighted_button_background('w'), position: 'relative'}} onClick={() => this.when_bottom_navbar_button_clicked('w')}>
-                            {this.render_navbar_button('l','5px 0px 0px 15px', this.props.theme['WalletIcon'], 'auto', '70px','5px 10px 6px 17px',this.props.app_state.loc['1226']/* 'Wallet' */,this.props.app_state.loc['1227']/* 'Coin & Tokens' */, this.get_notification_count('w'))}
+                            {this.render_navbar_button('l','5px 0px 0px 19px', this.props.theme['WalletIcon'], 'auto', '70px','5px 10px 6px 17px',this.props.app_state.loc['1226']/* 'Wallet' */,this.props.app_state.loc['1227']/* 'Coin & Tokens' */, this.get_notification_count('w'))}
                         </div>
                         
                         <div className="col" style={{'padding':'5px 0px 0px 30px', position: 'relative'}} onClick={() => this.when_bottom_navbar_button_clicked('s')}>
-                            {this.render_navbar_button('l','5px 0px 0px 5px', this.props.theme['StackIcon'], 'auto', '59px','3px 11px 2px 12px',this.props.app_state.loc['1228']/* 'Stack' */,this.props.app_state.loc['1229']/* 'Runs on e' */, this.get_notification_count('s'))}
+                            {this.render_navbar_button('l','5px 0px 0px 14px', this.props.theme['StackIcon'], 'auto', '59px','3px 11px 2px 12px',this.props.app_state.loc['1228']/* 'Stack' */,this.props.app_state.loc['1229']/* 'Runs on e' */, this.get_notification_count('s'))}
                         </div>
                 </div>
             );

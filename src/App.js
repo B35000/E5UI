@@ -889,9 +889,10 @@ const arweave = Arweave.init();
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 var bigInt = require("big-integer");
-var primary_following = ['E25:1002']
+var primary_following = ['E25:1002', 'E35:1004']
 const root_e5 = 'E25'
 const root_account = [1002, 1804]
+const root_account2 = [1004]
 const default_nitro_option = '1111E35'
 // const originalConsole = { ...console };
 const chains = [ mainnet, optimism, base, fraxtal, ink, soneium, unichain, zircuit, zora, scroll, apeChain, arbitrum, arbitrumNova, arenaz, avalanche, berachain, bitTorrent, blast, bob, boba, botanix, bsc, bscTestnet, bsquared, canto, celo, classic, coinex, coreDao, corn, cronos, edgeware, filecoin, flare, fuse, gnosis, harmonyOne, hedera, hyperliquid, immutableZkEvm, injective, iota, iotex, kaia, kardiaChain, karura, katana, kava, lens, linea, lisk, manta, mantle, metachain, metadium, metalL2, metis, mint, mode, monad, moonbeam, moonriver, okc, omax, opBNB, phoenix, plasma, polygon, pulsechain, rei, rise, ronin, sei, shibarium, sonic, sophon, songbird, step, superseed, taiko, tenet, telos, theta, thunderCore, ubiq, ultron, viction, wemix, worldchain, xrplevm, zetachain, goChain, confluxESpace, oneWorld, abstract, etherlink, hashkey, hemi, neonMainnet, plume, treasure, xLayer, zksync, cronoszkEVM, zeroNetwork ]
@@ -5801,7 +5802,8 @@ class App extends Component {
     if(this.coin_prices_interval != null) clearInterval(this.coin_prices_interval);
     if(this.translate_interval != null) clearInterval(this.translate_interval);
     if(this.location_interval != null) clearInterval(this.location_interval);
-    if(this.basic_coin_data_interval != null) clearInterval(this.basic_coin_data_interval)
+    if(this.basic_coin_data_interval != null) clearInterval(this.basic_coin_data_interval);
+    if(this.views_interval != null) clearInterval(this.views_interval);
 
     this.set_cookies()
     this.delete_data_in_db_when_app_closed()
@@ -5836,7 +5838,8 @@ class App extends Component {
     if(this.coin_prices_interval != null) clearInterval(this.coin_prices_interval);
     if(this.translate_interval != null) clearInterval(this.translate_interval);
     if(this.location_interval != null) clearInterval(this.location_interval);
-    if(this.basic_coin_data_interval != null) clearInterval(this.basic_coin_data_interval)
+    if(this.basic_coin_data_interval != null) clearInterval(this.basic_coin_data_interval);
+    if(this.views_interval != null) clearInterval(this.views_interval);
     
     var obj = {'sluggish':1000_000, 'slow':500_000, 'average':290_000, 'fast':90_000}
     obj[this.getLocale()['1421']/* sluggish */] = 1000_000
@@ -5878,6 +5881,7 @@ class App extends Component {
       me.translate_interval = setInterval(() => me.translate_loaded_messages(), obj4[me.state.refresh_speed]);
       me.location_interval = setInterval(() => me.broadcast_location_to_target(), 9000)
       me.basic_coin_data_interval = setInterval(() => me.load_coin_and_externals_data(), (1000*60*60))
+      me.views_interval = setInterval(() => me.load_socket_object_views(), 40*1000)
     }, (1 * 100));
     
     this.schedule_audio_pip_visibility_because_of_inactivity()
@@ -29809,7 +29813,8 @@ class App extends Component {
 
   show_dialer_bottomsheet(){
     const my_id = this.state.user_account_id[root_e5]
-    if(!root_account.includes(parseInt(my_id)) || this.state.selected_e5 != root_e5){
+    if((!root_account.includes(parseInt(my_id)) && !root_account2.includes(parseInt(my_id))) || 
+    (this.state.selected_e5 != root_e5 && this.state.selected_e5 != 'E35')){
       return;
     }
     this.open_dialer_bottomsheet()
@@ -40364,10 +40369,13 @@ class App extends Component {
     const e5 = root_e5
     const account = this.process_array_for_indexer_query(root_account)
     var event_request = {'requested_e5':e5, 'requested_contract':requested_contract, 'requested_event_id':'e4', 'filter':{p1/* target_id */: 24/* 24(dialer admin registry) */, p2/* context */:account/* sender_acc_id */}}
+
+    const account2 = this.process_array_for_indexer_query(root_account2)
+    var event_request2 = {'requested_e5':'E35', 'requested_contract':requested_contract, 'requested_event_id':'e4', 'filter':{p1/* target_id */: 24/* 24(dialer admin registry) */, p2/* context */:account2/* sender_acc_id */}}
     
     var beacon_node = `${process.env.REACT_APP_BEACON_NITRO_NODE_BASE_URL}`
     const params = new URLSearchParams({
-      arg_string:JSON.stringify({requests:[event_request]}),
+      arg_string:JSON.stringify({requests:[event_request, event_request2]}),
     });
     var request = `${beacon_node}/events/e?${params.toString()}`
     try{
@@ -40378,7 +40386,12 @@ class App extends Component {
       }
       var object_data = await response.text();
       var obj = JSON.parse(object_data);
-      return obj['data'][0];
+      const e25_events = obj['data'][0];
+      const e35_events = obj['data'][1];
+      if(e35_events.length > 0 && e35_events[e35_events.length-1].returnValues.p6/* timestamp */ > e25_events[e25_events.length-1].returnValues.p6/* timestamp */){
+        return e35_events
+      }
+      return e25_events;
     }
     catch(e){
       console.log('apppage',e)
@@ -43142,6 +43155,12 @@ class App extends Component {
         accepted_ids.push(account)
       }
     });
+
+    root_account2.forEach(account => {
+      if(!accepted_ids.includes(account) && e5 == 'E35'){
+        accepted_ids.push(account)
+      }
+    });
     
     return accepted_ids
   }
@@ -43163,6 +43182,12 @@ class App extends Component {
         accepted_ids.push(account)
       }
     });
+    root_account2.forEach(account => {
+      if(!accepted_ids.includes(account) && e5 == 'E35'){
+        accepted_ids.push(account)
+      }
+    });
+
     return accepted_ids
   }
 
@@ -62754,15 +62779,21 @@ class App extends Component {
       const chunk = chunks[i]
       await this.perform_bulk_translation_of_objects(chunk, true)
     }
+  }
 
-
+  async load_socket_object_views(){
+    console.log('load_socket_object_views', 'beginning to load socket object views...')
     const socket_posts_e5s = this.state.e5s['data'];
     for(var p=0; p<socket_posts_e5s.length; p++){
       const focused_e5 = socket_posts_e5s[p];
       const posts = this.state.socket_created_posts[focused_e5] || []
       const jobs = this.state.socket_created_jobs[focused_e5] || []
-      const e5_ids = posts.map(obj => obj['e5_id']).concat(jobs.map(obj => obj['e5_id']))
-      if(e5_ids.length > 0) await this.fetch_and_set_loaded_object_views(e5_ids, focused_e5)
+      const bags = this.state.socket_created_bags[focused_e5] || []
+      const e5_ids = posts.map(obj => obj['e5_id']).concat(jobs.map(obj => obj['e5_id']), bags.map(obj => obj['e5_id']))
+      const final_e5_ids = e5_ids.filter(id => this.state.object_view_data[id] == null).map(id => id.replace(focused_e5, ''))
+      if(final_e5_ids.length > 0){
+        await this.fetch_and_set_loaded_object_views(final_e5_ids, focused_e5)
+      }
     } 
   }
 
@@ -70704,7 +70735,7 @@ class App extends Component {
 
         this.setState({socket_created_jobs: created_jobs_clone, created_job_mappings: created_jobs_mapping_clone })
 
-        this.fetch_and_set_loaded_object_views([job['e5_id']], e5)
+        // this.fetch_and_set_loaded_object_views([job['id']], e5)
         // this.perform_bulk_translation_of_objects([job])
         // if(am_I_the_author == true){
         //   await this.wait(300)
@@ -70765,7 +70796,7 @@ class App extends Component {
         created_posts_clone[e5] = created_posts
         this.setState({socket_created_posts: created_posts_clone });
 
-        this.fetch_and_set_loaded_object_views([obj['e5_id']], e5)
+        // this.fetch_and_set_loaded_object_views([obj['id']], e5)
         // this.perform_bulk_translation_of_objects([obj])
         // if(am_I_the_author == true){
         //   await this.wait(300)
@@ -73613,7 +73644,7 @@ class App extends Component {
         created_posts_clone[e5] = created_bags
         this.setState({socket_created_bags: created_posts_clone });
 
-        this.fetch_and_set_loaded_object_views([bag['e5_id']], e5)
+        // this.fetch_and_set_loaded_object_views([bag['id']], e5)
         // this.perform_bulk_translation_of_objects([bag])
       }
     }
