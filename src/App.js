@@ -10431,9 +10431,9 @@ class App extends Component {
   }
 
   validate_bitcoin_address(address) {
-    const network = bitcoin.networks.bitcoin;
+    const network = utxolib.networks.bitcoin;
     try {
-      bitcoin.address.toOutputScript(address, network); // Tries to convert address to script
+      utxolib.address.toOutputScript(address.trim(), network); // Tries to convert address to script
       return true; // If it doesn't throw an error, the address is valid
     } catch (error) {
       return false; // If an error is thrown, the address is invalid
@@ -10441,18 +10441,18 @@ class App extends Component {
   }
 
   validate_bitcion_cash_address(address){
+    const network = utxolib.networks.bitcoincash;
     try {
-      var isValidAddress = bchaddr.isValidAddress;
-      return isValidAddress(address)// Tries to convert address to script
+      utxolib.addressFormat.toOutputScriptTryFormats(address.trim(), network);
     } catch (error) {
       return false; // If an error is thrown, the address is invalid
     }
   }
 
   validate_litecoin_address(address){
-    const network = bitcoin.networks.litecoin;
+    const network = utxolib.networks.litecoin;
     try {
-      bitcoin.address.toOutputScript(address, network); // Tries to convert address to script
+      utxolib.address.toOutputScript(address.trim(), network); // Tries to convert address to script
       return true; // If it doesn't throw an error, the address is valid
     } catch (error) {
       return false; // If an error is thrown, the address is invalid

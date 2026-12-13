@@ -9910,7 +9910,7 @@ class StackPage extends Component {
                     exchange_data.forEach((transfer_item, index) => {
                         final_object_value_transfer_data.push({
                             'exchange':transfer_item['token'], 
-                            'amount':transfer_item['target_amount']
+                            'amount':transfer_item['amount']
                         })
                     });
 
