@@ -304,6 +304,21 @@ import e5_logo_darkpink from './assets/e5_logo_darkpurple.png'
 import e5_logo_orange from './assets/e5_logo_orange.png'
 import e5_logo_darkorange from './assets/e5_logo_darkorange.png'
 
+import search_icon from './assets/search_icon.png'
+import search_icon_dark from './assets/search_icon_dark.png'
+import search_icon_green from './assets/search_icon_green.png'
+import search_icon_blue from './assets/search_icon_blue.png'
+import search_icon_red from './assets/search_icon_red.png'
+import search_icon_yellow from './assets/search_icon_yellow.png'
+import search_icon_pink from './assets/search_icon_pink.png'
+import search_icon_orange from './assets/search_icon_orange.png'
+import search_icon_darkgreen from './assets/search_icon_darkgreen.png'
+import search_icon_darkred from './assets/search_icon_darkred.png'
+import search_icon_darkblue from './assets/search_icon_darkblue.png'
+import search_icon_darkyellow from './assets/search_icon_darkyellow.png'
+import search_icon_darkpink from './assets/search_icon_darkpink.png'
+import search_icon_darkorange from './assets/search_icon_darkorange.png'
+
 // import darkblue1 from './assets/darkblue1.jpg'
 // import darkblue2 from './assets/darkblue2.jpg'
 // import darkblue3 from './assets/darkblue3.jpg'
@@ -947,7 +962,7 @@ function clone(obj) {
 }
 
 function getOS() {
-  return 'macOS'
+  // return 'macOS'
   if(iOS()) return 'iOS'
   const userAgent = window.navigator.userAgent,
       platform = window.navigator?.userAgentData?.platform || window.navigator.platform,
@@ -2395,13 +2410,13 @@ class App extends Component {
         web3:['https://rpc.api.moonbeam.network'],
         token:'GLMR',
         e5_address:'', /* 0x6433Ec901f5397106Ace7018fBFf15cf7434F6b6 */
-        first_block:4910897, end_image:'https://nftstorage.link/ipfs/bafkreie6krbxayljpkyl4tdyz554us6i4razp2a5b3wuu77h4prq2n7xju', spend_image:'https://nftstorage.link/ipfs/bafkreibf3jqav6igwprq4wzgf24xbzl6eq44lfjv7anbsd2ufirjjbwu5m', ether_image:'moonbeam_logo', iteration:10_000, url:0, active:false, e5_img:null, id: ChainId.MOO, external_swappers:['lifi'],changenow_object: get_changenow_object()
+        first_block:4910897, end_image:'https://nftstorage.link/ipfs/bafkreie6krbxayljpkyl4tdyz554us6i4razp2a5b3wuu77h4prq2n7xju', spend_image:'https://nftstorage.link/ipfs/bafkreibf3jqav6igwprq4wzgf24xbzl6eq44lfjv7anbsd2ufirjjbwu5m', ether_image:'moonbeam_logo', iteration:10_000, url:0, active:false, e5_img:null, id: ChainId.MOO, external_swappers:[],changenow_object: get_changenow_object()
       },
       'E105':{
         web3:['https://rpc.api.moonriver.moonbeam.network', 'https://moonriver.unitedbloc.com:2000'],
         token:'MOVR',
         e5_address:'',/* 0x6433Ec901f5397106Ace7018fBFf15cf7434F6b6 */
-        first_block:5587390, end_image:'https://nftstorage.link/ipfs/bafkreicfqe6oih24rzjc4vkqv6rmamoia6jshilwqhoc7b6qwvoxaftg74', spend_image:'https://nftstorage.link/ipfs/bafkreibhweqzoh2ntnfexepezpt2ktat3wemkc2egjcrliwasz3v2tzyga', ether_image:'moonriver_logo', iteration:40_000, url:0, active:false, e5_img:null, id: ChainId.MOR, external_swappers:['lifi'],changenow_object: get_changenow_object()
+        first_block:5587390, end_image:'https://nftstorage.link/ipfs/bafkreicfqe6oih24rzjc4vkqv6rmamoia6jshilwqhoc7b6qwvoxaftg74', spend_image:'https://nftstorage.link/ipfs/bafkreibhweqzoh2ntnfexepezpt2ktat3wemkc2egjcrliwasz3v2tzyga', ether_image:'moonriver_logo', iteration:40_000, url:0, active:false, e5_img:null, id: ChainId.MOR, external_swappers:[],changenow_object: get_changenow_object()
       },
       'E115':{
         web3:['https://xdc.public-rpc.com'],
@@ -2531,7 +2546,7 @@ class App extends Component {
         web3:['https://api.harmony.one'],
         token:'ONE',
         e5_address:'', /* 0xC621A0305D1826AB1E24C7d78792035cD9204eD4 */
-        first_block:50166065, end_image:'https://nftstorage.link/ipfs/bafkreiehe7jgkkhkb6rwh6o3eirbi4hr6rvm256gxuxnpltbcjiymsnaji', spend_image:'https://nftstorage.link/ipfs/bafkreihyjmhty3kqxvicghsh2apwd4n2grvmhcadwuzfuqtpcm4c2h7jwm', ether_image:'harmony_logo'/* 'https://nftstorage.link/ipfs/bafkreidqivbjiabs2zcyj2qljx5u4wytvhoctjkq4kjrleuyxjrhz3xjl4' */, iteration:1_024/* this limit is horrible. bad blockchain. */, url:0, active:false, e5_img:null, id: ChainId.ONE, external_swappers:['lifi', 'changenow'], changenow_object: get_changenow_object("Harmony")
+        first_block:50166065, end_image:'https://nftstorage.link/ipfs/bafkreiehe7jgkkhkb6rwh6o3eirbi4hr6rvm256gxuxnpltbcjiymsnaji', spend_image:'https://nftstorage.link/ipfs/bafkreihyjmhty3kqxvicghsh2apwd4n2grvmhcadwuzfuqtpcm4c2h7jwm', ether_image:'harmony_logo'/* 'https://nftstorage.link/ipfs/bafkreidqivbjiabs2zcyj2qljx5u4wytvhoctjkq4kjrleuyxjrhz3xjl4' */, iteration:1_024/* this limit is horrible. bad blockchain. */, url:0, active:false, e5_img:null, id: ChainId.ONE, external_swappers:[], changenow_object: get_changenow_object("Harmony")
       },
       'E315':{
         web3:['https://rpc-mainnet.findora.org'],
@@ -2819,7 +2834,7 @@ class App extends Component {
         web3:['https://json-rpc.evm.iotaledger.net'],
         token:'IOTAE',
         e5_address:'',
-        first_block:0, end_image:null, spend_image:null, ether_image:iotaevm_logo, iteration:400_000, url:0, active:false, e5_img:null, external_swappers:[],changenow_object: get_changenow_object(), parent_coin:'IOTA'
+        first_block:0, end_image:null, spend_image:null, ether_image: iotaevm_logo, iteration:400_000, url:0, active:false, e5_img:null, external_swappers:[],changenow_object: get_changenow_object(), parent_coin:'IOTA'
       },
       'E795':{
         web3:['https://public-en.node.kaia.io'],
@@ -8109,7 +8124,8 @@ class App extends Component {
         'backgrounds':[],
         'page_background':default_page_background,
         'puzzle_background':puzzle_background,
-        'custom_page_backgrounds':[custom_background, custom_background2, custom_background3]
+        'custom_page_backgrounds':[custom_background, custom_background2, custom_background3],
+        'search':search_icon,
       }
     }
     else if(theme == this.getLocale()['1418']/* 'dark' */){
@@ -8158,7 +8174,8 @@ class App extends Component {
         'backgrounds':[],
         'page_background':default_page_background_dark_grey,
         'puzzle_background':puzzle_background_dark_grey,
-        'custom_page_backgrounds':[custom_background_dark, custom_background2_dark, custom_background3_dark]
+        'custom_page_backgrounds':[custom_background_dark, custom_background2_dark, custom_background3_dark],
+        'search':search_icon_dark,
       }
     }
     else if(theme == this.getLocale()['2740']/* midnight */){
@@ -8206,7 +8223,8 @@ class App extends Component {
         'backgrounds':[],
         'page_background':default_page_background_dark,
         'puzzle_background':puzzle_background_dark,
-        'custom_page_backgrounds':[custom_background_dark, custom_background2_dark, custom_background3_dark]
+        'custom_page_backgrounds':[custom_background_dark, custom_background2_dark, custom_background3_dark],
+        'search':search_icon_dark,
       }
     }
 
@@ -8260,6 +8278,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkgreen5.jpg'],
         'page_background':default_page_background_green,
         'custom_page_backgrounds':[custom_background_green, custom_background2_green, custom_background3_green],
+        'search':search_icon_green,
       }
     }
     if(theme == this.getLocale()['3056']/* 'light-green' */){
@@ -8310,6 +8329,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightgreen5.jpg'],
         'page_background':default_page_background_green,
         'custom_page_backgrounds':[custom_background_darkgreen, custom_background2_darkgreen, custom_background3_darkgreen],
+        'search':search_icon_darkgreen,
       }
     }
 
@@ -8363,6 +8383,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkred5.jpg'],
         'page_background':default_page_background_red,
         'custom_page_backgrounds':[custom_background_red, custom_background2_red, custom_background3_red],
+        'search':search_icon_red,
       }
     }
     if(theme == this.getLocale()['3058']/* 'light-red' */){
@@ -8413,6 +8434,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightred5.jpg'],
         'page_background':default_page_background_red,
         'custom_page_backgrounds':[custom_background_darkred, custom_background2_darkred, custom_background3_darkred],
+        'search':search_icon_darkred,
       }
     }
 
@@ -8467,6 +8489,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkblue5.jpg'],
         'page_background':default_page_background_blue,
         'custom_page_backgrounds':[custom_background_blue, custom_background2_blue, custom_background3_blue],
+        'search':search_icon_blue,
       }
     }
     if(theme == this.getLocale()['3060']/* 'light-blue' */){
@@ -8518,6 +8541,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightblue5.jpg'],
         'page_background':default_page_background_blue,
         'custom_page_backgrounds':[custom_background_darkblue, custom_background2_darkblue, custom_background3_darkblue],
+        'search':search_icon_darkblue,
       }
     }
 
@@ -8572,6 +8596,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkyellow5.jpg'],
         'page_background':default_page_background_yellow,
         'custom_page_backgrounds':[custom_background_yellow, custom_background2_yellow, custom_background3_yellow],
+        'search':search_icon_yellow,
       }
     }
     if(theme == this.getLocale()['3062']/* 'light-yellow' */){
@@ -8622,6 +8647,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightyellow5.jpg'],
         'page_background':default_page_background_yellow,
         'custom_page_backgrounds':[custom_background_darkyellow, custom_background2_darkyellow, custom_background3_darkyellow],
+        'search':search_icon_darkyellow,
       }
     }
 
@@ -8675,6 +8701,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkpink5.jpg'],
         'page_background':default_page_background_pink,
         'custom_page_backgrounds':[custom_background_pink, custom_background2_pink, custom_background3_pink],
+        'search':search_icon_pink,
       }
     }
     if(theme == this.getLocale()['3064']/* 'light-pink' */){
@@ -8725,6 +8752,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightpink5.jpg'],
         'page_background':default_page_background_pink,
         'custom_page_backgrounds':[custom_background_darkpink, custom_background2_darkpink, custom_background3_darkpink],
+        'search':search_icon_darkpink,
       }
     }
 
@@ -8778,6 +8806,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/darkorange5.jpg'],
         'page_background':default_page_background_orange,
         'custom_page_backgrounds':[custom_background_orange, custom_background2_orange, custom_background3_orange],
+        'search':search_icon_orange,
       }
     }
     if(theme == this.getLocale()['3066']/* 'light-orange' */){
@@ -8828,6 +8857,7 @@ class App extends Component {
           'https://raw.githubusercontent.com/B35000/country_cities/refs/heads/master/e5_custom_backgrounds/lightorange5.jpg'],
         'page_background':default_page_background_orange,
         'custom_page_backgrounds':[custom_background_darkorange, custom_background2_darkorange, custom_background3_darkorange],
+        'search':search_icon_darkorange,
       }
     }
 
@@ -8921,7 +8951,6 @@ class App extends Component {
           {this.render_view_bag_application_contract_bottomsheet()}
           {this.render_direct_purchase_bottomsheet()}
           {this.render_clear_purchase_bottomsheet()}
-          {this.render_scan_code_bottomsheet()}
           {this.render_send_job_request_bottomsheet()}
           {this.render_view_job_request_bottomsheet()}
           {this.render_enter_contract_bottomsheet()}
@@ -9005,6 +9034,7 @@ class App extends Component {
           {this.render_terms_of_service_bottomsheet()}
           {this.render_view_number_bottomsheet()}
 
+          {this.render_scan_code_bottomsheet()}
           {this.render_synchronizing_bottomsheet()}
           
           {this.render_toast_container()}
@@ -10290,7 +10320,7 @@ class App extends Component {
     var size = this.getScreenSize();
     return(
       <div /* style={{ height: this.state.height-60, 'background-color': background_color, 'border-style': 'solid', 'border-color': overlay_shadow_color, 'border-radius': '5px 5px 0px 0px', 'border-width': '0px', 'box-shadow': '0px 0px 0px 0px '+overlay_shadow_color,'margin': '0px 0px 0px 0px', 'overflow-y':'auto', backgroundImage: `${this.linear_gradient_text(background_color)}, url(${this.get_default_background()})`, backgroundRepeat: 'no-repeat', backgroundSize: 'cover',}} */>
-        <SendReceiveCoinPage ref={this.send_receive_coin_page}  app_state={this.state} get_account_id_from_alias={this.get_account_id_from_alias.bind(this)} show_view_iframe_link_bottomsheet={this.show_view_iframe_link_bottomsheet.bind(this)}view_number={this.view_number.bind(this)} size={size} width={this.state.width} height={this.state.height} notify={this.prompt_top_notification.bind(this)} theme={this.state.theme} show_dialog_bottomsheet={this.show_dialog_bottomsheet.bind(this)} check_if_recipient_address_is_valid={this.check_if_recipient_address_is_valid.bind(this)} broadcast_transaction={this.broadcast_transaction.bind(this)} estimate_arweave_network_fees={this.estimate_arweave_network_fees.bind(this)} validate_arweave_address={this.validate_arweave_address.bind(this)} send_coin_request_message={this.send_coin_request_message.bind(this)} hash_data_with_randomizer={this.hash_data_with_randomizer.bind(this)}
+        <SendReceiveCoinPage ref={this.send_receive_coin_page}  app_state={this.state} get_account_id_from_alias={this.get_account_id_from_alias.bind(this)} show_view_iframe_link_bottomsheet={this.show_view_iframe_link_bottomsheet.bind(this)}view_number={this.view_number.bind(this)} size={size} width={this.state.width} height={this.state.height} notify={this.prompt_top_notification.bind(this)} theme={this.state.theme} show_dialog_bottomsheet={this.show_dialog_bottomsheet.bind(this)} check_if_recipient_address_is_valid={this.check_if_recipient_address_is_valid.bind(this)} broadcast_transaction={this.broadcast_transaction.bind(this)} estimate_arweave_network_fees={this.estimate_arweave_network_fees.bind(this)} validate_arweave_address={this.validate_arweave_address.bind(this)} send_coin_request_message={this.send_coin_request_message.bind(this)} hash_data_with_randomizer={this.hash_data_with_randomizer.bind(this)} start_scan={this.start_scan.bind(this)}
         
         />
       </div>
@@ -14100,7 +14130,9 @@ class App extends Component {
         else if(stack[i].type == this.getLocale()['3073']/* 'vote-poll' */){
           const t = stack[i];
           const object = t.poll_object;
-          poll_record_e5_ids.push(object['e5_id'])
+          var id = object['id']
+          var vote_array = this.state.object_votes[id] == null ? [] : this.state.object_votes[id]
+          if(vote_array.length == 0) poll_record_e5_ids.push(object['e5_id'])
         }
         else if(stack[i].type == this.getLocale()['1513']/* 'accept-job-application' */){
           const t = stack[i]
@@ -22970,13 +23002,23 @@ class App extends Component {
     if(this.state.scan_code_bottomsheet2 != true) return;
     var background_color = this.state.theme['send_receive_ether_background_color'];
     var size = this.getScreenSize();
-    return(
-      <SwipeableBottomSheet  overflowHeight={0} marginTop={0} onChange={this.open_scan_code_bottomsheet.bind(this)} open={this.state.scan_code_bottomsheet} style={{'z-index':'5'}} bodyStyle={{'background-color': 'transparent'}} overlayStyle={{'background-color': this.state.theme['send_receive_ether_overlay_background'],'box-shadow': '0px 0px 0px 0px '+this.state.theme['send_receive_ether_overlay_shadow']}}>
-          <div style={{ height: this.state.height-90, 'background-color': background_color, 'border-style': 'solid', 'border-color': this.state.theme['send_receive_ether_overlay_background'], 'border-radius': '1px 1px 0px 0px', 'border-width': '0px', 'box-shadow': '0px 0px 2px 1px '+this.state.theme['send_receive_ether_overlay_shadow'],'margin': '0px 0px 0px 0px','overflow-y':'auto', backgroundImage: `${this.linear_gradient_text(background_color)}, url(${this.get_default_background()})`, backgroundRepeat: 'no-repeat', backgroundSize: 'cover',}}>  
-            <ScanQrPage ref={this.scan_code_page} app_state={this.state} get_account_id_from_alias={this.get_account_id_from_alias.bind(this)} show_view_iframe_link_bottomsheet={this.show_view_iframe_link_bottomsheet.bind(this)}view_number={this.view_number.bind(this)} size={size} height={this.state.height} theme={this.state.theme} notify={this.prompt_top_notification.bind(this)} finish_scan={this.finish_scan.bind(this)}/>
-          </div>
-      </SwipeableBottomSheet>
+
+    return this.renderBottomSheet(
+      <ScanQrPage ref={this.scan_code_page} app_state={this.state} get_account_id_from_alias={this.get_account_id_from_alias.bind(this)} show_view_iframe_link_bottomsheet={this.show_view_iframe_link_bottomsheet.bind(this)}view_number={this.view_number.bind(this)} size={size} height={this.state.height} width={this.state.width} theme={this.state.theme} notify={this.prompt_top_notification.bind(this)} finish_scan={this.finish_scan.bind(this)}/>,
+      this.state.scan_code_bottomsheet,
+      this.open_scan_code_bottomsheet,
+      390,
+      true, [], 0, {},
+      'auto'
     )
+
+    // return(
+    //   <SwipeableBottomSheet  overflowHeight={0} marginTop={0} onChange={this.open_scan_code_bottomsheet.bind(this)} open={this.state.scan_code_bottomsheet} style={{'z-index':'5'}} bodyStyle={{'background-color': 'transparent'}} overlayStyle={{'background-color': this.state.theme['send_receive_ether_overlay_background'],'box-shadow': '0px 0px 0px 0px '+this.state.theme['send_receive_ether_overlay_shadow']}}>
+    //       <div style={{ height: this.state.height-90, 'background-color': background_color, 'border-style': 'solid', 'border-color': this.state.theme['send_receive_ether_overlay_background'], 'border-radius': '1px 1px 0px 0px', 'border-width': '0px', 'box-shadow': '0px 0px 2px 1px '+this.state.theme['send_receive_ether_overlay_shadow'],'margin': '0px 0px 0px 0px','overflow-y':'auto', backgroundImage: `${this.linear_gradient_text(background_color)}, url(${this.get_default_background()})`, backgroundRepeat: 'no-repeat', backgroundSize: 'cover',}}>  
+    //         <ScanQrPage ref={this.scan_code_page} app_state={this.state} get_account_id_from_alias={this.get_account_id_from_alias.bind(this)} show_view_iframe_link_bottomsheet={this.show_view_iframe_link_bottomsheet.bind(this)}view_number={this.view_number.bind(this)} size={size} height={this.state.height} theme={this.state.theme} notify={this.prompt_top_notification.bind(this)} finish_scan={this.finish_scan.bind(this)}/>
+    //       </div>
+    //   </SwipeableBottomSheet>
+    // )
   }
 
   open_scan_code_bottomsheet(){
@@ -23006,19 +23048,14 @@ class App extends Component {
     }
   }
 
-  show_scan_code_bottomsheet(option){
+  start_scan(page){
     this.open_scan_code_bottomsheet()
     var me = this;
     setTimeout(function() {
       if(me.scan_code_page.current != null){
-        me.scan_code_page.current.set_page(option)
+        me.scan_code_page.current.set_page(page)
       }
     }, (1 * 1100));
-    
-  }
-
-  start_scan(page){
-    this.show_scan_code_bottomsheet(page)
   }
 
   finish_scan(data, page){
@@ -23031,6 +23068,16 @@ class App extends Component {
     else if(page == 'send_receive_ether_page'){
       if(this.send_receive_ether_page.current != null){
         this.send_receive_ether_page.current.set_scan_data(data)
+      }
+    }
+    else if(page == 'send_receive_coin_page'){
+      if(this.send_receive_coin_page.current != null){
+        this.send_receive_coin_page.current.set_scan_data(data)
+      }
+    }
+    else if(page == 'quick_send_page'){
+      if(this.quick_send_page.current != null){
+        this.quick_send_page.current.set_scan_data(data)
       }
     }
   }
@@ -33083,7 +33130,7 @@ class App extends Component {
     
     return this.renderBottomSheet(
       <QuickTransferPage ref={this.quick_send_page} app_state={this.state} get_account_id_from_alias={this.get_account_id_from_alias.bind(this)} show_view_iframe_link_bottomsheet={this.show_view_iframe_link_bottomsheet.bind(this)} view_number={this.view_number.bind(this)} size={size} height={this.state.height} theme={this.state.theme} notify={this.prompt_top_notification.bind(this)} start_quick_transfers={this.start_quick_transfers.bind(this)}
-      calculate_actual_balance={this.calculate_actual_balance.bind(this)} show_images={this.show_images.bind(this)} get_local_storage_data_if_enabled={this.get_local_storage_data_if_enabled.bind(this)} set_local_storage_data_if_enabled={this.set_local_storage_data_if_enabled.bind(this)} show_dialog_bottomsheet={this.show_dialog_bottomsheet.bind(this)} hash_data_with_randomizer={this.hash_data_with_randomizer.bind(this)}
+      calculate_actual_balance={this.calculate_actual_balance.bind(this)} show_images={this.show_images.bind(this)} get_local_storage_data_if_enabled={this.get_local_storage_data_if_enabled.bind(this)} set_local_storage_data_if_enabled={this.set_local_storage_data_if_enabled.bind(this)} show_dialog_bottomsheet={this.show_dialog_bottomsheet.bind(this)} hash_data_with_randomizer={this.hash_data_with_randomizer.bind(this)} start_scan={this.start_scan.bind(this)}
       />,
       this.state.quick_send_bottomsheet,
       this.open_quick_send_bottomsheet,
@@ -57634,7 +57681,7 @@ class App extends Component {
     const file_names = await this.upload_multiple_encrypted_datas_to_nitro_node(file_datas, file_types, nitro_object, node_details, total_size, file_sizes)
 
     for(var n=0; n<redundancy_nitros.length; n++){
-      const redundant_nitro_node_details = this.props.app_state.nitro_node_details[redundancy_nitros[n]['e5_id']]
+      const redundant_nitro_node_details = this.state.nitro_node_details[redundancy_nitros[n]['e5_id']]
       await this.upload_multiple_encrypted_datas_to_nitro_node(file_datas, file_types, redundancy_nitros[n], redundant_nitro_node_details, total_size, file_sizes)
     }
     if(file_names == null){

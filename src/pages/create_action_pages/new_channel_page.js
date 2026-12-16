@@ -278,8 +278,8 @@ class NewChannelPage extends Component {
     render(){
         return(
             <div style={{'padding':'10px 10px 0px 10px'}}>
-                <div style={{'display': 'flex','flex-direction': 'row','margin':'0px 0px 0px 0px', width: this.props.app_state.width-(35 + (this.props.app_state.rounded_edges == this.props.app_state.loc['1593li']/* sharp */ ? 0 : 10 ))}}>
-                    <div style={{'padding': '0px 0px 0px 0px', width:this.props.app_state.width-(65+ (this.props.app_state.rounded_edges == this.props.app_state.loc['1593li']/* sharp */ ? 0 : 10 ))}}>
+                <div style={{'display': 'flex','flex-direction': 'row','margin':'0px 0px 0px 0px', width: this.props.app_state.width-20}}>
+                    <div style={{'padding': '0px 0px 0px 0px', width:this.props.app_state.width-60}}>
                         <Tags font={this.props.app_state.font} page_tags_object={this.state.get_new_job_page_tags_object} tag_size={'l'} when_tags_updated={this.when_new_job_page_tags_updated.bind(this)} theme={this.props.theme} app_state={this.props.app_state}/>
                     </div>
                     <div style={{'padding': '0px 10px 0px 0px', width:40}}>
@@ -587,12 +587,12 @@ class NewChannelPage extends Component {
                 <Tags font={this.props.app_state.font} page_tags_object={this.state.get_content_channeling_object} tag_size={'l'} when_tags_updated={this.when_get_content_channeling_object_updated.bind(this)} theme={this.props.theme}/>
 
 
-                {this.render_detail_item('0')}
+                {/* {this.render_detail_item('0')}
 
                 
-                {this.render_detail_item('3', {'title':this.props.app_state.loc['162bb']/* 'Channel Voice Chat.' */, 'details':this.props.app_state.loc['162bc']/* 'If set to enabled, voice chat will be enabled for participants of the group chat.' */, 'size':'l'})}
+                {this.render_detail_item('3', {'title':this.props.app_state.loc['162bb'] 'Channel Voice Chat.' , 'details':this.props.app_state.loc['162bc'] 'If set to enabled, voice chat will be enabled for participants of the group chat.', 'size':'l'})}
                 <div style={{height:10}}/>
-                <Tags font={this.props.app_state.font} page_tags_object={this.state.get_channel_voice_chat_enabled_object} tag_size={'l'} when_tags_updated={this.when_get_channel_voice_chat_enabled_object_updated.bind(this)} theme={this.props.theme}/>
+                <Tags font={this.props.app_state.font} page_tags_object={this.state.get_channel_voice_chat_enabled_object} tag_size={'l'} when_tags_updated={this.when_get_channel_voice_chat_enabled_object_updated.bind(this)} theme={this.props.theme}/> */}
 
 
                 {this.render_previous_edits_if_existing()}

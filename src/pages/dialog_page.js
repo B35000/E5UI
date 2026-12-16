@@ -16358,6 +16358,17 @@ return data['data']
                 {this.render_gas_price_options()}
                 <div style={{height:10}}/>
 
+                {this.props.app_state.locked_wallet_hashed_password != '' && (
+                    <div>
+                        {this.render_detail_item('0')}
+                        {this.render_detail_item('3', {'title':this.props.app_state.loc['2954m']/* 'Wallet Password.' */, 'details':this.props.app_state.loc['2954n']/* 'If you locked your wallet, set the password used here.' */, 'size':'l'})}
+                        <div style={{height: 10}}/>
+
+                        <TextInput font={this.props.app_state.font} height={30} placeholder={this.props.app_state.loc['3055nm']/* 'Passcode...' */} when_text_input_field_changed={this.when_passcode_input_field_changed.bind(this)} text={this.state.cypher_passcode} theme={this.props.theme} adjust_height={false} type={'password'} />
+                        <div style={{height: 10}}/>
+                    </div>
+                )}
+
                 <div style={{'padding': '5px'}} onClick={() => this.begin_transfers()}>
                     {this.render_detail_item('5', {'text':this.props.app_state.loc['3055qd']/* Confirm Transfers' */, 'action':''})}
                 </div>
@@ -16629,12 +16640,20 @@ return data['data']
 
     
     begin_transfers(){
-        this.props.open_dialog_bottomsheet()
-        const price_data = this.state.data['price_data']
-        const selected_item = this.state.data['type']
-        const identifier = this.state.data['identifier']
-        const selected_gas_prices = this.get_selected_gas_price_data()
-        this.props.start_quick_transfer_action(price_data, selected_gas_prices, selected_item, identifier)
+        if(this.props.app_state.locked_wallet_hashed_password != '' && this.state.cypher_passcode.trim() == ''){
+            this.props.notify(this.props.app_state.loc['1593mg']/* 'You need to set your password.' */, 4000)
+        }
+        else if(this.props.app_state.locked_wallet_hashed_password != '' && !this.does_password_match_hash(this.state.cypher_passcode.trim())){
+            this.props.notify(this.props.app_state.loc['2954o']/* 'The password you\'ve set is incorrect.' */, 4000)
+        }
+        else{
+            this.props.open_dialog_bottomsheet()
+            const price_data = this.state.data['price_data']
+            const selected_item = this.state.data['type']
+            const identifier = this.state.data['identifier']
+            const selected_gas_prices = this.get_selected_gas_price_data()
+            this.props.start_quick_transfer_action(price_data, selected_gas_prices, selected_item, identifier)
+        }
     }
 
     get_selected_gas_price_data(){
@@ -22013,8 +22032,6 @@ return data['data']
             return(
                 <div>
                     {this.view_wallet_address_qr_code_data()}
-                    {this.render_detail_item('0')}
-                    {this.render_detail_item('0')}
                 </div>
             )
         }
@@ -22023,8 +22040,6 @@ return data['data']
                 <div className="row">
                     <div className="col-6" style={{'padding': '10px 10px 10px 10px'}}>
                         {this.view_wallet_address_qr_code_data()}
-                        {this.render_detail_item('0')}
-                        {this.render_detail_item('0')}
                     </div>
                     <div className="col-6" style={{'padding': '10px 10px 10px 10px'}}>
                         {this.render_empty_views(3)}
@@ -22038,8 +22053,6 @@ return data['data']
                 <div className="row">
                     <div className="col-5" style={{'padding': '10px 10px 10px 10px'}}>
                         {this.view_wallet_address_qr_code_data()}
-                        {this.render_detail_item('0')}
-                        {this.render_detail_item('0')}
                     </div>
                     <div className="col-5" style={{'padding': '10px 10px 10px 10px'}}>
                         {this.render_empty_views(3)}
@@ -22248,7 +22261,7 @@ return data['data']
     /* renders the specific element in the post or detail object */
     render_detail_item(item_id, object_data){
         var uploaded_data = {}
-        if(item_id == '3' || item_id == '7' || item_id == '8'|| item_id == '9' || item_id == '11' || item_id == '12' || item_id == '13' || item_id == '14') uploaded_data = this.props.app_state.uploaded_data
+        if(item_id == '3' || item_id == '7' || item_id == '8'|| item_id == '9' || item_id == '11' || item_id == '12' || item_id == '13' || item_id == '14' || item_id == '2') uploaded_data = this.props.app_state.uploaded_data
         return(
             <div>
                 <ViewGroups token_name_thumbnail_directory={this.props.app_state?.token_name_thumbnail_directory} e5s={this.props.app_state?.e5s} show_view_iframe_link_bottomsheet={this.props.show_view_iframe_link_bottomsheet.bind(this)} uploaded_data={uploaded_data} graph_type={this.props.app_state.graph_type} font={this.props.app_state.font} item_id={item_id} show_images={this.props.show_images.bind(this)} object_data={object_data} theme={this.props.theme} width={this.props.app_state.width}

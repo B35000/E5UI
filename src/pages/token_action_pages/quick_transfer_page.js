@@ -84,7 +84,7 @@ class QuickTransferPage extends Component {
                     </div>
                 </div>
 
-                <div style={{'margin':'10px 0px 0px 0px'}}>
+                <div style={{'margin':'10px 0px 0px 0px', overflow: 'auto', maxHeight: this.props.height-130}}>
                     {this.render_everything()}   
                 </div>
             </div>
@@ -171,12 +171,31 @@ class QuickTransferPage extends Component {
         }
     }
 
+    render_scan_code_ui(){
+        const alpha = this.props.app_state.os != 'Android' && this.props.app_state.os != 'iOS' ? 0.5 : 1.0
+        const start_scan = () => {
+            if(this.props.app_state.os == 'Android' || this.props.app_state.os == 'iOS'){
+                this.props.start_scan('quick_send_page')
+            }
+        }
+        return(
+            <div style={{opacity: alpha}}>
+                <div style={{'padding': '5px'}} onClick={()=>start_scan()}>
+                    {this.render_detail_item('5',{'text':this.props.app_state.loc['3106u']/* 'From Qr-Code ⛶' */, 'action':''})}
+                </div>
+            </div>
+        )
+    }
+
     render_select_amount_data(){
         return(
             <div>
                 {this.render_detail_item('4', {'font':this.props.app_state.font, 'textsize':'15px', 'text':this.props.app_state.loc['3106a']/* 'Quickly transfer some end or spend from your account to another account.' */})}
-                <div style={{height:10}}/> 
 
+                <div style={{height:10}}/> 
+                {this.render_scan_code_ui()}
+
+                <div style={{height:10}}/>
                 {this.render_my_balances()}
                 {this.render_detail_item('0')}  
 
@@ -195,22 +214,86 @@ class QuickTransferPage extends Component {
                 <div style={{height:10}}/>
                 <TextInput font={this.props.app_state.font} height={30} placeholder={this.props.app_state.loc['1025']/* 'Recipient ID' */} when_text_input_field_changed={this.when_recipient_input_field_changed.bind(this)} text={this.state.recipient_id} theme={this.props.theme}/>
                 {this.load_account_suggestions()}                
-                
-                
-
-                {this.props.app_state.locked_wallet_hashed_password != '' && (
-                    <div>
-                        {this.render_detail_item('0')}
-                        {this.render_detail_item('3', {'title':this.props.app_state.loc['2954m']/* 'Wallet Password.' */, 'details':this.props.app_state.loc['2954n']/* 'If you locked your wallet, set the password used here.' */, 'size':'l'})}
-                        <div style={{height: 10}}/>
-
-                        <TextInput font={this.props.app_state.font} height={30} placeholder={this.props.app_state.loc['3055nm']/* 'Passcode...' */} when_text_input_field_changed={this.when_passcode_input_field_changed.bind(this)} text={this.state.cypher_passcode} theme={this.props.theme} adjust_height={false} type={'password'} />
-                        <div style={{height: 10}}/>
-                    </div>
-                )}
 
             </div>
         )
+    }
+
+    set_scan_data(data){
+        const selected_item = this.get_selected_item(this.state.new_transfers_title_tags_object, 'e')
+
+        if(selected_item == this.props.app_state.loc['3106']/* 'quick-transfer' */){
+            var price_data_clone = this.state.price_data.slice()
+            var counted_inserts = 0;
+            try{
+                const object_data = JSON.parse(data);
+                object_data['data'].forEach(entry => {
+                    const exchange_id = entry['exchange'];
+                    const amount = entry['amount'];
+                    const recipient = entry['recipient'];
+                    if(
+                        this.state.price_data.length < 23 && 
+                        exchange_id != null && 
+                        amount != null && 
+                        recipient != null && 
+                        !isNaN(exchange_id) && 
+                        parseInt(exchange_id) > 0 && 
+                        !exchange_id.includes('.') && 
+                        this.does_exchange_exist(exchange_id) &&
+                        /^\d+$/.test(amount) == true &&
+                        /^\d+$/.test(recipient) == true &&
+                        /^\d+$/.test(exchange_id) == true
+                    ){
+                        price_data_clone.push({'id':exchange_id, 'amount':amount, 'recipient': recipient});
+                        counted_inserts++
+                    }
+                });
+            }
+            catch(e){
+                console.log('set_scan_data', 'error inserting from qr code scan', e)
+            }
+            this.setState({price_data: price_data_clone, exchange_id:'', amount:0, recipient_id:''});
+            this.props.notify(this.props.app_state.loc['3106v']/* '$ transfers added.' */.replace('$', counted_inserts), 3400)
+            this.reset_the_number_picker()
+        }
+        else if(selected_item == this.props.app_state.loc['3106p']/* quick-iTransfer */){
+            var price_data_clone = this.state.price_data.slice()
+            var counted_inserts = 0;
+            var recipient = ''
+            var identifier = ''
+            try{
+                const object_data = JSON.parse(data);
+                recipient = object_data['recipient'] || '';
+                identifier = object_data['identifier'] || '';
+                
+                object_data['data'].forEach(entry => {
+                    const exchange_id = entry['exchange'];
+                    const amount = entry['amount'];
+                    if(
+                        this.state.price_data.length < 23 && 
+                        exchange_id != null && 
+                        amount != null && 
+                        recipient != null && 
+                        !isNaN(exchange_id) && 
+                        parseInt(exchange_id) > 0 && 
+                        !exchange_id.includes('.') && 
+                        this.does_exchange_exist(exchange_id) &&
+                        /^\d+$/.test(amount) == true &&
+                        /^\d+$/.test(recipient) == true &&
+                        /^\d+$/.test(exchange_id) == true
+                    ){
+                        price_data_clone.push({'id':exchange_id, 'amount':amount, 'recipient': recipient});
+                        counted_inserts++
+                    }
+                });
+            }
+            catch(e){
+                console.log('set_scan_data', 'error inserting from qr code scan', e)
+            }
+            this.setState({price_data: price_data_clone, exchange_id:'', amount:0, recipient_id: recipient, identifier: identifier});
+            this.props.notify(this.props.app_state.loc['3106v']/* '$ transfers added.' */.replace('$', counted_inserts), 3400)
+            this.reset_the_number_picker()
+        }
     }
 
     render_select_amount_data2(){
@@ -295,8 +378,8 @@ class QuickTransferPage extends Component {
     }
 
     render_my_balances(){
-        const end_balance = this.props.app_state.created_token_object_mapping[this.state.e5][3]['balance']
-        const spend_balance = this.props.app_state.created_token_object_mapping[this.state.e5][5]['balance']
+        const end_balance = this.props.app_state.created_token_object_mapping[this.state.e5]?.[3]?.['balance'] || 0
+        const spend_balance = this.props.app_state.created_token_object_mapping[this.state.e5]?.[5]?.['balance'] || 0
         var entry_tokens = [3, 5]
         var buy_amount_balances = [end_balance, spend_balance]
         var entry_amount_depths = [0, 0]
@@ -304,7 +387,7 @@ class QuickTransferPage extends Component {
         for(var i=0; i<this.state.price_data.length; i++){
             var token_id = this.state.price_data[i]['id']
             if(token_id != 3 && token_id != 5){
-                var token_balance = this.props.app_state.created_token_object_mapping[this.state.e5][token_id]
+                var token_balance = this.props.app_state.created_token_object_mapping[this.state.e5]?.[token_id]
                 token_balance = token_balance == null ? 0 : token_balance['balance']
                 entry_tokens.push(token_balance)
                 buy_amount_balances.push(token_balance)
@@ -526,8 +609,11 @@ class QuickTransferPage extends Component {
         return(
             <div>
                 {this.render_detail_item('4', {'font':this.props.app_state.font, 'textsize':'15px', 'text':this.props.app_state.loc['3106q']/* 'Quickly make a contextual transfer (iTransfer) of some end or spend from your account to another account.' */})}
-                <div style={{height:10}}/>
 
+                <div style={{height:10}}/> 
+                {this.render_scan_code_ui()}
+
+                <div style={{height:10}}/>
                 {this.render_my_balances()}
                 {this.render_detail_item('0')} 
 
@@ -557,19 +643,6 @@ class QuickTransferPage extends Component {
                     <div>
                         <div style={{height:10}}/>
                         {this.render_detail_item('4', {'text':this.props.app_state.loc['3106n']/* 'To $' */.replace('$', this.get_account_alias3(this.state.price_data[0]['recipient'])+this.state.price_data[0]['recipient']), 'textsize':'13px', 'font':this.props.app_state.font})}
-                    </div>
-                )}
-                
-
-
-                {this.props.app_state.locked_wallet_hashed_password != '' && (
-                    <div>
-                        {this.render_detail_item('0')}
-                        {this.render_detail_item('3', {'title':this.props.app_state.loc['2954m']/* 'Wallet Password.' */, 'details':this.props.app_state.loc['2954n']/* 'If you locked your wallet, set the password used here.' */, 'size':'l'})}
-                        <div style={{height: 10}}/>
-
-                        <TextInput font={this.props.app_state.font} height={30} placeholder={this.props.app_state.loc['3055nm']/* 'Passcode...' */} when_text_input_field_changed={this.when_passcode_input_field_changed.bind(this)} text={this.state.cypher_passcode} theme={this.props.theme} adjust_height={false} type={'password'} />
-                        <div style={{height: 10}}/>
                     </div>
                 )}
 
@@ -995,12 +1068,12 @@ class QuickTransferPage extends Component {
         else if(!this.check_if_sender_has_enough_balance_for_transfers()){
             this.props.notify(this.props.app_state.loc['3106s']/* 'Your balance is insufficient to make those transfers.' */, 9600)
         }
-        else if(this.props.app_state.locked_wallet_hashed_password != '' && this.state.cypher_passcode.trim() == ''){
-            this.props.notify(this.props.app_state.loc['1593mg']/* 'You need to set your password.' */, 4000)
-        }
-        else if(this.props.app_state.locked_wallet_hashed_password != '' && !this.does_password_match_hash(this.state.cypher_passcode.trim())){
-            this.props.notify(this.props.app_state.loc['2954o']/* 'The password you\'ve set is incorrect.' */, 4000)
-        }
+        // else if(this.props.app_state.locked_wallet_hashed_password != '' && this.state.cypher_passcode.trim() == ''){
+        //     this.props.notify(this.props.app_state.loc['1593mg']/* 'You need to set your password.' */, 4000)
+        // }
+        // else if(this.props.app_state.locked_wallet_hashed_password != '' && !this.does_password_match_hash(this.state.cypher_passcode.trim())){
+        //     this.props.notify(this.props.app_state.loc['2954o']/* 'The password you\'ve set is incorrect.' */, 4000)
+        // }
         else if(selected_item == this.props.app_state.loc['3106p']/* quick-iTransfer */ && identifier == ''){
             this.props.notify(this.props.app_state.loc['3068o']/* 'You need to set an identifier first.' */, 6000)
         }

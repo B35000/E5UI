@@ -127,7 +127,8 @@ class home_page extends Component {
 
         current_load_time:{}, viewed_items_data:{'':{}}, auto_stack:[],
 
-        dragProgress: 0, isDragging: false, view_map:false
+        dragProgress: 0, isDragging: false, view_map:false,
+        is_showing_search_bar: false, should_push_objects_in_list_down:false,
     };
 
     constructor(props) {
@@ -418,7 +419,7 @@ class home_page extends Component {
         ]
 
         obj[this.props.app_state.loc['1201']/* 'mail' */] = [
-            ['xor','e',1], [this.props.app_state.loc['1201']/* 'mail' */,this.props.app_state.loc['1208']/* 'received' */,this.props.app_state.loc['1209']/* 'sent' */, this.props.app_state.loc['1210']/* 'active' */, this.props.app_state.loc['1264bo']/* 'direct-message 💬' */, this.props.app_state.loc['1593kn']/* 'calls ☎️' */, /* this.props.app_state.loc['1264f'] *//* 'mail-notifications' */], [1],[1]
+            ['xor','e',1], [this.props.app_state.loc['1201']/* 'mail' */,this.props.app_state.loc['1208']/* 'received' */,this.props.app_state.loc['1209']/* 'sent' */, this.props.app_state.loc['1210']/* 'active' */, this.props.app_state.loc['1264bo']/* 'direct-message 💬' *//* , this.props.app_state.loc['1593kn'] *//* 'calls ☎️' */, /* this.props.app_state.loc['1264f'] *//* 'mail-notifications' */], [1],[1]
         ]
 
         obj[this.props.app_state.loc['1264s']/* 'nitro' */] = [
@@ -907,7 +908,7 @@ class home_page extends Component {
                     )}
                     
                     
-                    <div style={{height:'auto', width:width, 'padding':'0px 5px 0px 5px', position: 'absolute', zIndex: 3}}>
+                    <div style={{height:'auto', width:width, 'padding':'0px 5px 0px 5px', position: 'absolute', zIndex: 3, pointerEvents: this.state.is_showing_search_bar ? 'auto' : 'none',}}>
                         {this.render_post_list_group(size, this.props.height, width)}
                     </div>
 
@@ -1557,7 +1558,11 @@ class home_page extends Component {
         if(this.state.view_map == true){
             this.setState({view_map: false})
         }
-        this.setState({page: item});
+        this.setState({page: item, is_showing_search_bar:false});
+        setTimeout(() => {
+            this.setState({should_push_objects_in_list_down: false})
+        }, (500));
+
         var me = this;
         setTimeout(function() {
             me.update_scroll_position()
@@ -5547,7 +5552,10 @@ class home_page extends Component {
     
     handleChange = (value) => {
         var obj = {0:'?', 1:'e', 2:'w'}
-        this.setState({page: obj[value]})
+        this.setState({page: obj[value], is_showing_search_bar:false})
+        setTimeout(() => {
+            this.setState({should_push_objects_in_list_down: false})
+        }, (500));
     };
 
     handleChange3 = (swiper) => {
@@ -5557,7 +5565,10 @@ class home_page extends Component {
         // console.log('render_post_list_group', 'setting page to index', swiper.activeIndex, obj[swiper.activeIndex])
         // this.setState({ page: obj[swiper.activeIndex] });
         setTimeout(() => {
-            this.setState({ page: obj[swiper.activeIndex] });
+            this.setState({ page: obj[swiper.activeIndex], is_showing_search_bar:false });
+            setTimeout(() => {
+                this.setState({should_push_objects_in_list_down: false})
+            }, (500));
         }, (1 * 400));
     };
 
@@ -5565,7 +5576,10 @@ class home_page extends Component {
         var obj = {0:'?', 1:'e', 2:'w'}
         var me = this;
         setTimeout(function() {
-            me.setState({page: obj[value]})
+            me.setState({page: obj[value], is_showing_search_bar:false})
+            setTimeout(() => {
+                me.setState({should_push_objects_in_list_down: false})
+            }, (500));
         }, (1 * 400));
     };
 
@@ -5579,7 +5593,7 @@ class home_page extends Component {
 
         const pos = obj[this.state.page];
         // console.log('render_post_list_group', 'pos', pos, this.state.page)
-        var subtract = 65
+        var subtract = 0/* 65 */
         var h = (this.state.search_visible && this.is_page_valid()) ? height-subtract : height
         var subtract2 = this.should_show_line() == true ? 10 : 0
         h -= subtract2;
@@ -5680,8 +5694,16 @@ class home_page extends Component {
         return(
             <div>
                 {this.render_line_if_enabled()}
-                {this.render_search_tags_views()}
-                {render_active_page()}
+                {/* {this.render_search_tags_views()} */}
+                <div style={{'position': 'relative'}}>
+                    <div style={{'width':'100%', 'height':'100%','z-index':'0', 'position': 'absolute'}}>
+                        {render_active_page()}
+                    </div>
+                    <div style={{'width':'100%', 'z-index':'2', 'position': 'absolute', 'margin':'0px 0px 0px 0px', pointerEvents: 'none',}}>
+                        {this.render_search_tags_views()}
+                    </div>
+                </div>
+                
             </div>
         )
         
@@ -5821,9 +5843,11 @@ class home_page extends Component {
     get_additional_height(){
         let x = 0
         if(this.state.search_visible && this.is_page_valid()){
-            x += 58
-            if(this.props.app_state.rounded_edges == this.props.app_state.loc['1593lj']/* 'rounded' */){
-                x += 7
+            if(this.state.should_push_objects_in_list_down == true){
+                x += 58
+                if(this.props.app_state.rounded_edges == this.props.app_state.loc['1593lj']/* 'rounded' */){
+                    x += 7
+                }
             }
         }
         if(this.should_show_line()){
@@ -5837,11 +5861,22 @@ class home_page extends Component {
         if(this.state.search_visible && this.is_page_valid()){
             return(
                 <div>
-                    <HomepageSearchbar ref={(el) => (this.top_search_bar = el)}  app_state={this.props.app_state} theme={this.props.theme} get_page_id={this.get_page_id.bind(this)} search_current_objects={this.search_current_objects.bind(this)} search_string={this.search_string.bind(this)} reset_current_objects={this.reset_current_objects.bind(this)} when_search_button_tapped={this.when_search_button_tapped.bind(this)} size={this.props.screensize}
+                    <HomepageSearchbar ref={(el) => (this.top_search_bar = el)}  app_state={this.props.app_state} theme={this.props.theme} get_page_id={this.get_page_id.bind(this)} search_current_objects={this.search_current_objects.bind(this)} search_string={this.search_string.bind(this)} reset_current_objects={this.reset_current_objects.bind(this)} when_search_button_tapped={this.when_search_button_tapped.bind(this)} size={this.props.screensize} is_showing_search_bar={this.state.is_showing_search_bar} show_search_bar={this.show_search_bar.bind(this)}
                     />
                 </div>
             )
         }
+    }
+
+    show_search_bar(value){
+        if(this.last_switch_in_search_bar != null && Date.now() - this.last_switch_in_search_bar < 3200){
+            return;
+        }
+        this.last_switch_in_search_bar = Date.now()
+        this.setState({is_showing_search_bar: value})
+        setTimeout(() => {
+            this.setState({should_push_objects_in_list_down: value})
+        }, (500));
     }
 
     render_space_if_first_item(){
@@ -6081,6 +6116,7 @@ class home_page extends Component {
         var searched_data = this.state.page_search_data[id]
         return(
             <PostListSection ref={list_section} size={size} height={h} width={this.props.width} page={p} work_page_tags_object={this.state.work_page_tags_object} explore_page_tags_object={this.state.explore_page_tags_object} wallet_page_tags_object={this.state.wallet_page_tags_object} app_state={this.props.app_state} notify={this.render_top_notification.bind(this)} additional_height={this.get_additional_height()}
+            show_search_bar={this.show_search_bar.bind(this)}
             
             when_ether_object_clicked={this.when_ether_object_clicked.bind(this)} when_spends_object_clicked={this.when_spends_object_clicked.bind(this)} when_ends_object_clicked={this.when_ends_object_clicked.bind(this)} when_E5_item_clicked={this.when_E5_item_clicked.bind(this)} when_job_post_item_clicked={this.when_job_post_item_clicked.bind(this)} when_contract_item_clicked={this.when_contract_item_clicked.bind(this)} when_subscription_item_clicked={this.when_subscription_item_clicked.bind(this)} when_post_item_clicked={this.when_post_item_clicked.bind(this)} when_channel_item_clicked={this.when_channel_item_clicked.bind(this)} when_proposal_item_clicked={this.when_proposal_item_clicked.bind(this)} when_mail_item_clicked={this.when_mail_item_clicked.bind(this)} when_storefront_post_item_clicked={this.when_storefront_post_item_clicked.bind(this)} when_bag_post_item_clicked={this.when_bag_post_item_clicked.bind(this)} when_contractor_post_item_clicked={this.when_contractor_post_item_clicked.bind(this)} when_audio_item_clicked={this.when_audio_item_clicked.bind(this)} when_video_item_clicked={this.when_video_item_clicked.bind(this)} when_nitro_item_clicked={this.when_nitro_item_clicked.bind(this)} when_bill_item_clicked={this.when_bill_item_clicked.bind(this)} when_poll_item_clicked={this.when_poll_item_clicked.bind(this)} when_direct_message_object_item_clicked={this.when_direct_message_object_item_clicked.bind(this)} when_certificate_object_clicked={this.when_certificate_object_clicked.bind(this)} when_crossexchange_object_clicked={this.when_crossexchange_object_clicked.bind(this)}
 

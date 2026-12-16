@@ -19,6 +19,7 @@
 import React, { Component } from 'react';
 import ViewGroups from './../components/view_groups'
 import TextInput from './../components/text_input';
+import { motion, AnimatePresence } from "framer-motion";
 
 var bigInt = require("big-integer");
 
@@ -37,26 +38,98 @@ class template extends Component {
         selected: 0, page_search_data:{}
     };
 
+    // render(){
+    //     if(this.props.is_showing_search_bar == false){
+    //         return(
+    //             <div>
+    //                 {this.render_animated_view(this.render_collapsed_search_button())}
+    //             </div>
+    //         )
+    //     }
+    //     return(
+    //         <div>
+    //             {this.render_animated_view(this.render_search_tags_views())}
+    //         </div>
+    //     )
+    // }
+
     render(){
         return(
-            <div>
-                {this.render_search_tags_views()}
-            </div>
+            <motion.div layout initial={false} >
+                <AnimatePresence mode="sync" initial={false}>
+                    <div style={{'position': 'relative'}}>
+                        <motion.div
+                            key="collapsed"
+                            animate={{
+                                opacity: this.props.is_showing_search_bar ? 0 : 1,
+                                transform: this.props.is_showing_search_bar ? 'translateX(-200px)' : 'translateX(0px)',
+                            }}
+                            transition={{ layout: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1.0] } }}
+                            style={{'width':'auto','z-index':'0', 'position': 'absolute', pointerEvents: 'auto'}}
+                        >
+                            {this.render_collapsed_search_button()}
+                        </motion.div>
+                        <motion.div
+                            key="expanded"
+                            initial={false}
+                            animate={{
+                                transform: this.props.is_showing_search_bar ? 'translateY(0px)' : 'translateY(-200px)',
+                                opacity: this.props.is_showing_search_bar ? 1 : 0,
+                            }}
+                            transition={{ layout: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1.0] } }}
+                            style={{'z-index':'2', 'position': 'absolute', pointerEvents: 'auto', 'width':'100%'}}
+                        >
+                            {this.render_search_tags_views()}
+                        </motion.div>
+                    </div>
+                </AnimatePresence>
+            </motion.div>
         )
     }
 
+    // render_animated_view(view){
+    //     return(
+    //         <motion.div
+    //             initial={{ height: 0, opacity: 0 }}
+    //             animate={{ height: 'auto', opacity: 1 }}
+    //             transition={{
+    //                 height: { duration: 0.3, ease: [0.25, 0.1, 0.25, 1.0] },
+    //                 opacity: { duration: 0.2, delay: 0.1 },
+    //             }} style={{ overflow: 'hidden' }}>
+    //             <motion.div
+    //                 initial={{ scale: 0.95 }}
+    //                 animate={{ scale: 1 }}
+    //                 transition={{ duration: 0.3 }}
+    //                 style={{}}>
+    //                 {view}
+    //             </motion.div>
+    //         </motion.div>
+    //     )
+    // }
+
+    render_collapsed_search_button(){
+        const orientation = this.props.app_state.homepage_tags_position
+        let bd = "blur(5px)"
+        let wkbd = "blur(5px)"
+
+        return(
+            <div>
+                <div onClick={() => this.props.show_search_bar(true)} style={{'background-color': 'transparent', height:45, width:45, 'box-shadow': '0px 0px 0px 0px '+this.props.theme['card_shadow_color'],'margin': '15px','padding': '0px','border-radius': '50%', backdropFilter: bd, WebkitBackdropFilter: wkbd, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'auto'}}>
+                    {this.render_detail_item('17', {'src':this.props.theme['search'], 'style': { height:24, width:'auto', translate: '0px -2px' }})}
+                </div>
+            </div>
+        )
+
+    }
 
     render_search_tags_views(){
         const orientation = this.props.app_state.homepage_tags_position
-        let bd = "blur(0px)"
-        let wkbd = "blur(0px)"
-        if(this.props.size == 's' && orientation == this.props.app_state.loc['1593k']/* top */){
-            bd = "blur(5px)"
-            wkbd = "blur(5px)"
-        }
+        let bd = "blur(5px)"
+        let wkbd = "blur(5px)"
+       
         return(
             <div>
-                <div style={{'background-color': 'transparent', 'box-shadow': '0px 0px 0px 0px '+this.props.theme['card_shadow_color'],'margin': '0px 0px 0px 0px','padding': '10px 10px 5px 10px','border-radius': '15px', backdropFilter: bd, WebkitBackdropFilter: wkbd }}>
+                <div style={{'background-color': 'transparent', 'box-shadow': '0px 0px 0px 0px '+this.props.theme['card_shadow_color'],'margin': '0px 0px 0px 0px','padding': '10px 10px 5px 10px','border-radius': '15px', backdropFilter: bd, WebkitBackdropFilter: wkbd, pointerEvents: 'auto' }}>
                     <div className="row" style={{width:'100%'}}>
                         <div className="col-11" style={{'margin': '0px 0px 0px 0px'}}>
                             <TextInput font={this.props.app_state.font} height={30} placeholder={this.props.app_state.loc['1264ad']/* 'Search by ID or Title..' */} when_text_input_field_changed={this.when_tag_input_field_changed.bind(this)} text={this.get_typed_text()} adjust_height={false} theme={this.props.theme}/>

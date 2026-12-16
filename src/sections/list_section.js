@@ -680,7 +680,8 @@ class PostListSection extends Component {
 
     handleScroll2(range, viewed_items){
         const page = this.props.get_page_id()
-        console.log('handleScroll2', page, 'setting page scroll', range, range.startIndex)
+        // console.log('handleScroll2', page, 'setting page scroll', range, range.startIndex)
+        this.props.show_search_bar(false);
         this.props.set_page_scroll(range.startIndex, viewed_items, page)
     }
 
@@ -1318,10 +1319,20 @@ class PostListSection extends Component {
                     x += 6;
                 }
             }
-            if(this.props.size == 's') x+=(this.props.additional_height)
+            x+=(this.props.additional_height)
+
             return(
-                <div style={{height: x}}/>
+                <AnimatePresence mode="sync" initial={false}>
+                    <motion.div
+                        animate={{ height: x, }}
+                        transition={{ layout: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1.0] } }}
+                        style={{height: x}}
+                    />
+                </AnimatePresence>
             )
+            // return(
+            //     <div style={{height: x}}/>
+            // )
         }
     }
 

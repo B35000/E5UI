@@ -367,7 +367,7 @@ class ChannelDetailsSection extends Component {
                     {/* <div style={{height: 10}}/> */}
                     {/* {this.render_moderator_button(object)} */}
                     {/* <div style={{height: 10}}/> */}
-                    {this.render_enter_voice_chat_button(object)}
+                    {/* {this.render_enter_voice_chat_button(object)} */}
 
                     {this.render_edit_object_button(object)}
                     {this.render_pin_channel_button(object)}
@@ -3795,7 +3795,7 @@ class ChannelDetailsSection extends Component {
         var size = this.props.screensize
         var width = size == 'm' ? this.props.app_state.width/2 : this.props.app_state.width
         var uploaded_data = {}
-        if(item_id == '3' || item_id == '7' || item_id == '8'|| item_id == '9' || item_id == '11' || item_id == '12' || item_id == '13' || item_id == '14')uploaded_data = this.props.app_state.uploaded_data
+        if(item_id == '3' || item_id == '7' || item_id == '8'|| item_id == '9' || item_id == '11' || item_id == '12' || item_id == '13' || item_id == '14' || item_id == '2')uploaded_data = this.props.app_state.uploaded_data
 
         var censor_list = this.props.app_state.censored_keyword_phrases.concat(this.props.app_state.censored_keywords_by_my_following)
         return(

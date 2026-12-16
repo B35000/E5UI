@@ -248,15 +248,9 @@ class SendReceiveEtherPage extends Component {
 
                 <TextInput font={this.props.app_state.font} height={60} placeholder={this.props.app_state.loc['1374']/* 'Set Receiver Address Here' */} when_text_input_field_changed={this.when_text_input_field_changed.bind(this)} text={this.state.recipient_address} theme={this.props.theme}/>
 
+                <div style={{height:10}}/>
+                {this.render_qr_code_scanner()}
                 {this.render_detail_item('0')}
-                {/* <Html5QrcodePlugin 
-                    fps={10}
-                    qrbox={250}
-                    disableFlip={false}
-                    qrCodeSuccessCallback={this.onNewScanResult}/> */}
-                
-                {/* {this.render_qr_code_scanner()}
-                {this.render_detail_item('0')} */}
 
 
                 <div style={{'background-color': this.props.theme['card_background_color'], 'box-shadow': '0px 0px 0px 0px '+this.props.theme['card_shadow_color'],'margin': '0px 0px 0px 0px','padding': '10px 5px 5px 5px','border-radius': '8px' }} onClick={() => this.props.view_number({'title':this.props.app_state.loc['1375']/* 'Balance in Wei' */, 'number':this.props.app_state.account_balance[e5], 'relativepower':this.props.app_state.loc['2738cx']/* wei */})}>
@@ -484,12 +478,16 @@ class SendReceiveEtherPage extends Component {
     }
 
     render_qr_code_scanner(){
+        const alpha = this.props.app_state.os != 'Android' && this.props.app_state.os != 'iOS' ? 0.5 : 1.0
+        const start_scan = () => {
+            if(this.props.app_state.os == 'Android' || this.props.app_state.os == 'iOS'){
+                this.start_scan()
+            }
+        }
         return(
-            <div>
-                {this.render_detail_item('3', {'size':'s', 'title':this.props.app_state.loc['1390']/* 'Open Scanner' */, 'details':this.props.app_state.loc['1391']/* 'Scan for an address using a built in scanner' */})}
-                <div style={{height:10}}/>
-                <div style={{'padding': '5px'}} onClick={()=>this.start_scan()}>
-                    {this.render_detail_item('5',{'text':this.props.app_state.loc['1392']/* 'Scan' */, 'action':''})}
+            <div style={{opacity: alpha}}>
+                <div style={{'padding': '5px'}} onClick={()=>start_scan()}>
+                    {this.render_detail_item('5',{'text':this.props.app_state.loc['3106u']/* 'From Qr-Code ⛶' */, 'action':''})}
                 </div>
             </div>
         )
@@ -500,7 +498,23 @@ class SendReceiveEtherPage extends Component {
     }
 
     set_scan_data(data){
-        this.setState({recipient_address:data})
+        try{
+            const scan_object = JSON.parse(data);
+            const address = scan_object['address'] || this.state.recipient_address;
+            let amount = scan_object['amount'] || this.state.picked_wei_amount.toString();
+            if(amount.includes('.')){
+                amount = bigInt(Math.floor(parseFloat(amount) * (10**18)))
+            }
+            else{
+                amount = bigInt(amount)
+            }
+            this.setState({picked_wei_amount: amount, recipient_address: address});
+        }
+        catch(e){
+            console.log('set_scan_data', 'scan not object, setting data directly', e)
+            this.setState({recipient_address: data})
+        }
+        this.props.notify(this.props.app_state.loc['2954r']/* Scanned data set. */, 1700);
     }
 
     render_dialog_ui(){

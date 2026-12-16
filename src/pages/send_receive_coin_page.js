@@ -268,6 +268,8 @@ class SendReceiveCoinPage extends Component {
                 <div style={{height: 10}}/>
 
                 <TextInput font={this.props.app_state.font} height={60} placeholder={this.props.app_state.loc['1374']/* 'Set Receiver Address Here' */} when_text_input_field_changed={this.when_text_input_field_changed.bind(this)} text={this.state.recipient_address} theme={this.props.theme}/>
+                <div style={{height:10}}/>
+                {this.render_qr_code_scanner()}
 
                 {this.render_detail_item('0')}
                 <div style={{'background-color': this.props.theme['card_background_color'], 'box-shadow': '0px 0px 0px 0px '+this.props.theme['card_shadow_color'],'margin': '0px 0px 0px 0px','padding': '10px 5px 5px 5px','border-radius': '8px' }} 
@@ -296,6 +298,51 @@ class SendReceiveCoinPage extends Component {
                 {this.show_memo_textarea_if_required()}
             </div>
         )
+    }
+
+    render_qr_code_scanner(){
+        const alpha = this.props.app_state.os != 'Android' && this.props.app_state.os != 'iOS' ? 0.5 : 1.0
+        const start_scan = () => {
+            if(this.props.app_state.os == 'Android' || this.props.app_state.os == 'iOS'){
+                this.start_scan()
+            }
+        }
+        return(
+            <div style={{opacity: alpha}}>
+                <div style={{'padding': '5px'}} onClick={()=>start_scan()}>
+                    {this.render_detail_item('5',{'text':this.props.app_state.loc['3106u']/* 'From Qr-Code ⛶' */, 'action':''})}
+                </div>
+            </div>
+        )
+    }
+    
+    start_scan(){
+        this.props.start_scan('send_receive_coin_page')
+    }
+
+    set_scan_data(data){
+        try{
+            const scan_object = JSON.parse(data);
+            const address = scan_object['address'] || this.state.recipient_address;
+            let amount = scan_object['amount'] || this.state.picked_sats_amount.toString();
+            const memo = scan_object['memo'] || this.state.memo_text;
+            if(amount.includes('.')){
+                var item = this.state.coin
+                amount = bigInt(Math.floor(parseFloat(amount) * item['conversion']))
+            }
+            else{
+                amount = bigInt(amount)
+            }
+            this.setState({picked_sats_amount: amount, recipient_address: address});
+            if(item['symbol'] == 'XLM' || item['symbol'] == 'ALGO' || item['symbol'] == 'ATOM'|| item['symbol'] == 'STX' || item['symbol'] == 'TIA' || item['symbol'] == 'INJ' || item['symbol'] == 'GRAM'){
+                this.setState({memo_text: memo})
+            }
+        }
+        catch(e){
+            console.log('set_scan_data', 'scan not object, setting data directly', e)
+            this.setState({recipient_address: data})
+        }
+        this.props.notify(this.props.app_state.loc['2954r']/* Scanned data set. */, 1700);
     }
 
     show_memo_textarea_if_required(){

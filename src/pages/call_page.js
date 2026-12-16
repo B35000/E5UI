@@ -608,10 +608,10 @@ class CallPage extends Component {
     get_max_height(){
         const index = this.props.app_state.opened_bottomsheets.indexOf('open_view_call_interface_bottomsheet')
         if(index > 0){
-            return this.props.height-190
+            return this.props.height-210
         }
         else{
-            return this.props.height-145
+            return this.props.height-165
         }
     }
 
@@ -2299,7 +2299,7 @@ class CallPage extends Component {
     /* renders the specific element in the post or detail object */
     render_detail_item(item_id, object_data){
         var uploaded_data = {}
-        if(item_id == '8' || item_id == '7' || item_id == '8'|| item_id == '9' || item_id == '11' || item_id == '12')uploaded_data = this.props.app_state.uploaded_data
+        if(item_id == '8' || item_id == '7' || item_id == '8'|| item_id == '9' || item_id == '11' || item_id == '12' || item_id == '2')uploaded_data = this.props.app_state.uploaded_data
         return(
             <div>
                 <ViewGroups token_name_thumbnail_directory={this.props.app_state?.token_name_thumbnail_directory} e5s={this.props.app_state?.e5s} show_view_iframe_link_bottomsheet={this.props.show_view_iframe_link_bottomsheet.bind(this)} uploaded_data={uploaded_data} graph_type={this.props.app_state.graph_type} font={this.props.app_state.font} item_id={item_id} object_data={object_data} theme={this.props.theme} width={this.props.app_state.width} />

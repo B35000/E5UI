@@ -1823,7 +1823,7 @@ class ViewGroups extends Component {
         if(Date.now() - this.last_all_click_time < 200){
             //double tap
             // me.copy_id_to_clipboard(item['id'])
-            navigator.clipboard.writeText(text)
+            // navigator.clipboard.writeText(text)
             clearTimeout(this.all_timeout);
         }else{
             this.all_timeout = setTimeout(function() {

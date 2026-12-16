@@ -387,8 +387,8 @@ class ClearPurchasePage extends Component {
                 <div style={{height:5}}/>
                 
                 {this.render_detail_item('0')}
-                {/* {this.render_qr_code_scanner()}
-                {this.render_detail_item('0')} */}
+                {this.render_qr_code_scanner()}
+                {this.render_detail_item('0')}
 
                 {this.render_detail_item('3', {'size':'l', 'title':this.props.app_state.loc['1073']/* 'Paste Signature' */, 'details':this.props.app_state.loc['1074']/* 'Alternatively, you can paste the signature in the input field below' */ })}
                 <div style={{height:10}}/>
@@ -482,7 +482,21 @@ class ClearPurchasePage extends Component {
             <div>
                 {this.render_detail_item('3', {'size':'l', 'title':this.props.app_state.loc['1075']/* 'Open Scanner' */, 'details':this.props.app_state.loc['1076']/* 'Scan for the signature using a built in scanner' */})}
                 <div style={{height:10}}/>
-                <div style={{'padding': '5px'}} onClick={()=>this.start_scan()}>
+                {this.render_scan_code_ui()}
+            </div>
+        )
+    }
+
+    render_scan_code_ui(){
+        const alpha = this.props.app_state.os != 'Android' && this.props.app_state.os != 'iOS' ? 0.5 : 1.0
+        const start_scan = () => {
+            if(this.props.app_state.os == 'Android' || this.props.app_state.os == 'iOS'){
+                this.props.start_scan('clear_purchase_page')
+            }
+        }
+        return(
+            <div style={{opacity: alpha}}>
+                <div style={{'padding': '5px'}} onClick={()=>start_scan()}>
                     {this.render_detail_item('5',{'text':this.props.app_state.loc['1075']/* 'Scan' */, 'action':''})}
                 </div>
             </div>

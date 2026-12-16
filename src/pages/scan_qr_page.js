@@ -19,7 +19,8 @@
 import React, { Component } from 'react';
 import ViewGroups from './../components/view_groups'
 import Tags from './../components/tags';
-import Html5QrcodePlugin from '../externals/Html5QrcodePlugin'
+// import Html5QrcodePlugin from '../externals/Html5QrcodePlugin'
+import QrScanner from 'qr-scanner';
 
 var bigInt = require("big-integer");
 
@@ -35,52 +36,199 @@ function number_with_commas(x) {
 class ScanQrPage extends Component {
     
     state = {
-        selected: 0, received_data:'', page:''
+        selected: 0, received_data:'', page:'', is_scanning: false,
     };
 
     constructor(props) {
         super(props);
 
         // This binding is necessary to make `this` work in the callback.
-        this.onNewScanResult = this.onNewScanResult.bind(this);
+        // this.onNewScanResult = this.onNewScanResult.bind(this);
+
+        this.video_ref = React.createRef();
+        this.qr_scanner = null;
     }
 
     set_page(page){
         this.setState({page: page})
     }
 
+
+
+    componentDidMount() {
+        this.initialize_scanner();
+        
+        setTimeout(() => {
+            this.start_scanner()
+        }, (2 * 1000));
+    }
+
+    componentWillUnmount() {
+        this.destroy_scanner();
+    }
+
+
+
+
+
+
     render(){
+        // return(
+        //     <div style={{padding:'15px 15px 0px 15px'}}>
+        //         <Html5QrcodePlugin
+        //                 fps={10}
+        //                 qrbox={253}
+        //                 disableFlip={false}
+        //                 qrCodeSuccessCallback={this.onNewScanResult}/>
+
+        //         <div style={{height:10}}/>
+        //         {this.render_detail_item('4', {'text':this.state.received_data, 'textsize':'11px', 'font':this.props.app_state.font})}
+        //         <div style={{height:10}}/>
+
+        //         <div style={{'padding': '5px'}} onClick={()=>this.finish_scan()}>
+        //             {this.render_detail_item('5',{'text':this.props.app_state.loc['1343']/* 'Finish Scan' */, 'action':''})}
+        //         </div>
+        //     </div>
+        // )
+
         return(
-            <div style={{padding:'15px 15px 0px 15px'}}>
-                <Html5QrcodePlugin
-                        fps={10}
-                        qrbox={253}
-                        disableFlip={false}
-                        qrCodeSuccessCallback={this.onNewScanResult}/>
+            <div style={{'padding':'15px'}}>
+                <div style={{height: 300, width:'100%','display': 'flex', 'align-items':'center','justify-content':'center', 'margin':'15px 0px 0px 0px', 'position': 'relative'}}>
+                    <div style={{height: 300, width: 300, 'background-color':this.props.theme['view_group_card_item_background'], 'border-radius':'25px', 'display': 'flex', 'align-items':'center','justify-content':'center', 'z-index':'0', 'position': 'absolute', }}>
+                        <div style={{'margin':'10px 20px 0px 0px'}}>
+                            <img alt="" src={this.props.app_state.theme['letter']} style={{height:40 ,width:'auto'}} />
+                            <p style={{'display': 'flex', 'align-items':'center','justify-content':'center', 'padding':'5px 0px 0px 4px', 'color': this.props.app_state.theme['primary_text_color'], 'font-size':'11px'}}></p>
+                        </div>
+                    </div>
+                    <video
+                        ref={this.video_ref}
+                        style={{ width: 300, height: 300, objectFit: 'cover', 'border-radius': '25px', 'z-index':'3', 'position': 'absolute', }}
+                        muted
+                        playsInline
+                    />
+                    <style>
+                        {`
+                            .qr-scanning-frame::after {
+                                content: '';
+                                position: absolute;
+                                top: 0;
+                                left: 0;
+                                width: 100%;
+                                height: 2px;
+                                background: #ffffff;
+                                box-shadow: 0 0 10px #ffffff;
+                                animation: qr-scan 2s ease-in-out infinite alternate;
+                                will-change: transform;
+                            }
 
-                <div style={{height:10}}/>
-                {this.render_detail_item('4', {'text':this.state.received_data, 'textsize':'11px', 'font':this.props.app_state.font})}
-                <div style={{height:10}}/>
+                            @keyframes qr-scan {
+                                from {
+                                    transform: translateY(0);
+                                }
 
-                <div style={{'padding': '5px'}} onClick={()=>this.finish_scan()}>
-                    {this.render_detail_item('5',{'text':this.props.app_state.loc['1343']/* 'Finish Scan' */, 'action':''})}
+                                to {
+                                    transform: translateY(238px);
+                                }
+                            }
+                        `}
+                    </style>
+                    {this.state.is_scanning && (
+                        <div className="qr-scanning-frame" style={{'z-index':'5', 'position': 'absolute', width: '270px', height: '270px', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', border: '2px dashed rgba(255,255,255,0.8)', 'border-radius': '20px', 'pointer-events': 'none', overflow: 'hidden'}}/>                            
+                    )}
                 </div>
+                <p style={{'margin':'5% 0% 0% 0%', 'text-align': 'center', 'color':this.props.theme['primary_text_color']}}>{this.props.app_state.loc['1344a']/* 'Scan Qr-Code' */}</p>
             </div>
         )
     }
 
-    onNewScanResult(decodedText, decodedResult) {
-        // Handle the result here.
-        this.setState({received_data: decodedText})
-    }
+    // onNewScanResult(decodedText, decodedResult) {
+    //     // Handle the result here.
+    //     this.setState({received_data: decodedText})
+    // }
 
+    initialize_scanner = () => {
+        this.qr_scanner = new QrScanner(
+            this.video_ref.current,
 
-    finish_scan(){
-        if(this.state.received_data == ''){
-            this.props.notify(this.props.app_state.loc['1344']/* 'Scan something first.' */, 3500)
-            return;
+            (result) => {
+                // QR code successfully detected
+                const decoded_text = result.data;
+
+                this.setState({
+                    result: decoded_text,
+                    is_scanning: false
+                });
+
+                this.finish_scan(decoded_text)
+            },
+
+            {
+                preferredCamera: 'environment',
+                maxScansPerSecond: 10,
+
+                highlightScanRegion: true,
+                highlightCodeOutline: true,
+
+                onDecodeError: (error) => {
+                    // No QR code detected yet.
+                }
+            }
+        );
+
+    };
+
+    start_scanner = async () => {
+
+        if (!this.qr_scanner) return;
+
+        try {
+
+            await this.qr_scanner.start();
+
+            this.setState({
+                is_scanning: true,
+                error: null,
+                result: null
+            });
+
+        } catch (error) {
+
+            this.setState({
+                error: error.message,
+                is_scanning: false
+            });
+
         }
-        this.props.finish_scan(this.state.received_data, this.state.page)
+    };
+
+    stop_scanner = async () => {
+
+        if (!this.qr_scanner) return;
+
+        this.qr_scanner.stop();
+
+        this.setState({
+            is_scanning: false
+        });
+    };
+
+    destroy_scanner = () => {
+
+        if (this.qr_scanner) {
+            this.qr_scanner.destroy();
+            this.qr_scanner = null;
+        }
+
+    };
+
+
+
+
+
+
+    finish_scan(decoded_text){
+        this.qr_scanner.stop();
+        this.props.finish_scan(decoded_text, this.state.page)
     }
 
 
