@@ -186,7 +186,7 @@ class ContextualTransferPage extends Component {
         }
         return(
             <div style={{'padding':'10px 15px 0px 15px'}}>
-                <div className="row" style={{width:'102%'}}>
+                {/* <div className="row" style={{width:'102%'}}>
                     <div className="col-11">
                         <Tags font={this.props.app_state.font} page_tags_object={this.state.get_title_tags_object} tag_size={'l'} when_tags_updated={this.when_get_title_tags_object_updated.bind(this)} theme={this.props.theme}/>
                     </div>
@@ -197,7 +197,20 @@ class ContextualTransferPage extends Component {
                     </div>
                 </div>
 
-                {this.render_everything()}
+                {this.render_everything()} */}
+
+                <div style={{'display': 'flex','flex-direction': 'row','margin':'0px 0px 0px 0px', width: this.props.app_state.width-20}}>
+                    <div style={{'padding': '0px 0px 0px 0px', width:this.props.app_state.width-60}}>
+                        <Tags font={this.props.app_state.font} page_tags_object={this.state.get_title_tags_object} tag_size={'l'} when_tags_updated={this.when_get_title_tags_object_updated.bind(this)} theme={this.props.theme}/>
+                    </div>
+                    <div style={{'padding': '0px 10px 0px 0px', width:40}}>
+                        {this.render_top_tag_bar_finish_button()}
+                    </div>
+                </div>
+                
+                <div style={{'margin':'0px 0px 0px 0px', overflow: 'auto', maxHeight: this.props.height-120 }}>
+                    {this.render_everything()}
+                </div>
             </div>
         )
     }

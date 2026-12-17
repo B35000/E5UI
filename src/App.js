@@ -319,6 +319,21 @@ import search_icon_darkyellow from './assets/search_icon_darkyellow.png'
 import search_icon_darkpink from './assets/search_icon_darkpink.png'
 import search_icon_darkorange from './assets/search_icon_darkorange.png'
 
+import reload_icon from './assets/reload_icon.png'
+import reload_icon_dark from './assets/reload_icon_dark.png'
+import reload_icon_green from './assets/reload_icon_green.png'
+import reload_icon_blue from './assets/reload_icon_blue.png'
+import reload_icon_red from './assets/reload_icon_red.png'
+import reload_icon_yellow from './assets/reload_icon_yellow.png'
+import reload_icon_pink from './assets/reload_icon_pink.png'
+import reload_icon_orange from './assets/reload_icon_orange.png'
+import reload_icon_darkgreen from './assets/reload_icon_darkgreen.png'
+import reload_icon_darkred from './assets/reload_icon_darkred.png'
+import reload_icon_darkblue from './assets/reload_icon_darkblue.png'
+import reload_icon_darkyellow from './assets/reload_icon_darkyellow.png'
+import reload_icon_darkpink from './assets/reload_icon_darkpink.png'
+import reload_icon_darkorange from './assets/reload_icon_darkorange.png'
+
 // import darkblue1 from './assets/darkblue1.jpg'
 // import darkblue2 from './assets/darkblue2.jpg'
 // import darkblue3 from './assets/darkblue3.jpg'
@@ -482,7 +497,7 @@ import iotex_logo from './assets/iotex.png'
 // import songbird_logo from './assets/songbird.png'
 // import ultron_logo from './assets/ultron.png'
 import coinex_logo from './assets/coinex.png'
-import tfuel_logo from './assets/tfuel.png'
+// import tfuel_logo from './assets/tfuel.png'
 // import step_logo from './assets/step.png'
 // import energyweb_logo from './assets/energyweb.png'
 // import callisto_logo from './assets/callisto.png'
@@ -2642,7 +2657,7 @@ class App extends Component {
         web3:['https://eth-rpc-api.thetatoken.org/rpc'],
         token:'TFUEL',
         e5_address:'',
-        first_block:0, end_image:null, spend_image:null, ether_image:tfuel_logo/* 'https://nftstorage.link/ipfs/bafkreigg23q3fyi6okevwhrieevuvb3ellj26s3pdhoq4e7tv2qp725dnm' */, iteration:3_000, url:0, active:false, e5_img:null, id: null, external_swappers:[],changenow_object: get_changenow_object()
+        first_block:0, end_image:null, spend_image:null, ether_image:'tfuel_logo'/* 'https://nftstorage.link/ipfs/bafkreigg23q3fyi6okevwhrieevuvb3ellj26s3pdhoq4e7tv2qp725dnm' */, iteration:3_000, url:0, active:false, e5_img:null, id: null, external_swappers:[],changenow_object: get_changenow_object()
       },
       'E475':{
         web3:['https://rpc.step.network'],
@@ -8126,6 +8141,7 @@ class App extends Component {
         'puzzle_background':puzzle_background,
         'custom_page_backgrounds':[custom_background, custom_background2, custom_background3],
         'search':search_icon,
+        'reload':reload_icon,
       }
     }
     else if(theme == this.getLocale()['1418']/* 'dark' */){
@@ -8176,6 +8192,7 @@ class App extends Component {
         'puzzle_background':puzzle_background_dark_grey,
         'custom_page_backgrounds':[custom_background_dark, custom_background2_dark, custom_background3_dark],
         'search':search_icon_dark,
+        'reload':reload_icon_dark,
       }
     }
     else if(theme == this.getLocale()['2740']/* midnight */){
@@ -8225,6 +8242,7 @@ class App extends Component {
         'puzzle_background':puzzle_background_dark,
         'custom_page_backgrounds':[custom_background_dark, custom_background2_dark, custom_background3_dark],
         'search':search_icon_dark,
+        'reload':reload_icon_dark,
       }
     }
 
@@ -8279,6 +8297,7 @@ class App extends Component {
         'page_background':default_page_background_green,
         'custom_page_backgrounds':[custom_background_green, custom_background2_green, custom_background3_green],
         'search':search_icon_green,
+        'reload':reload_icon_green,
       }
     }
     if(theme == this.getLocale()['3056']/* 'light-green' */){
@@ -8330,6 +8349,7 @@ class App extends Component {
         'page_background':default_page_background_green,
         'custom_page_backgrounds':[custom_background_darkgreen, custom_background2_darkgreen, custom_background3_darkgreen],
         'search':search_icon_darkgreen,
+        'reload':reload_icon_darkgreen,
       }
     }
 
@@ -8384,6 +8404,7 @@ class App extends Component {
         'page_background':default_page_background_red,
         'custom_page_backgrounds':[custom_background_red, custom_background2_red, custom_background3_red],
         'search':search_icon_red,
+        'reload':reload_icon_red,
       }
     }
     if(theme == this.getLocale()['3058']/* 'light-red' */){
@@ -8435,6 +8456,7 @@ class App extends Component {
         'page_background':default_page_background_red,
         'custom_page_backgrounds':[custom_background_darkred, custom_background2_darkred, custom_background3_darkred],
         'search':search_icon_darkred,
+        'reload':reload_icon_darkred,
       }
     }
 
@@ -8490,6 +8512,7 @@ class App extends Component {
         'page_background':default_page_background_blue,
         'custom_page_backgrounds':[custom_background_blue, custom_background2_blue, custom_background3_blue],
         'search':search_icon_blue,
+        'reload':reload_icon_blue,
       }
     }
     if(theme == this.getLocale()['3060']/* 'light-blue' */){
@@ -8542,6 +8565,7 @@ class App extends Component {
         'page_background':default_page_background_blue,
         'custom_page_backgrounds':[custom_background_darkblue, custom_background2_darkblue, custom_background3_darkblue],
         'search':search_icon_darkblue,
+        'reload':reload_icon_darkblue,
       }
     }
 
@@ -8597,6 +8621,7 @@ class App extends Component {
         'page_background':default_page_background_yellow,
         'custom_page_backgrounds':[custom_background_yellow, custom_background2_yellow, custom_background3_yellow],
         'search':search_icon_yellow,
+        'reload':reload_icon_yellow,
       }
     }
     if(theme == this.getLocale()['3062']/* 'light-yellow' */){
@@ -8648,6 +8673,7 @@ class App extends Component {
         'page_background':default_page_background_yellow,
         'custom_page_backgrounds':[custom_background_darkyellow, custom_background2_darkyellow, custom_background3_darkyellow],
         'search':search_icon_darkyellow,
+        'reload':reload_icon_darkyellow,
       }
     }
 
@@ -8702,6 +8728,7 @@ class App extends Component {
         'page_background':default_page_background_pink,
         'custom_page_backgrounds':[custom_background_pink, custom_background2_pink, custom_background3_pink],
         'search':search_icon_pink,
+        'reload':reload_icon_pink,
       }
     }
     if(theme == this.getLocale()['3064']/* 'light-pink' */){
@@ -8753,6 +8780,7 @@ class App extends Component {
         'page_background':default_page_background_pink,
         'custom_page_backgrounds':[custom_background_darkpink, custom_background2_darkpink, custom_background3_darkpink],
         'search':search_icon_darkpink,
+        'reload':reload_icon_darkpink,
       }
     }
 
@@ -8807,6 +8835,7 @@ class App extends Component {
         'page_background':default_page_background_orange,
         'custom_page_backgrounds':[custom_background_orange, custom_background2_orange, custom_background3_orange],
         'search':search_icon_orange,
+        'reload':reload_icon_orange,
       }
     }
     if(theme == this.getLocale()['3066']/* 'light-orange' */){
@@ -8858,6 +8887,7 @@ class App extends Component {
         'page_background':default_page_background_orange,
         'custom_page_backgrounds':[custom_background_darkorange, custom_background2_darkorange, custom_background3_darkorange],
         'search':search_icon_darkorange,
+        'reload':reload_icon_darkorange,
       }
     }
 

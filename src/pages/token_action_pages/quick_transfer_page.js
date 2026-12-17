@@ -72,8 +72,8 @@ class QuickTransferPage extends Component {
 
     render(){
         return(
-            <div style={{'padding':'10px 20px 0px 10px'}}>
-                <div className="row">
+            <div style={{'padding':'10px 10px 0px 10px'}}>
+                {/* <div className="row">
                     <div className="col-11" style={{'padding': '0px 0px 0px 10px'}}>
                         <Tags font={this.props.app_state.font} page_tags_object={this.state.new_transfers_title_tags_object} tag_size={'l'} when_tags_updated={this.when_new_transfers_title_tags_object_updated.bind(this)} theme={this.props.theme}/>
                     </div>
@@ -84,8 +84,23 @@ class QuickTransferPage extends Component {
                     </div>
                 </div>
 
-                <div style={{'margin':'10px 0px 0px 0px', overflow: 'auto', maxHeight: this.props.height-130}}>
+                <div style={{'margin':'0px 0px 0px 0px', overflow: 'auto', maxHeight: this.props.height-120}}>
                     {this.render_everything()}   
+                </div> */}
+
+
+
+                <div style={{'display': 'flex','flex-direction': 'row','margin':'0px 0px 0px 0px', width: this.props.app_state.width-20}}>
+                    <div style={{'padding': '0px 0px 0px 0px', width:this.props.app_state.width-60}}>
+                        <Tags font={this.props.app_state.font} page_tags_object={this.state.new_transfers_title_tags_object} tag_size={'l'} when_tags_updated={this.when_new_transfers_title_tags_object_updated.bind(this)} theme={this.props.theme}/>
+                    </div>
+                    <div style={{'padding': '0px 10px 0px 0px', width:40}}>
+                        {this.render_finish_button_if_not_running()}
+                    </div>
+                </div>
+                
+                <div style={{'margin':'0px 0px 0px 0px', overflow: 'auto', maxHeight: this.props.height-120 }}>
+                    {this.render_everything()} 
                 </div>
             </div>
         )

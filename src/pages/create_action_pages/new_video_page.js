@@ -318,7 +318,7 @@ class NewVideoPage extends Component {
                     </div>
                 </div>
                 
-                <div style={{'margin':'10px 0px 0px 0px', overflowY: 'auto', maxHeight: this.props.height-130}}>
+                <div style={{'margin':'0px 0px 0px 0px', overflowY: 'auto', maxHeight: this.props.height-120}}>
                     {this.render_everything()}   
                 </div>
             </div>

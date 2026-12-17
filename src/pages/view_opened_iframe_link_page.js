@@ -47,7 +47,7 @@ class OpenedIframeLinkPage extends Component {
         const height = this.props.app_state.os == 'iOS' ? this.props.height-75 : this.props.height-145
         return(
             <div style={{'padding':'10px 10px 0px 10px', 'overflow-x':'hidden'}}>
-                <div className="row">
+                {/* <div className="row">
                     <div className="col-10" onClick={()=>this.copy_link_to_clipboard()}  style={{'padding': '0px 0px 0px 10px'}}>
                         <div style={{'margin':'0px 30px 0px 0px'}}>
                             {this.render_detail_item('4', {'text':link, 'textsize':'13px', 'font':this.props.app_state.font})}
@@ -56,27 +56,43 @@ class OpenedIframeLinkPage extends Component {
                     <div className="col-2" style={{'padding': '0px 0px 0px 0px'}}>
                         <div className="text-end" style={{'padding': '0px 10px 0px 0px'}} >
                             <div onClick={()=> this.refresh()}>
-                                {this.render_detail_item('5', {'text':this.props.app_state.loc['3090c']/* 'Reload ⟳' */, 'action':''},)}
+                                {this.render_detail_item('5', {'text':this.props.app_state.loc['3090c'] 'Reload ⟳' , 'action':''},)}
                             </div>
                         </div>
                     </div>
                 </div>
-                <div style={{height: 10}}/>
+                <div style={{height: 10}}/> */}
 
-                {this.state.link != null && this.state.reloadKey != null ? (
-                    <iframe
-                        src={this.state.link}
-                        key={this.state.reloadKey}
-                        width={'100%'}
-                        height={height}
-                        style={{ 'background-color': this.props.theme['card_background_color'], 'border-radius': '15px' }}
-                        title={link}
-                    />
-                ) : (
-                    <div>
-                        {this.render_empty_views(3)}
+                <div style={{'display': 'flex','flex-direction': 'row','margin':'0px 0px 0px 0px', width: this.props.app_state.width-20}}>
+                    <div style={{'padding': '0px 10px 0px 0px', width:this.props.app_state.width-60}}>
+                        {this.render_detail_item('4', {'text':link, 'textsize':'13px', 'font':this.props.app_state.font})}
                     </div>
-                )}
+                    <div style={{'padding': '5px 10px 0px 0px', width:40, 'display': 'flex', 'align-items':'center','justify-content':'center'}}>
+                        <div onClick={()=>this.refresh()}>
+                            {this.render_detail_item('17', {'src':this.props.theme['reload'], 'style': { height:30, width:'auto' }})}
+                        </div>
+                    </div>
+                </div>
+
+                <div style={{height: height, width:'100%','display': 'flex', 'align-items':'center','justify-content':'center', 'margin':'10px 0px 0px 0px', 'position': 'relative'}}>
+                    <div style={{height: height, width: '100%', 'background-color':this.props.theme['view_group_card_item_background'], 'border-radius':'25px', 'display': 'flex', 'align-items':'center','justify-content':'center', 'z-index':'0', 'position': 'absolute', }}>
+                        <div style={{'margin':'10px 20px 0px 0px'}}>
+                            <img alt="" src={this.props.app_state.theme['letter']} style={{height:40 ,width:'auto'}} />
+                            <p style={{'display': 'flex', 'align-items':'center','justify-content':'center', 'padding':'5px 0px 0px 4px', 'color': this.props.app_state.theme['primary_text_color'], 'font-size':'11px'}}></p>
+                        </div>
+                    </div>
+
+                    {this.state.link != null && this.state.reloadKey != null && (
+                        <iframe
+                            src={this.state.link}
+                            key={this.state.reloadKey}
+                            width={'100%'}
+                            height={height}
+                            style={{ 'background-color': this.props.theme['card_background_color'], 'border-radius': '15px', 'z-index':'3', 'position': 'absolute' }}
+                            title={link}
+                        />
+                    )}
+                </div>
             </div>
         )
     }

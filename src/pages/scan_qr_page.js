@@ -127,13 +127,13 @@ class ScanQrPage extends Component {
                                 }
 
                                 to {
-                                    transform: translateY(238px);
+                                    transform: translateY(258px);
                                 }
                             }
                         `}
                     </style>
                     {this.state.is_scanning && (
-                        <div className="qr-scanning-frame" style={{'z-index':'5', 'position': 'absolute', width: '270px', height: '270px', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', border: '2px dashed rgba(255,255,255,0.8)', 'border-radius': '20px', 'pointer-events': 'none', overflow: 'hidden'}}/>                            
+                        <div className="qr-scanning-frame" style={{'z-index':'5', 'position': 'absolute', width: '260px', height: '260px', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', border: '2px solid rgba(255,255,255,0.8)', 'border-radius': '20px', 'pointer-events': 'none', overflow: 'hidden'}}/>                            
                     )}
                 </div>
                 <p style={{'margin':'5% 0% 0% 0%', 'text-align': 'center', 'color':this.props.theme['primary_text_color']}}>{this.props.app_state.loc['1344a']/* 'Scan Qr-Code' */}</p>

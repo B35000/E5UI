@@ -85,7 +85,7 @@ class SendReceiveCoinPage extends Component {
     render(){
         return(
             <div style={{'margin':'10px 10px 0px 10px'}}>
-                <div className="row">
+                {/* <div className="row">
                     <div className="col-11" style={{'padding': '0px 0px 0px 10px'}}>
                         <Tags font={this.props.app_state.font} page_tags_object={this.state.get_send_receive_coin_tags_obj} tag_size={'l'} when_tags_updated={this.when_get_send_receive_coin_tags_obj_updated.bind(this)} theme={this.props.theme}/>
                     </div>
@@ -97,7 +97,23 @@ class SendReceiveCoinPage extends Component {
                 </div>
                 
                 
-                {this.render_everything()}
+                {this.render_everything()} */}
+
+
+                <div style={{'display': 'flex','flex-direction': 'row','margin':'0px 0px 0px 0px', width: this.props.app_state.width-20}}>
+                    <div style={{'padding': '0px 0px 0px 0px', width:this.props.app_state.width-60}}>
+                        <Tags font={this.props.app_state.font} page_tags_object={this.state.get_send_receive_coin_tags_obj} tag_size={'l'} when_tags_updated={this.when_get_send_receive_coin_tags_obj_updated.bind(this)} theme={this.props.theme}/>
+                    </div>
+                    <div style={{'padding': '0px 10px 0px 0px', width:40}}>
+                        <div className="text-end" style={{'padding': '0px 10px 0px 0px'}} >
+                            {this.render_send_button()}
+                        </div>
+                    </div>
+                </div>
+                
+                <div style={{'margin':'0px 0px 0px 0px', overflow: 'auto', maxHeight: this.props.height-120 }}>
+                    {this.render_everything()}
+                </div>
             </div> 
         )
     }
@@ -258,7 +274,7 @@ class SendReceiveCoinPage extends Component {
         }
         return(
             <div>
-                {this.render_detail_item('4',{'font':this.props.app_state.font, 'textsize':'15px', 'text':this.props.app_state.loc['2929']/* 'Send the coin using the address shown below.' */, 'color':'dark-grey'})}
+                {this.render_detail_item('8', {'title':item['name'], 'details':this.props.app_state.loc['2929']/* 'Send the coin using the address shown below.' */, 'image': item['image'], 'size':'l'})}
 
                 <div style={{height: 10}}/>
                 {this.render_detail_item('3', {'title':this.props.app_state.loc['1372']/* 'Sender Wallet Address' */, 'details':this.get_account_address(), 'size':'l'})}
@@ -845,7 +861,7 @@ class SendReceiveCoinPage extends Component {
         var address = this.get_account_address()
         return(
             <div style={{'padding':'10px 10px 0px 0px'}}>
-                {this.render_detail_item('4',{'font':this.props.app_state.font, 'textsize':'15px', 'text':this.props.app_state.loc['2928']/* 'Receive Coin using the address shown below.' */, 'color':'dark-grey'})}
+                {this.render_detail_item('8', {'title':item['name'], 'details':this.props.app_state.loc['2928']/* 'Receive Coin using the address shown below.' */, 'image': item['image'], 'size':'l'})}
                 <div style={{height: 10}}/>
 
                 {this.render_detail_item('3', {'title':this.props.app_state.loc['2917']/* Wallet Address.' */, 'details':address, 'size':'l'})}
@@ -934,7 +950,7 @@ class SendReceiveCoinPage extends Component {
         const item = this.state.coin
         return(
             <div style={{'padding':'0px 0px 0px 10px'}}>
-                {this.render_detail_item('4',{'font':this.props.app_state.font, 'textsize':'15px', 'text':this.props.app_state.loc['2954b']/* 'Send a request via an indexer to another account for some coin.' */, 'color':'dark-grey'})}
+                {this.render_detail_item('8', {'title':item['name'], 'details':this.props.app_state.loc['2954b']/* 'Send a request via an indexer to another account for some coin.' */, 'image': item['image'], 'size':'l'})}
                 <div style={{height: 10}}/>
 
                 {this.render_detail_item('3', {'title':this.props.app_state.loc['1407s']/* 'Target Account.' */, 'details':this.props.app_state.loc['2954c']/* 'The account you wish to receive the request and send you coin.' */, 'size':'l'})}

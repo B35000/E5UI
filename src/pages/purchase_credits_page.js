@@ -75,7 +75,7 @@ class PurchaseCreditsPage extends Component {
     render(){
         return(
             <div style={{'padding':'10px 10px 0px 10px'}}>
-                <div className="row">
+                {/* <div className="row">
                     <div className="col-11" style={{'padding': '0px 0px 0px 10px'}}>
                         <Tags font={this.props.app_state.font} page_tags_object={this.state.get_purchase_credits_title_tags_object} tag_size={'l'} when_tags_updated={this.when_get_purchase_credits_title_tags_object_updated.bind(this)} theme={this.props.theme}/>
                     </div>
@@ -88,7 +88,23 @@ class PurchaseCreditsPage extends Component {
                     </div>
                 </div>
 
-                {this.render_everything()}
+                {this.render_everything()} */}
+
+
+                <div style={{'display': 'flex','flex-direction': 'row','margin':'0px 0px 0px 0px', width: this.props.app_state.width-20}}>
+                    <div style={{'padding': '0px 0px 0px 0px', width:this.props.app_state.width-60}}>
+                        <Tags font={this.props.app_state.font} page_tags_object={this.state.get_purchase_credits_title_tags_object} tag_size={'l'} when_tags_updated={this.when_get_purchase_credits_title_tags_object_updated.bind(this)} theme={this.props.theme}/>
+                    </div>
+                    <div style={{'padding': '0px 10px 0px 0px', width:40}}>
+                        <div className="text-end" onClick={()=>this.finish()}>
+                            {this.render_detail_item('17', {'src':this.props.theme['close'], 'style': { height:36, width:'auto' }})}
+                        </div>
+                    </div>
+                </div>
+                
+                <div style={{'margin':'0px 0px 0px 0px', overflow: 'auto', maxHeight: this.props.height-120 }}>
+                    {this.render_everything()}
+                </div>
             </div>
         )
     }

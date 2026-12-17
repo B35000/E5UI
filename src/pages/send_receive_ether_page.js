@@ -108,23 +108,36 @@ class SendReceiveEtherPage extends Component {
 
         if(selected_item == this.props.app_state.loc['1369']/* 'send' */ || selected_item == 'e'){
             return(
-                <div>
-                    <div style={{'margin':'10px 10px 0px 10px'}}>
-                        <div className="row">
-                            <div className="col-11" style={{'padding': '0px 0px 0px 10px'}}>
-                                {this.render_top_tag_bar_group()}
-                            </div>
-                            <div className="col-1" style={{'padding': '0px 0px 0px 0px'}}>
-                                <div className="text-end" style={{'padding': '0px 10px 0px 0px'}} >
-                                    <div className="text-end" onClick={()=>this.when_send_ether_button_tapped()}>
-                                        {this.render_detail_item('17', {'src':this.props.theme['close'], 'style': { height:36, width:'auto' }})}
-                                    </div>
+                <div style={{'margin':'10px 10px 0px 10px'}}>
+                    {/* <div className="row">
+                        <div className="col-11" style={{'padding': '0px 0px 0px 10px'}}>
+                            {this.render_top_tag_bar_group()}
+                        </div>
+                        <div className="col-1" style={{'padding': '0px 0px 0px 0px'}}>
+                            <div className="text-end" style={{'padding': '0px 10px 0px 0px'}} >
+                                <div className="text-end" onClick={()=>this.when_send_ether_button_tapped()}>
+                                    {this.render_detail_item('17', {'src':this.props.theme['close'], 'style': { height:36, width:'auto' }})}
                                 </div>
                             </div>
                         </div>
+                    </div>
+                    {this.render_send_ether_ui()} */}
+
+                    <div style={{'display': 'flex','flex-direction': 'row','margin':'0px 0px 0px 0px', width: this.props.app_state.width-20}}>
+                        <div style={{'padding': '0px 0px 0px 0px', width:this.props.app_state.width-60}}>
+                            {this.render_top_tag_bar_group()}
+                        </div>
+                        <div style={{'padding': '0px 10px 0px 0px', width:40}}>
+                            <div className="text-end" onClick={()=>this.when_send_ether_button_tapped()}>
+                                {this.render_detail_item('17', {'src':this.props.theme['close'], 'style': { height:36, width:'auto' }})}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style={{'margin':'0px 0px 0px 0px', overflow: 'auto', maxHeight: this.props.height-120 }}>
                         {this.render_send_ether_ui()}
-                    </div> 
-                </div>
+                    </div>
+                </div> 
             )
         }
         else if(selected_item == this.props.app_state.loc['1407ba']/* 'request' */){
@@ -144,7 +157,6 @@ class SendReceiveEtherPage extends Component {
                         {this.render_top_tag_bar_group()}
                         {this.render_receive_ether_ui()}
                     </div>
-
                 </div>
             )
         }
@@ -224,8 +236,8 @@ class SendReceiveEtherPage extends Component {
     }
 
     render_send_ether_middle_part(){
+        const item = this.state.ether
         var e5 = this.state.ether['e5']
-
         var gas_price = this.props.app_state.gas_price[e5]
         if(gas_price == null){
             gas_price = this.get_gas_price_from_runs()
@@ -237,7 +249,7 @@ class SendReceiveEtherPage extends Component {
 
         return(
             <div>
-                {this.render_detail_item('4',{'font':this.props.app_state.font, 'textsize':'15px', 'text':this.props.app_state.loc['1371']/* 'Send Ether using the address shown below.' */, 'color':'dark-grey'})}
+                {this.render_detail_item('8', {'title':item['name'], 'details':this.props.app_state.loc['1371']/* 'Send Ether using the address shown below.' */, 'image': item['image'], 'size':'l'})}
 
                 <div style={{height: 10}}/>
                 {this.render_detail_item('3', {'title':this.props.app_state.loc['1372']/* 'Sender Wallet Address' */, 'details':this.get_account_address(), 'size':'l'})}
@@ -882,10 +894,12 @@ class SendReceiveEtherPage extends Component {
     }
 
     render_scan_qr_code_ui(){
+        const item = this.state.ether
         return(
             <div style={{'padding':'10px 10px 0px 0px'}}>
-                {this.render_detail_item('4',{'font':this.props.app_state.font, 'textsize':'15px', 'text':this.props.app_state.loc['1400']/* 'Receive Ether using the address shown below' */, 'color':'dark-grey'})}
+                {this.render_detail_item('8', {'title':item['name'], 'details':this.props.app_state.loc['1400']/* 'Receive Ether using the address shown below' */, 'image': item['image'], 'size':'l'})}
                 <div style={{height: 10}}/>
+
                 {this.render_detail_item('3', {'title':this.props.app_state.loc['1401']/* 'Wallet Address' */, 'details':this.get_account_address(), 'size':'l'})}
                 <div style={{height: 10}}/>
                 {this.render_detail_item('5',{'text':this.props.app_state.loc['1402']/* 'Copy to Clipboard' */, 'action':'copy_to_clipboard'})}
@@ -956,6 +970,7 @@ class SendReceiveEtherPage extends Component {
     }
 
     render_request_ether_data(){
+        const item = this.state.ether
         var e5 = this.state.ether['e5']
         var gas_price = this.props.app_state.gas_price[e5]
         if(gas_price == null){
@@ -966,7 +981,7 @@ class SendReceiveEtherPage extends Component {
 
         return(
             <div style={{'padding':'0px 0px 0px 10px'}}>
-                {this.render_detail_item('4',{'font':this.props.app_state.font, 'textsize':'15px', 'text':this.props.app_state.loc['1407q']/* 'Send a request via an indexer to another account for some ether.' */, 'color':'dark-grey'})}
+                {this.render_detail_item('8', {'title':item['name'], 'details':this.props.app_state.loc['1407q']/* 'Send a request via an indexer to another account for some ether.' */, 'image': item['image'], 'size':'l'})}
                 <div style={{height: 10}}/>
 
                 {this.render_detail_item('3', {'title':this.props.app_state.loc['1407s']/* 'Target Account.' */, 'details':this.props.app_state.loc['1407t']/* 'The account you wish to receive the request and send you ether.' */, 'size':'l'})}
