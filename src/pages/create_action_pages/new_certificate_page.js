@@ -293,7 +293,7 @@ class NewCertificatePage extends Component {
                     <div style={{'padding': '0px 0px 0px 0px', width:this.props.app_state.width-(60+ (this.props.app_state.rounded_edges == this.props.app_state.loc['1593li']/* sharp */ ? 0 : 10 ))}}>
                         <Tags font={this.props.app_state.font} app_state={this.props.app_state} page_tags_object={this.state.get_new_job_page_tags_object} tag_size={'l'} when_tags_updated={this.when_new_job_page_tags_updated.bind(this)} theme={this.props.theme}/>
                     </div>
-                    <div style={{'padding': '0px 10px 0px 0px', width:40}}>
+                    <div style={{'padding': '0px 0px 0px 0px', width:30}}>
                         <div className="text-end" onClick={()=>this.finish_creating_object()}>
                             {this.render_detail_item('17', {'src':this.props.theme['close'], 'style': { height:36, width:'auto' }})}
                         </div>

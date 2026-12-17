@@ -143,10 +143,10 @@ class StageRoyaltiesPage extends Component {
 
 
                 <div style={{'display': 'flex','flex-direction': 'row','margin':'0px 0px 0px 0px', width: this.props.app_state.width-20}}>
-                    <div style={{'padding': '0px 0px 0px 0px', width:this.props.app_state.width-60}}>
+                    <div style={{'padding': '0px 0px 0px 0px', width:this.props.app_state.width-50}}>
                         <Tags font={this.props.app_state.font} page_tags_object={this.state.get_new_stageroyalties_action_page_tags_object} tag_size={'l'} when_tags_updated={this.when_get_new_stageroyalties_action_page_tags_object_updated.bind(this)} theme={this.props.theme}/>
                     </div>
-                    <div style={{'padding': '0px 10px 0px 0px', width:40}}>
+                    <div style={{'padding': '0px 0px 0px 0px', width:30}}>
                         <div className="text-end" onClick={()=>this.finish()}>
                             {this.render_detail_item('17', {'src':this.props.theme['close'], 'style': { height:36, width:'auto' }})}
                         </div>
