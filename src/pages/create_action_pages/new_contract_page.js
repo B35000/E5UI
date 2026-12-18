@@ -241,9 +241,9 @@ class NewContractPage extends Component {
                     </div> */}
                     
                     
-                    <div style={{'margin':'5px 0px 0px 0px', 'overflow-y': 'auto', 'overflow-x':'none', maxHeight: this.props.height-120}}>
+                    <div style={{'margin':'5px 0px 0px 0px', 'overflow-y': 'auto', 'overflow-x':'none', maxHeight: this.props.height-120, 'width':'98%'}}>
                         <div style={{'width':'98%'}}>
-                            {this.render_everything()}
+                            {this.render_everything()} 
                         </div>  
                     </div>
                     

@@ -2498,7 +2498,7 @@ class App extends Component {
         first_block:0, end_image:null, spend_image:null, ether_image:optimism_logo/* 'https://nftstorage.link/ipfs/bafkreies5rawvabvmzovxqesuor3a43wqmgnec7y7yzlberkwqvicehdse' */, iteration:3_000, url:0, active:false, e5_img:null, type:'1559', class:'L2', rollup_type:'op', bridge_enabled:true, parent: 'E185', id: ChainId.OPT, external_swappers:['lifi', 'changenow', 'near_intents'],changenow_object: get_changenow_object("Ethereum (Optimism)")
       },
       'E205':{
-        web3:['https://base-rpc.publicnode.com'],
+        web3:['https://base-rpc.publicnode.com', 'https://mainnet.base.org'],
         token:'BETH',
         e5_address:'',
         first_block:0, end_image:null, spend_image:null, ether_image:base_logo/* 'https://nftstorage.link/ipfs/bafkreicwdtpk4fjjh6zmbrreafp7yuuehagxc5iso5iaggezwu2edsrmj4' */, iteration:3_000, url:0, active:false, e5_img:null, type:'1559', class:'L2', rollup_type:'op', bridge_enabled:true, parent: 'E185', id: ChainId.BAS, external_swappers:['lifi', 'changenow', 'near_intents'],changenow_object: get_changenow_object("Ethereum (Base)")

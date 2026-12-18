@@ -394,8 +394,8 @@ class NewStorefrontItemPage extends Component {
                 
                 <div style={{'margin':'0px 0px 0px 0px', 'overflow-y': 'auto', 'overflow-x':'none', maxHeight: this.props.height-120}}>
                     <div style={{'width':'98%'}}>
-                        {this.render_everything()}
-                    </div>  
+                        {this.render_everything()} 
+                    </div> 
                 </div>
                 
             </div>
