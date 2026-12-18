@@ -124,7 +124,7 @@ class SendReceiveEtherPage extends Component {
                     {this.render_send_ether_ui()} */}
 
                     <div style={{'display': 'flex','flex-direction': 'row','margin':'0px 0px 0px 0px', width: this.props.app_state.width-20}}>
-                        <div style={{'padding': '0px 0px 0px 0px', width:this.props.app_state.width-50}}>
+                        <div style={{'padding': '0px 0px 0px 0px', width:this.props.app_state.width-(50+(this.props.app_state.rounded_edges == this.props.app_state.loc['1593li']/* sharp */ ? 0 : 5))}}>
                             {this.render_top_tag_bar_group()}
                         </div>
                         <div style={{'padding': '0px 0px 0px 0px', width:30}}>

@@ -349,7 +349,7 @@ class EditVideoPage extends Component {
         return(
             <div style={{'padding':'10px 10px 0px 10px'}}>
                 <div style={{'display': 'flex','flex-direction': 'row','margin':'0px 0px 0px 0px', width: this.props.app_state.width-20}}>
-                    <div style={{'padding': '0px 0px 0px 0px', width:this.props.app_state.width-50}}>
+                    <div style={{'padding': '0px 0px 0px 0px', width:this.props.app_state.width-(50+(this.props.app_state.rounded_edges == this.props.app_state.loc['1593li']/* sharp */ ? 0 : 5))}}>
                         <Tags app_state={this.props.app_state} font={this.props.app_state.font} page_tags_object={this.state.get_new_job_page_tags_object} tag_size={'l'} when_tags_updated={this.when_new_job_page_tags_updated.bind(this)} theme={this.props.theme}/>
                     </div>
                     <div style={{'padding': '0px 0px 0px 0px', width:30}}>
@@ -739,7 +739,7 @@ class EditVideoPage extends Component {
     }
 
     when_title_text_input_field_changed(text){
-        this.setState({entered_title_text: text.replace(/\b\w/g, c => c.toUpperCase())})
+        this.setState({entered_title_text: text.replace(/(^|\s+)([a-z])/gi, (match, space, letter) => space + letter.toUpperCase())})
     }
 
     when_index_text_input_field_changed(text){

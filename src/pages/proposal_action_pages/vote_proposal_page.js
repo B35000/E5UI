@@ -106,7 +106,7 @@ class VoteProposalPage extends Component {
 
 
                 <div style={{'display': 'flex','flex-direction': 'row','margin':'0px 0px 0px 0px', width: this.props.app_state.width-20}}>
-                    <div style={{'padding': '0px 0px 0px 0px', width:this.props.app_state.width-50}}>
+                    <div style={{'padding': '0px 0px 0px 0px', width:this.props.app_state.width-(50+(this.props.app_state.rounded_edges == this.props.app_state.loc['1593li']/* sharp */ ? 0 : 5))}}>
                         <Tags font={this.props.app_state.font} page_tags_object={this.state.vote_proposal_title_tags_object} tag_size={'l'} when_tags_updated={this.when_vote_proposal_title_tags_object_updated.bind(this)} theme={this.props.theme}/>
                     </div>
                     <div style={{'padding': '0px 0px 0px 0px', width:30}}>

@@ -91,7 +91,7 @@ class QuickTransferPage extends Component {
 
 
                 <div style={{'display': 'flex','flex-direction': 'row','margin':'0px 0px 0px 0px', width: this.props.app_state.width-20}}>
-                    <div style={{'padding': '0px 0px 0px 0px', width:this.props.app_state.width-50}}>
+                    <div style={{'padding': '0px 0px 0px 0px', width:this.props.app_state.width-(50+(this.props.app_state.rounded_edges == this.props.app_state.loc['1593li']/* sharp */ ? 0 : 5))}}>
                         <Tags font={this.props.app_state.font} page_tags_object={this.state.new_transfers_title_tags_object} tag_size={'l'} when_tags_updated={this.when_new_transfers_title_tags_object_updated.bind(this)} theme={this.props.theme}/>
                     </div>
                     <div style={{'padding': '0px 0px 0px 0px', width:30}}>
@@ -238,7 +238,7 @@ class QuickTransferPage extends Component {
         const selected_item = this.get_selected_item(this.state.new_transfers_title_tags_object, 'e')
 
         if(selected_item == this.props.app_state.loc['3106']/* 'quick-transfer' */){
-            var price_data_clone = this.state.price_data.slice()
+            var price_data_clone = []
             var counted_inserts = 0;
             try{
                 const object_data = JSON.parse(data);
@@ -272,7 +272,7 @@ class QuickTransferPage extends Component {
             this.reset_the_number_picker()
         }
         else if(selected_item == this.props.app_state.loc['3106p']/* quick-iTransfer */){
-            var price_data_clone = this.state.price_data.slice()
+            var price_data_clone = []
             var counted_inserts = 0;
             var recipient = ''
             var identifier = ''

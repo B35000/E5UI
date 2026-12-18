@@ -595,7 +595,7 @@ class NewCertificatePage extends Component {
     }
 
     when_title_text_input_field_changed(text){
-        this.setState({entered_title_text: text.replace(/\b\w/g, c => c.toUpperCase())})
+        this.setState({entered_title_text: text.replace(/(^|\s+)([a-z])/gi, (match, space, letter) => space + letter.toUpperCase())})
     }
 
     when_index_text_input_field_changed(text){
