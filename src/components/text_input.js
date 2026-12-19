@@ -108,7 +108,7 @@ class TextInput extends Component {
     var f = os == 'iOS' ? '16px' : '13px'
     const box_shadow = this.props.theme['highlight_text_background'] == true || true ? '0px 0px 1px 1px '+this.props.theme['card_shadow_color'] : '0px 0px 0px 0px '+this.props.theme['card_shadow_color']
     return(
-      <div style={{'padding': '0px 0px 0px 0px'}}>
+      <div style={{'padding': '0px 0px 0px 3px', 'width':'99%'}}>
         <AnimatePresence initial={true}>
             <motion.div key={'text_area'} initial={{ opacity: 0, scale:0.95 }} animate={{ opacity: 1, scale:1 }} exit={{ opacity: 0, scale:0.95 }} transition={{ duration: 0.3 }} style={{}}>
                  <div style={{'display': 'flex', 'background-color': this.props.theme['secondary_text_color'], 'box-shadow': box_shadow,'flex-direction': 'row','margin': '0px 0px 0px 0px','border-radius': '0px 11px 11px 0px'}}>

@@ -1043,9 +1043,9 @@ class PostListSection extends Component {
                     }} style={{ overflow: 'hidden' }}>
 
                     <motion.div
-                        initial={{ scale: 0.95 }}
-                        animate={{ scale: 1 }}
-                        whileTap={{ scale: 0.9, transition: { duration: 0.3 } }}
+                        // initial={{ scale: 0.95 }}
+                        // animate={{ scale: 1 }}
+                        // whileTap={{ scale: 0.9, transition: { duration: 0.3 } }}
                         transition={{ duration: 0.3 }}
                         style={style}>
                         {view}

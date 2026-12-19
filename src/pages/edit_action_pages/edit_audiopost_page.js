@@ -601,10 +601,10 @@ class EditAudioPage extends Component {
 
 
                 
-                {this.render_detail_item('0')}
-                {this.render_detail_item('3', {'title':this.props.app_state.loc['311h']/* Post Anonymously. */, 'details':this.props.app_state.loc['311i']/* If set to enabled, your alias and account id will be masked in your posts details and comment section. */, 'size':'l'})}
+                {/* {this.render_detail_item('0')}
+                {this.render_detail_item('3', {'title':this.props.app_state.loc['311h'] Post Anonymously. , 'details':this.props.app_state.loc['311i'] If set to enabled, your alias and account id will be masked in your posts details and comment section. , 'size':'l'})}
                 <div style={{height:10}}/>
-                <Tags font={this.props.app_state.font} page_tags_object={this.state.get_post_anonymously_tags_option} tag_size={'l'} when_tags_updated={this.when_get_post_anonymously_tags_option_option.bind(this)} theme={this.props.theme}/>
+                <Tags font={this.props.app_state.font} page_tags_object={this.state.get_post_anonymously_tags_option} tag_size={'l'} when_tags_updated={this.when_get_post_anonymously_tags_option_option.bind(this)} theme={this.props.theme}/> */}
 
 
 
@@ -713,7 +713,7 @@ class EditAudioPage extends Component {
     }
 
     when_title_text_input_field_changed(text){
-        this.setState({entered_title_text: text.replace(/(^|\s+)([a-z])/gi, (match, space, letter) => space + letter.toUpperCase())})
+        this.setState({entered_title_text: text.replace(/(^|\s+)([a-z]\S*)/gi, (match, space, word) => space + word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())})
     }
 
     when_index_text_input_field_changed(text){
