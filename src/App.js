@@ -334,6 +334,51 @@ import reload_icon_darkyellow from './assets/reload_icon_darkyellow.png'
 import reload_icon_darkpink from './assets/reload_icon_darkpink.png'
 import reload_icon_darkorange from './assets/reload_icon_darkorange.png'
 
+import block_post from './assets/block_post.png'
+import block_post_dark from './assets/block_post_dark.png'
+import block_post_green from './assets/block_post_green.png'
+import block_post_blue from './assets/block_post_blue.png'
+import block_post_red from './assets/block_post_red.png'
+import block_post_yellow from './assets/block_post_yellow.png'
+import block_post_pink from './assets/block_post_pink.png'
+import block_post_orange from './assets/block_post_orange.png'
+import block_post_darkgreen from './assets/block_post_darkgreen.png'
+import block_post_darkred from './assets/block_post_darkred.png'
+import block_post_darkblue from './assets/block_post_darkblue.png'
+import block_post_darkyellow from './assets/block_post_darkyellow.png'
+import block_post_darkpink from './assets/block_post_darkpink.png'
+import block_post_darkorange from './assets/block_post_darkorange.png'
+
+import pin_post_icon from './assets/pin_post_icon.png'
+import pin_post_icon_dark from './assets/pin_post_icon_dark.png'
+import pin_post_icon_green from './assets/pin_post_icon_green.png'
+import pin_post_icon_blue from './assets/pin_post_icon_blue.png'
+import pin_post_icon_red from './assets/pin_post_icon_red.png'
+import pin_post_icon_yellow from './assets/pin_post_icon_yellow.png'
+import pin_post_icon_pink from './assets/pin_post_icon_pink.png'
+import pin_post_icon_orange from './assets/pin_post_icon_orange.png'
+import pin_post_icon_darkgreen from './assets/pin_post_icon_darkgreen.png'
+import pin_post_icon_darkred from './assets/pin_post_icon_darkred.png'
+import pin_post_icon_darkblue from './assets/pin_post_icon_darkblue.png'
+import pin_post_icon_darkyellow from './assets/pin_post_icon_darkyellow.png'
+import pin_post_icon_darkpink from './assets/pin_post_icon_darkpink.png'
+import pin_post_icon_darkorange from './assets/pin_post_icon_darkorange.png'
+
+import repost_icon from './assets/repost_icon.png'
+import repost_icon_dark from './assets/repost_icon_dark.png'
+import repost_icon_green from './assets/repost_icon_green.png'
+import repost_icon_blue from './assets/repost_icon_blue.png'
+import repost_icon_red from './assets/repost_icon_red.png'
+import repost_icon_yellow from './assets/repost_icon_yellow.png'
+import repost_icon_pink from './assets/repost_icon_pink.png'
+import repost_icon_orange from './assets/repost_icon_orange.png'
+import repost_icon_darkgreen from './assets/repost_icon_darkgreen.png'
+import repost_icon_darkred from './assets/repost_icon_darkred.png'
+import repost_icon_darkblue from './assets/repost_icon_darkblue.png'
+import repost_icon_darkyellow from './assets/repost_icon_darkyellow.png'
+import repost_icon_darkpink from './assets/repost_icon_darkpink.png'
+import repost_icon_darkorange from './assets/repost_icon_darkorange.png'
+
 // import darkblue1 from './assets/darkblue1.jpg'
 // import darkblue2 from './assets/darkblue2.jpg'
 // import darkblue3 from './assets/darkblue3.jpg'
@@ -8142,6 +8187,9 @@ class App extends Component {
         'custom_page_backgrounds':[custom_background, custom_background2, custom_background3],
         'search':search_icon,
         'reload':reload_icon,
+        'block_post': block_post,
+        'pin_post': pin_post_icon,
+        'repost_icon': repost_icon,
       }
     }
     else if(theme == this.getLocale()['1418']/* 'dark' */){
@@ -8193,6 +8241,9 @@ class App extends Component {
         'custom_page_backgrounds':[custom_background_dark, custom_background2_dark, custom_background3_dark],
         'search':search_icon_dark,
         'reload':reload_icon_dark,
+        'block_post': block_post_dark,
+        'pin_post': pin_post_icon_dark,
+        'repost_icon': repost_icon_dark,
       }
     }
     else if(theme == this.getLocale()['2740']/* midnight */){
@@ -8243,6 +8294,9 @@ class App extends Component {
         'custom_page_backgrounds':[custom_background_dark, custom_background2_dark, custom_background3_dark],
         'search':search_icon_dark,
         'reload':reload_icon_dark,
+        'block_post': block_post_dark,
+        'pin_post': pin_post_icon_dark,
+        'repost_icon': repost_icon_dark,
       }
     }
 
@@ -8298,6 +8352,9 @@ class App extends Component {
         'custom_page_backgrounds':[custom_background_green, custom_background2_green, custom_background3_green],
         'search':search_icon_green,
         'reload':reload_icon_green,
+        'block_post': block_post_green,
+        'pin_post': pin_post_icon_green,
+        'repost_icon': repost_icon_green,
       }
     }
     if(theme == this.getLocale()['3056']/* 'light-green' */){
@@ -8350,6 +8407,9 @@ class App extends Component {
         'custom_page_backgrounds':[custom_background_darkgreen, custom_background2_darkgreen, custom_background3_darkgreen],
         'search':search_icon_darkgreen,
         'reload':reload_icon_darkgreen,
+        'block_post': block_post_darkgreen,
+        'pin_post': pin_post_icon_darkgreen,
+        'repost_icon': repost_icon_darkgreen,
       }
     }
 
@@ -8405,6 +8465,9 @@ class App extends Component {
         'custom_page_backgrounds':[custom_background_red, custom_background2_red, custom_background3_red],
         'search':search_icon_red,
         'reload':reload_icon_red,
+        'block_post': block_post_red,
+        'pin_post': pin_post_icon_red,
+        'repost_icon': repost_icon_red,
       }
     }
     if(theme == this.getLocale()['3058']/* 'light-red' */){
@@ -8457,6 +8520,9 @@ class App extends Component {
         'custom_page_backgrounds':[custom_background_darkred, custom_background2_darkred, custom_background3_darkred],
         'search':search_icon_darkred,
         'reload':reload_icon_darkred,
+        'block_post': block_post_darkred,
+        'pin_post': pin_post_icon_darkred,
+        'repost_icon': repost_icon_darkred,
       }
     }
 
@@ -8513,6 +8579,9 @@ class App extends Component {
         'custom_page_backgrounds':[custom_background_blue, custom_background2_blue, custom_background3_blue],
         'search':search_icon_blue,
         'reload':reload_icon_blue,
+        'block_post': block_post_blue,
+        'pin_post': pin_post_icon_blue,
+        'repost_icon': repost_icon_blue,
       }
     }
     if(theme == this.getLocale()['3060']/* 'light-blue' */){
@@ -8566,6 +8635,9 @@ class App extends Component {
         'custom_page_backgrounds':[custom_background_darkblue, custom_background2_darkblue, custom_background3_darkblue],
         'search':search_icon_darkblue,
         'reload':reload_icon_darkblue,
+        'block_post': block_post_darkblue,
+        'pin_post': pin_post_icon_darkblue,
+        'repost_icon': repost_icon_darkblue,
       }
     }
 
@@ -8622,6 +8694,9 @@ class App extends Component {
         'custom_page_backgrounds':[custom_background_yellow, custom_background2_yellow, custom_background3_yellow],
         'search':search_icon_yellow,
         'reload':reload_icon_yellow,
+        'block_post': block_post_yellow,
+        'pin_post': pin_post_icon_yellow,
+        'repost_icon': repost_icon_yellow,
       }
     }
     if(theme == this.getLocale()['3062']/* 'light-yellow' */){
@@ -8674,6 +8749,9 @@ class App extends Component {
         'custom_page_backgrounds':[custom_background_darkyellow, custom_background2_darkyellow, custom_background3_darkyellow],
         'search':search_icon_darkyellow,
         'reload':reload_icon_darkyellow,
+        'block_post': block_post_darkyellow,
+        'pin_post': pin_post_icon_darkyellow,
+        'repost_icon': repost_icon_darkyellow,
       }
     }
 
@@ -8729,6 +8807,9 @@ class App extends Component {
         'custom_page_backgrounds':[custom_background_pink, custom_background2_pink, custom_background3_pink],
         'search':search_icon_pink,
         'reload':reload_icon_pink,
+        'block_post': block_post_pink,
+        'pin_post': pin_post_icon_pink,
+        'repost_icon': repost_icon_pink,
       }
     }
     if(theme == this.getLocale()['3064']/* 'light-pink' */){
@@ -8781,6 +8862,9 @@ class App extends Component {
         'custom_page_backgrounds':[custom_background_darkpink, custom_background2_darkpink, custom_background3_darkpink],
         'search':search_icon_darkpink,
         'reload':reload_icon_darkpink,
+        'block_post': block_post_darkpink,
+        'pin_post': pin_post_icon_darkpink,
+        'repost_icon': repost_icon_darkpink,
       }
     }
 
@@ -8836,6 +8920,9 @@ class App extends Component {
         'custom_page_backgrounds':[custom_background_orange, custom_background2_orange, custom_background3_orange],
         'search':search_icon_orange,
         'reload':reload_icon_orange,
+        'block_post': block_post_orange,
+        'pin_post': pin_post_icon_orange,
+        'repost_icon': repost_icon_orange,
       }
     }
     if(theme == this.getLocale()['3066']/* 'light-orange' */){
@@ -8888,6 +8975,9 @@ class App extends Component {
         'custom_page_backgrounds':[custom_background_darkorange, custom_background2_darkorange, custom_background3_darkorange],
         'search':search_icon_darkorange,
         'reload':reload_icon_darkorange,
+        'block_post': block_post_darkorange,
+        'pin_post': pin_post_icon_darkorange,
+        'repost_icon': repost_icon_darkorange,
       }
     }
 
@@ -45627,7 +45717,7 @@ class App extends Component {
     var spend_balance = await this.get_balance_in_exchange(5, created_contracts[i], e5, contract_addresses);
     console.log('finished fetch of contracts end and spend balance, continuing...')
 
-    const pre_purchase_credit_value = object['ipfs'].pre_purchase_credit_value || [{'id':'5', 'amount':'1'}];
+    const pre_purchase_credit_value = object['ipfs'] == null ? [{'id':'5', 'amount':'1'}] : (object['ipfs']?.pre_purchase_credit_value || [{'id':'5', 'amount':'1'}])
     const exchanges_for_pre_purchase_events = pre_purchase_credit_value.map(pe => pe['id'])
 
     const my_address = this.state.accounts[this.state.selected_e5].address;

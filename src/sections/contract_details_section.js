@@ -1080,6 +1080,7 @@ class ContractDetailsSection extends Component {
 
     show_send_proposal_button(object) {
         // var object = this.get_contract_items()[this.props.selected_contract_item]
+        if(object['id'] == 2) return;
         var expiry_time_in_seconds = object['entry_expiry']
         var time_to_expiry = expiry_time_in_seconds - Math.floor(new Date() / 1000);
         const contract_type = object['ipfs'].contract_type || 'custom'

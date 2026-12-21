@@ -369,6 +369,7 @@ class VideoDetailsSection extends Component {
                     </div>
                     <div style={{height: 10}}/>
                     {this.render_object_views(object)}
+                    {this.render_block_pin_repost_buttons(object)}
                     {this.render_sream_and_view_count_if_any(object)}
                     {this.show_moderator_note_if_any(object)}
                     {this.render_post_state(object)}
@@ -422,21 +423,35 @@ class VideoDetailsSection extends Component {
 
                     {this.render_award_button(object)}
 
-                    {this.render_repost_videopost_ui(object)}
+                    {/* {this.render_repost_videopost_ui(object)} */}
 
-                    {this.render_pin_post_button(object)}
+                    {/* {this.render_pin_post_button(object)} */}
 
-                    {this.render_follow_unfollow_author_button(object)}
+                    {/* {this.render_follow_unfollow_author_button(object)} */}
 
                     {this.render_buy_album_button(object)}
 
-                    {this.render_block_post_button(object)}
+                    {/* {this.render_block_post_button(object)} */}
 
                     {this.render_similar_videoposts(object)}
                     
                     {this.render_detail_item('0')}
                     {this.render_detail_item('0')}
                 </div>
+            </div>
+        )
+    }
+
+    render_block_pin_repost_buttons(object){
+        return(
+            <div>
+                <div style={{'display':'flex','flex-direction': 'row', 'align-items': 'center','padding': '0px 0px 0px 0px', overflow:'auto'}}>
+                    {this.render_repost_videopost_ui(object)}
+                    {this.render_block_post_button(object)}
+                    {this.render_pin_post_button(object)}
+                    {this.render_follow_unfollow_author_button(object)}
+                </div>
+                <div style={{height: 10}}/>
             </div>
         )
     }
@@ -765,7 +780,13 @@ class VideoDetailsSection extends Component {
         var details = this.props.app_state.loc['b2527p']/*  Add this videopost to your promoted list. */
         
         if(reposted_posts['video'].includes(object['e5_id'])){
-            return;
+            return(
+                <div >
+                    <div style={{width:'auto', opacity:0.5, 'margin':'0px 3px 0px 3px'}}>
+                        {this.render_detail_item('18', {'text':title, 'textsize':'12px', 'font':this.props.app_state.font, 'image':this.props.theme['repost_icon'], 'image_size':16, 'border_radius':'0px'})}
+                    </div>
+                </div>
+            )
             // title = this.props.app_state.loc['a2527bx']/* 'Remove Repost.' */
             // details = this.props.app_state.loc['b2527q']/*  Remove this videopost from your promoted list. */
         }
@@ -778,15 +799,22 @@ class VideoDetailsSection extends Component {
         if(object['event'].returnValues.p5 == my_account) return;
 
         return(
-            <div>
-                {this.render_detail_item('0')}
-                {this.render_detail_item('3', {'size':'l', 'title':title , 'details':details })}
-                <div style={{height:10}}/>
-                <div onClick={()=> this.props.repost_videopost(object)}>
-                    {this.render_detail_item('5', {'text':title , 'action':''},)}
+            <div  onClick={() => this.props.repost_videopost(object)}>
+                <div style={{width:'auto', 'margin':'0px 3px 0px 3px'}}>
+                    {this.render_detail_item('18', {'text':title, 'textsize':'12px', 'font':this.props.app_state.font, 'image':this.props.theme['repost_icon'], 'image_size':16, 'border_radius':'0px'})}
                 </div>
             </div>
         )
+        // return(
+        //     <div>
+        //         {this.render_detail_item('0')}
+        //         {this.render_detail_item('3', {'size':'l', 'title':title , 'details':details })}
+        //         <div style={{height:10}}/>
+        //         <div onClick={()=> this.props.repost_videopost(object)}>
+        //             {this.render_detail_item('5', {'text':title , 'action':''},)}
+        //         </div>
+        //     </div>
+        // )
     }
 
     render_follow_unfollow_author_button(object){
@@ -797,29 +825,38 @@ class VideoDetailsSection extends Component {
         var follow_id = object['e5'] + ':' + author_id
         var followed_accounts = this.props.app_state.followed_accounts
 
-        if(followed_accounts.includes(follow_id)){
-            return(
-                <div>
-                    {this.render_detail_item('0')}
-                    {this.render_detail_item('3', {'size':'l', 'title':this.props.app_state.loc['a2527bp']/* 'Unfollow Post Author' */, 'details':this.props.app_state.loc['a2527bo']/* 'Stop showing posts made by this author in my following feed.' */})}
-                    <div style={{height:10}}/>
-                    <div onClick={()=> this.props.follow_unfollow_post_author(author_id, object['e5'])}>
-                        {this.render_detail_item('5', {'text':this.props.app_state.loc['a2527bp']/* 'Unfollow Post Author' */, 'action':''},)}
-                    </div>
+        const alpha = followed_accounts.includes(follow_id) ? 0.5 : 1.0
+        return(
+            <div  onClick={() => this.props.follow_unfollow_post_author(author_id, object['e5'])}>
+                <div style={{width:110, 'margin':'0px 3px 0px 3px', 'opacity':alpha}}>
+                    {this.render_detail_item('4', {'text':this.props.app_state.loc['a2527bn']/* '💗 Follow Author' */, 'textsize':'12px', 'font':this.props.app_state.font, 'whitespace':'nowrap'})}
                 </div>
-            )
-        }else{
-            return(
-                <div>
-                    {this.render_detail_item('0')}
-                    {this.render_detail_item('3', {'size':'l', 'title':this.props.app_state.loc['a2527bn']/* 'Follow Post Author' */, 'details':this.props.app_state.loc['a2527bo']/* 'Show posts made by this author in my following feed.' */})}
-                    <div style={{height:10}}/>
-                    <div onClick={()=> this.props.follow_unfollow_post_author(author_id, object['e5']) }>
-                        {this.render_detail_item('5', {'text':this.props.app_state.loc['a2527bn']/* 'Follow Post Author' */, 'action':''},)}
-                    </div>
-                </div>
-            )
-        }
+            </div>
+        )
+
+        // if(followed_accounts.includes(follow_id)){
+        //     return(
+        //         <div>
+        //             {this.render_detail_item('0')}
+        //             {this.render_detail_item('3', {'size':'l', 'title':this.props.app_state.loc['a2527bp']/* 'Unfollow Post Author' */, 'details':this.props.app_state.loc['a2527bo']/* 'Stop showing posts made by this author in my following feed.' */})}
+        //             <div style={{height:10}}/>
+        //             <div onClick={()=> this.props.follow_unfollow_post_author(author_id, object['e5'])}>
+        //                 {this.render_detail_item('5', {'text':this.props.app_state.loc['a2527bp']/* 'Unfollow Post Author' */, 'action':''},)}
+        //             </div>
+        //         </div>
+        //     )
+        // }else{
+        //     return(
+        //         <div>
+        //             {this.render_detail_item('0')}
+        //             {this.render_detail_item('3', {'size':'l', 'title':this.props.app_state.loc['a2527bn']/* 'Follow Post Author' */, 'details':this.props.app_state.loc['a2527bo']/* 'Show posts made by this author in my following feed.' */})}
+        //             <div style={{height:10}}/>
+        //             <div onClick={()=> this.props.follow_unfollow_post_author(author_id, object['e5']) }>
+        //                 {this.render_detail_item('5', {'text':this.props.app_state.loc['a2527bn']/* 'Follow Post Author' */, 'action':''},)}
+        //             </div>
+        //         </div>
+        //     )
+        // }
     }
 
     is_object_blocked_by_me(object){
@@ -841,17 +878,23 @@ class VideoDetailsSection extends Component {
     render_block_post_button(object){
         const me = this.props.app_state.user_account_id[object['e5']] || 1
         if(object['author'] == me) return;
-
         return(
-            <div>
-                {this.render_detail_item('0')}
-                {this.render_detail_item('3', {'title':this.props.app_state.loc['c2527bh']/* 'Block Post. */, 'details':this.props.app_state.loc['c2527bi']/* 'Block this post from being viewed by your followers.' */, 'size':'l'})}
-                <div style={{height:10}}/>
-                <div onClick={()=>this.block_post(object)}>
-                    {this.render_detail_item('5', {'text':this.props.app_state.loc['c2527bj']/* 'Block' */, 'action':''})}
+            <div  onClick={() => this.block_post(object)}>
+                <div style={{width:'auto', 'margin':'0px 3px 0px 3px'}}>
+                    {this.render_detail_item('18', {'text':this.props.app_state.loc['c2527bj']/* 'Block Post. */, 'textsize':'12px', 'font':this.props.app_state.font, 'image':this.props.theme['block_post'], 'image_size':16, 'border_radius':'0px'})}
                 </div>
             </div>
         )
+        // return(
+        //     <div>
+        //         {this.render_detail_item('0')}
+        //         {this.render_detail_item('3', {'title':this.props.app_state.loc['c2527bh']/* 'Block Post. */, 'details':this.props.app_state.loc['c2527bi']/* 'Block this post from being viewed by your followers.' */, 'size':'l'})}
+        //         <div style={{height:10}}/>
+        //         <div onClick={()=>this.block_post(object)}>
+        //             {this.render_detail_item('5', {'text':this.props.app_state.loc['c2527bj']/* 'Block' */, 'action':''})}
+        //         </div>
+        //     </div>
+        // )
     }
 
     block_post(object){
@@ -1123,16 +1166,24 @@ class VideoDetailsSection extends Component {
 
 
     render_pin_post_button(object){
+        const opacity = this.props.is_item_pinned(object) ? 0.5 : 1.0
         return(
-            <div>
-                {this.render_detail_item('0')}
-                {this.render_detail_item('3', {'size':'l', 'details':this.props.app_state.loc['1306e']/* 'Pin the Audiopost to  your feed.' */, 'title':this.props.app_state.loc['1306d']/* '📌 Pin Videopost' */})}
-                <div style={{height:10}}/>
-                <div onClick={()=> this.when_pin_post_clicked(object)}>
-                    {this.render_detail_item('5', {'text':this.props.app_state.loc['1306f']/* 'Pin/Unpin Videopost' */, 'action':''},)}
+            <div  onClick={() => this.when_pin_post_clicked(object)}>
+                <div style={{width:'auto', opacity:opacity, 'margin':'0px 3px 0px 3px'}}>
+                    {this.render_detail_item('18', {'text':this.props.app_state.loc['1306f']/* 'Pin/Unpin Videopost' */, 'textsize':'12px', 'font':this.props.app_state.font, 'image':this.props.theme['pin_post'], 'image_size':16, 'border_radius':'0px'})}
                 </div>
             </div>
         )
+        // return(
+        //     <div>
+        //         {this.render_detail_item('0')}
+        //         {this.render_detail_item('3', {'size':'l', 'details':this.props.app_state.loc['1306e']/* 'Pin the Audiopost to  your feed.' */, 'title':this.props.app_state.loc['1306d']/* '📌 Pin Videopost' */})}
+        //         <div style={{height:10}}/>
+        //         <div onClick={()=> this.when_pin_post_clicked(object)}>
+        //             {this.render_detail_item('5', {'text':this.props.app_state.loc['1306f']/* 'Pin/Unpin Videopost' */, 'action':''},)}
+        //         </div>
+        //     </div>
+        // )
     }
 
     when_pin_post_clicked(object){
@@ -1769,7 +1820,7 @@ class VideoDetailsSection extends Component {
             <div style={{}}>
                 <img src={this.get_image_from_file(image)} alt="" style={{height:100 ,width:'auto','border-radius': '10px'}}/>
                 <div style={{height:5}}/>
-                <p style={{'color': this.props.theme['primary_text_color'], width:100, 'font-size': '12px', 'margin':'0px'}} className="fw-bold">{this.truncate(title, 23)}</p>
+                <p style={{'color': this.props.theme['primary_text_color'], width:'auto', 'font-size': '12px', 'margin':'0px'}} className="fw-bold">{this.truncate(title, 23)}</p>
             </div>
         )
     }

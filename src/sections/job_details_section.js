@@ -334,6 +334,7 @@ class JobDetailsSection extends Component {
                     
                     <div style={{height: 10}}/>
                     {this.render_object_views(object)}
+                    {this.render_block_pin_repost_buttons(object)}
                     {this.show_moderator_note_if_any(object)}
                     {this.render_post_state(object)}
                     <div onClick={() => this.add_to_contacts2(object)}>
@@ -374,15 +375,28 @@ class JobDetailsSection extends Component {
 
                     {this.render_edit_object_button(object)}
 
-                    {this.render_pin_job_button(object)}
+                    {/* {this.render_pin_job_button(object)} */}
 
-                    {this.render_block_post_button(object)}
+                    {/* {this.render_block_post_button(object)} */}
 
-                    {this.render_follow_unfollow_author_button(object)}
+                    {/* {this.render_follow_unfollow_author_button(object)} */}
 
                     {this.render_detail_item('0')}
                     {this.render_detail_item('0')}
                 </div>
+            </div>
+        )
+    }
+
+    render_block_pin_repost_buttons(object){
+        return(
+            <div>
+                <div style={{'display':'flex','flex-direction': 'row', 'align-items': 'center','padding': '0px 0px 0px 0px', overflow:'auto'}}>
+                    {this.render_block_post_button(object)}
+                    {this.render_pin_job_button(object)}
+                    {this.render_follow_unfollow_author_button(object)}
+                </div>
+                <div style={{height: 10}}/>
             </div>
         )
     }
@@ -652,29 +666,38 @@ class JobDetailsSection extends Component {
         var follow_id = object['e5'] + ':' + author_id
         var followed_accounts = this.props.app_state.followed_accounts
 
-        if(followed_accounts.includes(follow_id)){
-            return(
-                <div>
-                    {this.render_detail_item('0')}
-                    {this.render_detail_item('3', {'size':'l', 'title':this.props.app_state.loc['a2527bp']/* 'Unfollow Post Author' */, 'details':this.props.app_state.loc['a2527bo']/* 'Stop showing posts made by this author in my following feed.' */})}
-                    <div style={{height:10}}/>
-                    <div onClick={()=> this.props.follow_unfollow_post_author(author_id, object['e5'])}>
-                        {this.render_detail_item('5', {'text':this.props.app_state.loc['a2527bp']/* 'Unfollow Post Author' */, 'action':''},)}
-                    </div>
+        const alpha = followed_accounts.includes(follow_id) ? 0.5 : 1.0
+        return(
+            <div  onClick={() => this.props.follow_unfollow_post_author(author_id, object['e5'])}>
+                <div style={{width:110, 'margin':'0px 3px 0px 3px', 'opacity':alpha}}>
+                    {this.render_detail_item('4', {'text':this.props.app_state.loc['a2527bn']/* '💗 Follow Author' */, 'textsize':'12px', 'font':this.props.app_state.font, 'whitespace':'nowrap'})}
                 </div>
-            )
-        }else{
-            return(
-                <div>
-                    {this.render_detail_item('0')}
-                    {this.render_detail_item('3', {'size':'l', 'title':this.props.app_state.loc['a2527bn']/* 'Follow Post Author' */, 'details':this.props.app_state.loc['a2527bo']/* 'Show posts made by this author in my following feed.' */})}
-                    <div style={{height:10}}/>
-                    <div onClick={()=> this.props.follow_unfollow_post_author(author_id, object['e5']) }>
-                        {this.render_detail_item('5', {'text':this.props.app_state.loc['a2527bn']/* 'Follow Post Author' */, 'action':''},)}
-                    </div>
-                </div>
-            )
-        }
+            </div>
+        )
+
+        // if(followed_accounts.includes(follow_id)){
+        //     return(
+        //         <div>
+        //             {this.render_detail_item('0')}
+        //             {this.render_detail_item('3', {'size':'l', 'title':this.props.app_state.loc['a2527bp']/* 'Unfollow Post Author' */, 'details':this.props.app_state.loc['a2527bo']/* 'Stop showing posts made by this author in my following feed.' */})}
+        //             <div style={{height:10}}/>
+        //             <div onClick={()=> this.props.follow_unfollow_post_author(author_id, object['e5'])}>
+        //                 {this.render_detail_item('5', {'text':this.props.app_state.loc['a2527bp']/* 'Unfollow Post Author' */, 'action':''},)}
+        //             </div>
+        //         </div>
+        //     )
+        // }else{
+        //     return(
+        //         <div>
+        //             {this.render_detail_item('0')}
+        //             {this.render_detail_item('3', {'size':'l', 'title':this.props.app_state.loc['a2527bn']/* 'Follow Post Author' */, 'details':this.props.app_state.loc['a2527bo']/* 'Show posts made by this author in my following feed.' */})}
+        //             <div style={{height:10}}/>
+        //             <div onClick={()=> this.props.follow_unfollow_post_author(author_id, object['e5']) }>
+        //                 {this.render_detail_item('5', {'text':this.props.app_state.loc['a2527bn']/* 'Follow Post Author' */, 'action':''},)}
+        //             </div>
+        //         </div>
+        //     )
+        // }
     }
 
     is_object_blocked_by_me(object){
@@ -696,17 +719,24 @@ class JobDetailsSection extends Component {
     render_block_post_button(object){
         const me = this.props.app_state.user_account_id[object['e5']] || 1
         if(object['author'] == me) return;
-        
         return(
-            <div>
-                {this.render_detail_item('0')}
-                {this.render_detail_item('3', {'title':this.props.app_state.loc['c2527bh']/* 'Block Post. */, 'details':this.props.app_state.loc['c2527bi']/* 'Block this post from being viewed by your followers.' */, 'size':'l'})}
-                <div style={{height:10}}/>
-                <div onClick={()=>this.block_post(object)}>
-                    {this.render_detail_item('5', {'text':this.props.app_state.loc['c2527bj']/* 'Block' */, 'action':''})}
+            <div  onClick={() => this.block_post(object)}>
+                <div style={{width:'auto', 'margin':'0px 3px 0px 3px'}}>
+                    {this.render_detail_item('18', {'text':this.props.app_state.loc['c2527bj']/* 'Block Post. */, 'textsize':'12px', 'font':this.props.app_state.font, 'image':this.props.theme['block_post'], 'image_size':16, 'border_radius':'0px'})}
                 </div>
             </div>
         )
+        
+        // return(
+        //     <div>
+        //         {this.render_detail_item('0')}
+        //         {this.render_detail_item('3', {'title':this.props.app_state.loc['c2527bh']/* 'Block Post. */, 'details':this.props.app_state.loc['c2527bi']/* 'Block this post from being viewed by your followers.' */, 'size':'l'})}
+        //         <div style={{height:10}}/>
+        //         <div onClick={()=>this.block_post(object)}>
+        //             {this.render_detail_item('5', {'text':this.props.app_state.loc['c2527bj']/* 'Block' */, 'action':''})}
+        //         </div>
+        //     </div>
+        // )
     }
 
     block_post(object){
@@ -954,16 +984,24 @@ class JobDetailsSection extends Component {
     }
 
     render_pin_job_button(object){
+        const opacity = this.props.is_item_pinned(object) ? 0.5 : 1.0
         return(
-            <div>
-                {this.render_detail_item('0')}
-                {this.render_detail_item('3', {'size':'l', 'details':this.props.app_state.loc['2487']/* 'Pin the job to your feed' */, 'title':this.props.app_state.loc['2488']/* '📌 Pin Job' */})}
-                <div style={{height:10}}/>
-                <div onClick={()=> this.when_pin_job_clicked(object)}>
-                    {this.render_detail_item('5', {'text':this.props.app_state.loc['2489']/* 'Pin/Unpin Job' */, 'action':''},)}
+            <div  onClick={() => this.when_pin_job_clicked(object)}>
+                <div style={{width:'auto', opacity:opacity, 'margin':'0px 3px 0px 3px'}}>
+                    {this.render_detail_item('18', {'text':this.props.app_state.loc['2517']/* 'Pin/Unpin Post' */, 'textsize':'12px', 'font':this.props.app_state.font, 'image':this.props.theme['pin_post'], 'image_size':16, 'border_radius':'0px'})}
                 </div>
             </div>
         )
+        // return(
+        //     <div>
+        //         {this.render_detail_item('0')}
+        //         {this.render_detail_item('3', {'size':'l', 'details':this.props.app_state.loc['2487']/* 'Pin the job to your feed' */, 'title':this.props.app_state.loc['2488']/* '📌 Pin Job' */})}
+        //         <div style={{height:10}}/>
+        //         <div onClick={()=> this.when_pin_job_clicked(object)}>
+        //             {this.render_detail_item('5', {'text':this.props.app_state.loc['2489']/* 'Pin/Unpin Job' */, 'action':''},)}
+        //         </div>
+        //     </div>
+        // )
     }
 
     when_pin_job_clicked(object){

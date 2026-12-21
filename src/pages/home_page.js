@@ -1286,18 +1286,18 @@ class home_page extends Component {
             if(this.props.app_state.rounded_edges == this.props.app_state.loc['1593lj']/* 'rounded' */){
                 padding_object_width = '5px 0px 0px 45px'
             }
-            return ( 
+            return (
                 <div className="row" style={{'padding':'0px 0px 0px 10px', height:'100%', width:navbar_width}}>
                         <div className="col" style={{'background-color': this.get_navbar_normal_or_highlighted_button_background('?'),'padding': padding_object_width, 'border-radius': '0px 0px 0px 0px', position: 'relative'}} onClick={()=> this.when_bottom_navbar_button_clicked('?')}>
                             {this.render_navbar_button('l','4px 0px 0px 17px', this.props.theme['JobIcon'], 'auto', '70px','3px 12px 3px 19px','????',this.props.app_state.loc['1223']/* 'Work Contracts' */, this.get_notification_count('?'))}
                         </div>
 
                         <div className="col" style={{'padding':'5px 0px 0px 15px','background-color': this.get_navbar_normal_or_highlighted_button_background('e'), position: 'relative'}} onClick={() => this.when_bottom_navbar_button_clicked('e')}>
-                            {this.render_navbar_button('l','5px 0px 0px 10px', this.props.theme['ExploreIcon'], 'auto', '60px','5px 11px 0px 20px',this.props.app_state.loc['1224']/* 'Explore' */,this.props.app_state.loc['1225']/* 'Deployed E5s' */, this.get_notification_count('e'))}
+                            {this.render_navbar_button('l','5px 0px 0px 14px', this.props.theme['ExploreIcon'], 'auto', '60px','5px 11px 0px 20px',this.props.app_state.loc['1224']/* 'Explore' */,this.props.app_state.loc['1225']/* 'Deployed E5s' */, this.get_notification_count('e'))}
                         </div>
 
                         <div className="col" style={{'padding':'5px 0px 0px 15px', 'background-color': this.get_navbar_normal_or_highlighted_button_background('w'), position: 'relative'}} onClick={() => this.when_bottom_navbar_button_clicked('w')}>
-                            {this.render_navbar_button('l','5px 0px 0px 19px', this.props.theme['WalletIcon'], 'auto', '70px','5px 10px 6px 17px',this.props.app_state.loc['1226']/* 'Wallet' */,this.props.app_state.loc['1227']/* 'Coin & Tokens' */, this.get_notification_count('w'))}
+                            {this.render_navbar_button('l','5px 0px 0px 23px', this.props.theme['WalletIcon'], 'auto', '70px','5px 10px 6px 17px',this.props.app_state.loc['1226']/* 'Wallet' */,this.props.app_state.loc['1227']/* 'Coin & Tokens' */, this.get_notification_count('w'))}
                         </div>
                         
                         <div className="col" style={{'padding':'5px 0px 0px 15px', position: 'relative'}} onClick={() => this.when_bottom_navbar_button_clicked('s')}>
@@ -1318,16 +1318,16 @@ class home_page extends Component {
                     </div>
 
                     <div className="col" style={{height: '100%', width:'100%', padding:'0px 0px 0px 1px', 'background-color': this.get_navbar_normal_or_highlighted_button_background('e'), position: 'relative'}} onClick={() => this.when_bottom_navbar_button_clicked('e')}>
-                        {this.render_navbar_button('s','0px 0px 0px 0px', this.props.theme['ExploreIcon'], 'auto', '30px','5px 0px 0px 0px',this.props.app_state.loc['1224']/* 'Explore' */,this.props.app_state.loc['1225']/* 'Deployed E5s' */, this.get_notification_count('e'))}
+                        {this.render_navbar_button('s','0px 0px 0px 4px', this.props.theme['ExploreIcon'], 'auto', '30px','5px 0px 0px 0px',this.props.app_state.loc['1224']/* 'Explore' */,this.props.app_state.loc['1225']/* 'Deployed E5s' */, this.get_notification_count('e'))}
                     </div>
 
                     <div className="col" style={{height: '100%', width:'100%', padding:'0px 0px 0px 1px', 'background-color': this.get_navbar_normal_or_highlighted_button_background('w'), position: 'relative'}} onClick={() => this.when_bottom_navbar_button_clicked('w')}>
-                        {this.render_navbar_button('s','0px 0px 0px 0px', this.props.theme['WalletIcon'], 'auto', '43px','6px 0px 0px 0px',this.props.app_state.loc['1226']/* 'Wallet' */,this.props.app_state.loc['1227']/* 'Coin & Tokens' */, this.get_notification_count('w'))}
+                        {this.render_navbar_button('s','0px 0px 0px 4px', this.props.theme['WalletIcon'], 'auto', '43px','6px 0px 0px 0px',this.props.app_state.loc['1226']/* 'Wallet' */,this.props.app_state.loc['1227']/* 'Coin & Tokens' */, this.get_notification_count('w'))}
                         
                     </div>
 
                     <div className="col" style={{height: '100%', width:'100%', padding:'5px 0px 0px 1px', position: 'relative'}} onClick={() => this.when_bottom_navbar_button_clicked('s')}>
-                        {this.render_navbar_button('s','0px 0px 0px 0px', this.props.theme['StackIcon'], 'auto', '31px','4px 0px 0px 0px',this.props.app_state.loc['1228']/* 'Stack' */,this.props.app_state.loc['1229']/* 'Runs on e' */, this.get_notification_count('s'))}
+                        {this.render_navbar_button('s','0px 0px 0px 4px', this.props.theme['StackIcon'], 'auto', '31px','4px 0px 0px 0px',this.props.app_state.loc['1228']/* 'Stack' */,this.props.app_state.loc['1229']/* 'Runs on e' */, this.get_notification_count('s'))}
                     </div>
                 </div>
             );
@@ -7278,7 +7278,7 @@ class home_page extends Component {
                 load_contract_obligation_fulfilment_info={this.props.load_contract_obligation_fulfilment_info.bind(this)} enter_chatroom_if_socket_enabled={this.props.enter_chatroom_if_socket_enabled.bind(this)} fetch_storefront_refund_requests={this.props.fetch_storefront_refund_requests.bind(this)} show_view_configure_spend_structures={this.props.show_view_configure_spend_structures.bind(this)}
 
                 show_view_bulk_update_order_statuses={this.props.show_view_bulk_update_order_statuses.bind(this)}
-
+                is_item_pinned={this.is_item_pinned.bind(this)}
                 />
             </div>
         )
@@ -8061,6 +8061,12 @@ class home_page extends Component {
             this.update_cookies()
         }
         this.props.when_update_pinns_tapped(item)
+    }
+
+    is_item_pinned(item){
+        var id = item['e5_id'];
+        var pos = this.state.all_pinns.indexOf(id)
+        return pos != -1;
     }
 
     auto_stack_subscription(item){

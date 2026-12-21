@@ -523,12 +523,14 @@ class ViewGroups extends Component {
             var color = this.props.theme['primary_text_color'];
             var word_wrap_value = 'normal'
             var mask_profane_words = true
+            var whitespace = 'pre-line'
             if(object_data!=null){
               font = object_data['font'];
               textsize = object_data['textsize'];
               text = object_data['text'];
               word_wrap_value = this.longest_word_length(object_data['text']) > 44 ? 'break-word' : 'normal'
-              mask_profane_words = object_data['mask_profane_words'] != null ? object_data['mask_profane_words'] : true
+              mask_profane_words = object_data['mask_profane_words'] != null ? object_data['mask_profane_words'] : true;
+              if(object_data['whitespace'] != null) whitespace = object_data['whitespace'];
             }
 
             text = this.format_text_if_empty_or_null(text)
@@ -540,7 +542,7 @@ class ViewGroups extends Component {
                             <div style={{'padding': '0px 0px 0px 0px','margin': '0px 0px 0px 0px'}} onClick={() => this.copy_id_to_clipboard(text)}>
                                 <div style={{width: '100%',background: background_color, 'box-shadow': '0px 0px 0px 0px '+this.props.theme['card_shadow_color'],'margin': '0px 0px 0px 2px','padding': '5px 10px 5px 10px','border-radius': '8px' }}>
                                     
-                                        <p style={{'font-size': textsize,'color': color,'margin': '5px 0px 5px 0px','font-family': font,'text-decoration': 'none', 'white-space': 'pre-line', 'word-wrap': word_wrap_value}}>
+                                        <p style={{'font-size': textsize,'color': color,'margin': '5px 0px 5px 0px','font-family': font,'text-decoration': 'none', 'white-space': whitespace, 'word-wrap': word_wrap_value}}>
                                             <Linkify options={this.linkifyOptions} /* options={{target: '_blank'}} */>
                                                 {
                                                     parts.map((part, index) => {
@@ -1406,6 +1408,65 @@ class ViewGroups extends Component {
                     </AnimatePresence>
                 </div>
             )
+        }
+        else if(item_id=='18'){/* image_text */
+            /* {this.render_detail_item('18', {'text':'', 'textsize':'', 'font':'', 'image':image, 'image_size':16, 'border_radius':'0px'})} */
+            var font = 'Sans-serif';/* Sans-serif , Times New Roman, ComicSans */
+            var textsize = '15px';
+            var text = 'some random text';
+            var color = this.props.theme['primary_text_color'];
+            var word_wrap_value = 'normal'
+            var mask_profane_words = true
+            var img = E5EmptyIcon;
+            var image_size = 16;
+            var image_border_radius = '0px'
+            if(object_data!=null){
+              font = object_data['font'];
+              textsize = object_data['textsize'];
+              text = object_data['text'];
+              word_wrap_value = this.longest_word_length(object_data['text']) > 44 ? 'break-word' : 'normal'
+              mask_profane_words = object_data['mask_profane_words'] != null ? object_data['mask_profane_words'] : true;
+              img = object_data['image'];
+              image_size = object_data['image_size'] || 16;
+              if(object_data['border_radius'] != null) image_border_radius = object_data['border_radius'];
+            }
+
+            text = this.format_text_if_empty_or_null(text)
+            const parts = mask_profane_words == false ? this.split_text(text) : this.split_text(this.mask_profane_words(text))
+            return(
+                <div style={{'margin':'0px 0px 0px 0px','padding': '0px 0px 0px 0px'}}>
+                    <AnimatePresence initial={true}>
+                        <motion.div key={'text'} initial={{ opacity: 0, scale:0.95, filter: "blur(0px)" }} animate={{ opacity: 1, scale:1, filter: "blur(0px)" }} exit={{ opacity: 0, scale:0.95, filter: "blur(0px)" }} transition={{ duration: 0.3 }} onClick={() => this.vibrate_device()} whileTap={{ scale: 0.9, filter: "blur(1px)", transition: { duration: 0.3, ease: [0.25, 0.1, 0.25, 1.0] } }} style={{}}>
+                            <div style={{'padding': '0px 0px 0px 0px','margin': '0px 0px 0px 0px'}}>
+                                <div style={{width: '100%',background: background_color, 'box-shadow': '0px 0px 0px 0px '+this.props.theme['card_shadow_color'],'margin': '0px 0px 0px 2px','padding': '5px 10px 5px 10px','border-radius': '8px' }}>
+                                    <div style={{'display': 'flex','flex-direction': 'row', 'align-items': 'center','padding': '0px 0px 0px 0px', width: '99%'}}>
+                                        <img src={this.get_image_from_file(img)} key={''} alt={''} style={{height:image_size ,width:'auto', 'border-radius': image_border_radius}}/>
+
+                                        <p style={{'font-size': textsize,'color': color,'margin': '5px 0px 5px 5px','font-family': font,'text-decoration': 'none', 'white-space': 'pre-line', 'word-wrap': word_wrap_value}}>
+                                            <Linkify options={this.linkifyOptions} /* options={{target: '_blank'}} */>
+                                                {
+                                                    parts.map((part, index) => {
+                                                        if (check_if_is_link(part) || check_if_is_account_link(part)) {
+                                                            return (
+                                                                <span key={index} style={{'width': 'fit-content', 'background-color': tag_background_color, 'border-radius': '7px', 'box-shadow': '0px 0px 1px 1px '+tag_shadow, cursor: 'pointer'}} onClick={() => this.when_e5_link_tapped(part, check_if_is_link(part), check_if_is_account_link(part))}>
+                                                                    <span style={{'color': this.props.theme['tag_text_color'], 'font-size': '12px', 'padding':' 3px 11px 3px 11px', 'text-align': 'justify', 'font-family': this.props.font}} className="text-center">{part}</span>
+                                                                </span>
+                                                            );
+                                                        }
+                                                        return <span style={{ color: color, 'font-family': font,'text-decoration': 'none', 'white-space': 'pre-line', 'word-wrap': word_wrap_value }} key={index}>{mask_profane_words == false ? part : this.mask_word_if_censored(part)}</span>;
+                                                    })
+                                                }
+                                            </Linkify>
+                                        </p>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </motion.div>
+                    </AnimatePresence>
+                    
+                </div>
+            );
         }
     }
 
