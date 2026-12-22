@@ -828,7 +828,7 @@ class VideoDetailsSection extends Component {
         const alpha = followed_accounts.includes(follow_id) ? 0.5 : 1.0
         return(
             <div  onClick={() => this.props.follow_unfollow_post_author(author_id, object['e5'])}>
-                <div style={{width:110, 'margin':'0px 3px 0px 3px', 'opacity':alpha}}>
+                <div style={{width:130, 'margin':'0px 3px 0px 3px', 'opacity':alpha}}>
                     {this.render_detail_item('4', {'text':this.props.app_state.loc['a2527bn']/* '💗 Follow Author' */, 'textsize':'12px', 'font':this.props.app_state.font, 'whitespace':'nowrap'})}
                 </div>
             </div>

@@ -527,7 +527,7 @@ class NewJobPage extends Component {
     }
 
     when_title_text_input_field_changed(text){
-        this.setState({entered_title_text: text.replace(/[^\p{L}\p{N}\s'-]/gu, '').replace(/(^|\s+)([a-z]\S*)/gi, (match, space, word) => space + word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())})
+        this.setState({entered_title_text: text.replace(/(^|\s+)([a-z]\S*)/gi, (match, space, word) => space + word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())})
     }
 
     when_index_text_input_field_changed(text){

@@ -3307,7 +3307,7 @@ class home_page extends Component {
                 var obj = this.get_item_in_array(this.state.viewed_contracts[i], all_contracts)
                 if(obj != null) my_viewed_contracts.push(obj)
             }
-            return this.set_objects_translations(this.sort_feed_based_on_my_section_tags(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_contracts))))
+            return this.set_objects_translations(this.sort_feed_based_on_my_section_tags(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_contracts.reverse()))))
         }
         else if(selected_option_name == this.props.app_state.loc['1222']/* 'pinned' */){
             var my_viewed_contracts = []
@@ -3316,7 +3316,7 @@ class home_page extends Component {
                 var obj = this.get_item_in_array(this.state.pinned_contract[i], all_contracts)
                 if(obj != null) my_viewed_contracts.push(obj)
             }
-            return this.set_objects_translations(this.sort_feed_based_on_my_section_tags(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_contracts))))
+            return this.set_objects_translations(this.sort_feed_based_on_my_section_tags(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_contracts.reverse()))))
         }
         else if(selected_option_name == this.props.app_state.loc['1206']/* 'entered' */){
             var my_entered_contracts = []
@@ -3386,7 +3386,7 @@ class home_page extends Component {
                 var obj = this.get_item_in_array(this.state.viewed_bags[i], all_bags)
                 if(obj != null) my_viewed_bags.push(obj)
             }
-            return this.set_objects_translations(this.sort_feed_based_on_my_section_tags(this.filter_using_searched_text(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_bags))))))
+            return this.set_objects_translations(this.sort_feed_based_on_my_section_tags(this.filter_using_searched_text(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_bags.reverse()))))))
         }
         else if(selected_option_name == this.props.app_state.loc['1222']/* 'pinned' */){
             var my_viewed_bags = []
@@ -3396,7 +3396,7 @@ class home_page extends Component {
                 var obj = this.get_item_in_array(this.state.pinned_bags[i], all_bags)
                 if(obj != null) my_viewed_bags.push(obj)
             }
-            return this.set_objects_translations(this.sort_feed_based_on_my_section_tags(this.filter_using_searched_text(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_bags))))))
+            return this.set_objects_translations(this.sort_feed_based_on_my_section_tags(this.filter_using_searched_text(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_bags.reverse()))))))
         }
         else if(selected_option_name == this.props.app_state.loc['1264ae']/* 'my-responses' */){
             var my_applied_bags = []
@@ -3475,7 +3475,7 @@ class home_page extends Component {
                 var obj = this.get_item_in_array(this.state.viewed_channels[i], created_channels)
                 if(obj != null) my_viewed_channels.push(obj)
             }
-            return this.set_objects_translations(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_channels)))))
+            return this.set_objects_translations(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_channels.reverse())))))
         }
         else if(selected_option_name == this.props.app_state.loc['1222']/* 'pinned' */){
             var my_viewed_channels = []
@@ -3484,7 +3484,7 @@ class home_page extends Component {
                 var obj = this.get_item_in_array(this.state.pinned_channels[i], created_channels)
                 if(obj != null) my_viewed_channels.push(obj)
             }
-            return this.set_objects_translations(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_channels)))))
+            return this.set_objects_translations(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_channels.reverse())))))
         }
         else if(selected_option_name == this.props.app_state.loc['1264ag']/* 'following' */){
             var my_following_objects = []
@@ -3553,7 +3553,7 @@ class home_page extends Component {
                 var obj = this.get_item_in_array(this.state.viewed_contractors[i], all_contractors)
                 if(obj != null) my_viewed_contractors.push(obj)
             }
-            return this.set_objects_translations(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_contractors)))))
+            return this.set_objects_translations(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_contractors.reverse())))))
         }
         else if(selected_option_name == this.props.app_state.loc['1222']/* 'pinned' */){
             var my_viewed_contractors = []
@@ -3562,7 +3562,7 @@ class home_page extends Component {
                 var obj = this.get_item_in_array(this.state.pinned_contractor[i], all_contractors)
                 if(obj != null) my_viewed_contractors.push(obj)
             }
-            return this.set_objects_translations(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_contractors)))))
+            return this.set_objects_translations(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_contractors.reverse())))))
         }
         else if(selected_option_name == this.props.app_state.loc['1264ag']/* 'following' */){
             var my_following_objects = []
@@ -3819,7 +3819,7 @@ class home_page extends Component {
                 if(obj != null) my_viewed_jobs.push(obj)
             }
             
-            return this.set_objects_translations(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_jobs))))))
+            return this.set_objects_translations(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_jobs.reverse()))))))
         }
         else if(selected_option_name == this.props.app_state.loc['1222']/* 'pinned' */){
             var my_viewed_jobs = []
@@ -3829,7 +3829,7 @@ class home_page extends Component {
                 if(obj != null) my_viewed_jobs.push(obj)
             }
             
-            return this.set_objects_translations(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_jobs))))))
+            return this.set_objects_translations(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_jobs.reverse()))))))
         }
         else if(selected_option_name == this.props.app_state.loc['1205']/* 'applied' */){
             var my_applied_jobs = []
@@ -4031,7 +4031,7 @@ class home_page extends Component {
                 var obj = this.get_item_in_array(this.state.viewed_posts[i], all_posts)
                 if(obj != null) my_viewed_posts.push(obj)
             }
-            return this.set_objects_translations(this.filter_out_delisted_objects(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_posts)))))))
+            return this.set_objects_translations(this.filter_out_delisted_objects(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_posts.reverse())))))))
         }
         else if(selected_option_name == this.props.app_state.loc['1222']/* 'pinned' */){
             var my_viewed_posts = []
@@ -4040,7 +4040,7 @@ class home_page extends Component {
                 var obj = this.get_item_in_array(this.state.pinned_post[i], all_posts)
                 if(obj != null) my_viewed_posts.push(obj)
             }
-            return this.set_objects_translations(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_posts))))))
+            return this.set_objects_translations(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_posts.reverse()))))))
         }
         else if(selected_option_name == this.props.app_state.loc['1264ag']/* 'following' */){
             var my_following_objects = []
@@ -4130,7 +4130,7 @@ class home_page extends Component {
                 var obj = this.get_item_in_array(this.state.viewed_proposals[i], all_proposals)
                 if(obj != null) my_viewed_proposals.push(obj)
             }
-            return this.set_objects_translations(this.sort_feed_based_on_my_section_tags(this.filter_using_searched_text(my_viewed_proposals)))
+            return this.set_objects_translations(this.sort_feed_based_on_my_section_tags(this.filter_using_searched_text(my_viewed_proposals.reverse())))
         }
         else if(selected_option_name == this.props.app_state.loc['1222']/* 'pinned' */){
             var my_viewed_proposals = []
@@ -4139,7 +4139,7 @@ class home_page extends Component {
                 var obj = this.get_item_in_array(this.state.pinned_proposal[i], all_proposals)
                 if(obj != null) my_viewed_proposals.push(obj)
             }
-            return this.set_objects_translations(this.sort_feed_based_on_my_section_tags(this.filter_using_searched_text(my_viewed_proposals)))
+            return this.set_objects_translations(this.sort_feed_based_on_my_section_tags(this.filter_using_searched_text(my_viewed_proposals.reverse())))
         }
         else {
             var proposals = []
@@ -4180,7 +4180,7 @@ class home_page extends Component {
                 var obj = this.get_item_in_array(this.state.viewed_stores[i], all_stores)
                 if(obj != null) my_viewed_stores.push(obj)
             }
-            return this.set_objects_translations(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_stores))))))
+            return this.set_objects_translations(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_stores.reverse()))))))
         }
         else if(selected_option_name == this.props.app_state.loc['1222']/* 'pinned' */){
             var my_viewed_stores = []
@@ -4189,7 +4189,7 @@ class home_page extends Component {
                 var obj = this.get_item_in_array(this.state.pinned_item[i], all_stores)
                 if(obj != null) my_viewed_stores.push(obj)
             }
-            return this.set_objects_translations(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_stores))))))
+            return this.set_objects_translations(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_stores.reverse()))))))
         }
         else if(selected_option_name == this.props.app_state.loc['1264ag']/* 'following' */){
             var my_following_objects = []
@@ -4259,7 +4259,7 @@ class home_page extends Component {
                 var obj = this.get_item_in_array(this.state.viewed_subscriptions[i], all_subscriptions)
                 if(obj != null) my_viewed_subscriptions.push(obj)
             }
-            return this.set_objects_translations(this.filter_by_content_channeling(this.sort_feed_based_on_my_section_tags(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_subscriptions)))))
+            return this.set_objects_translations(this.filter_by_content_channeling(this.sort_feed_based_on_my_section_tags(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_subscriptions.reverse())))))
         }
         else if(selected_option_name == this.props.app_state.loc['1222']/* 'pinned' */){
             var my_viewed_subscriptions = []
@@ -4268,7 +4268,7 @@ class home_page extends Component {
                 var obj = this.get_item_in_array(this.state.pinned_subscriptions[i], all_subscriptions)
                 if(obj != null) my_viewed_subscriptions.push(obj)
             }
-            return this.set_objects_translations(this.filter_by_content_channeling(this.sort_feed_based_on_my_section_tags(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_subscriptions)))))
+            return this.set_objects_translations(this.filter_by_content_channeling(this.sort_feed_based_on_my_section_tags(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_subscriptions.reverse())))))
         }
         else if(selected_option_name == this.props.app_state.loc['1207']/* 'paid' */){
             var my_paid_subscriptions = []
@@ -4350,7 +4350,7 @@ class home_page extends Component {
                 var obj = this.get_item_in_array(this.state.viewed_audios[i], all_audios)
                 if(obj != null) my_viewed_audios.push(obj)
             }
-            return this.set_objects_translations(this.filter_for_hidden_audioposts(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_audios)))))))
+            return this.set_objects_translations(this.filter_for_hidden_audioposts(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_audios.reverse())))))))
         }
         else if(selected_option_name == this.props.app_state.loc['1222']/* 'pinned' */){
             var my_viewed_audios = []
@@ -4359,7 +4359,7 @@ class home_page extends Component {
                 var obj = this.get_item_in_array(this.state.pinned_audios[i], all_audios)
                 if(obj != null) my_viewed_audios.push(obj)
             }
-            return this.set_objects_translations(this.filter_for_hidden_audioposts(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_audios)))))))
+            return this.set_objects_translations(this.filter_for_hidden_audioposts(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_audios.reverse())))))))
         }
         else if(selected_option_name == this.props.app_state.loc['1264l']/* 'acquired' */){
             var my_added_album_ids = this.get_stack_albums().reverse()
@@ -4468,7 +4468,7 @@ class home_page extends Component {
                 if(obj != null) my_viewed_videos.push(obj)
             }
 
-            return this.set_objects_translations(this.filter_for_hidden_videoposts(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_videos)))))))
+            return this.set_objects_translations(this.filter_for_hidden_videoposts(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_videos.reverse())))))))
         }
         else if(selected_option_name == this.props.app_state.loc['1222']/* 'pinned' */){
             var my_viewed_videos = []
@@ -4478,7 +4478,7 @@ class home_page extends Component {
                 if(obj != null) my_viewed_videos.push(obj)
             }
 
-            return this.set_objects_translations(this.filter_for_hidden_videoposts(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_videos)))))))
+            return this.set_objects_translations(this.filter_for_hidden_videoposts(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_videos.reverse())))))))
         }
         else if(selected_option_name == this.props.app_state.loc['1264l']/* 'acquired' */){
             var my_added_videopost_ids = this.get_stack_videposts().reverse()
@@ -4592,7 +4592,7 @@ class home_page extends Component {
                 if(obj != null) my_viewed_nitros.push(obj)
             }
             
-            return this.set_objects_translations(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling2(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_nitros)))))
+            return this.set_objects_translations(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling2(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_nitros.reverse())))))
         }
         else if(selected_option_name == this.props.app_state.loc['1264t']/* 'bought' */){
             var my_bought_nitros = []
@@ -4611,7 +4611,7 @@ class home_page extends Component {
                 if(obj != null) my_viewed_nitros.push(obj)
             }
             
-            return this.set_objects_translations(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling2(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_nitros)))))
+            return this.set_objects_translations(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling2(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_nitros.reverse())))))
         }
         else if(selected_option_name == this.props.app_state.loc['1264at']/* 'participated ✍' */){
             var my_participated_objects = []
@@ -4686,7 +4686,7 @@ class home_page extends Component {
                 if(obj != null) my_pinned_bills.push(obj)
             }
             
-            return this.filter_for_blocked_accounts(my_pinned_bills)
+            return this.filter_for_blocked_accounts(my_pinned_bills.reverse())
         }
         else if(selected_option_name == this.props.app_state.loc['1264an']/* 'reucrring' */){
             var my_recurring_bills = []
@@ -4726,7 +4726,7 @@ class home_page extends Component {
                 var obj = this.get_item_in_array(this.state.viewed_polls[i], all_posts)
                 if(obj != null) my_viewed_posts.push(obj)
             }
-            return this.set_objects_translations(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_posts))))))
+            return this.set_objects_translations(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_posts.reverse()))))))
         }
         else if(selected_option_name == this.props.app_state.loc['1222']/* 'pinned' */){
             var my_viewed_posts = []
@@ -4735,7 +4735,7 @@ class home_page extends Component {
                 var obj = this.get_item_in_array(this.state.pinned_polls[i], all_posts)
                 if(obj != null) my_viewed_posts.push(obj)
             }
-            return this.set_objects_translations(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_posts))))))
+            return this.set_objects_translations(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(my_viewed_posts.reverse()))))))
         }
         else if(selected_option_name == this.props.app_state.loc['1264ag']/* 'following' */){
             var my_following_objects = []
@@ -4819,7 +4819,7 @@ class home_page extends Component {
             var main_tokens = all_tokens.filter(function (object) {
                 return (pinned.includes(object['id']))
             })
-            return this.set_objects_translations(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(main_tokens))))))
+            return this.set_objects_translations(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(main_tokens.reverse()))))))
         }
         else {
             var all_tokens = this.get_items_for_page2(page_id, selected_page)
@@ -4860,7 +4860,7 @@ class home_page extends Component {
             var main_tokens = all_tokens.filter(function (object) {
                 return (pinned.includes(object['id']))
             })
-            return this.set_objects_translations(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(main_tokens))))))
+            return this.set_objects_translations(this.filter_by_blocked_posts(this.sort_feed_based_on_my_section_tags(this.filter_by_content_channeling(this.filter_using_searched_text(this.filter_for_blocked_accounts(main_tokens.reverse()))))))
         }
         else {
             var all_tokens = this.get_items_for_page2(page_id, selected_page)
