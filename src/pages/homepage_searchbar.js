@@ -54,18 +54,23 @@ class template extends Component {
     // }
 
     render(){
+        let width = this.props.width;
+        let should_push_search_to_right = this.props.should_push_search_to_right;
+        let margin = should_push_search_to_right == true ? width-70 : 0
+        // let margin = should_push_search_to_right == true ? (width == 0 ? '93%' : width-70) : 0
+        let translate = should_push_search_to_right == true ? 'translateX(200px)' : 'translateX(-200px)'
         return(
-            <motion.div layout initial={false} >
+            <motion.div layout initial={false}>
                 <AnimatePresence mode="sync" initial={false}>
                     <div style={{'position': 'relative'}}>
                         <motion.div
                             key="collapsed"
                             animate={{
                                 opacity: this.props.is_showing_search_bar ? 0 : 1,
-                                transform: this.props.is_showing_search_bar ? 'translateX(-200px)' : 'translateX(0px)',
+                                transform: this.props.is_showing_search_bar ? translate : 'translateX(0px)',
                             }}
                             transition={{ layout: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1.0] } }}
-                            style={{'width':'auto','z-index':'0', 'position': 'absolute', pointerEvents: 'auto'}}
+                            style={{'width':'auto','z-index':'0', 'position': 'absolute', pointerEvents: 'auto', marginLeft: margin}}
                         >
                             {this.render_collapsed_search_button()}
                         </motion.div>
@@ -114,7 +119,7 @@ class template extends Component {
 
         return(
             <div>
-                <div onClick={() => this.props.show_search_bar(true)} style={{'background-color': 'transparent', height:45, width:45, 'box-shadow': '0px 0px 0px 0px '+this.props.theme['card_shadow_color'],'margin': '15px','padding': '0px','border-radius': '50%', backdropFilter: bd, WebkitBackdropFilter: wkbd, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'auto'}}>
+                <div onClick={() => this.props.show_search_bar(true)} style={{'background-color': 'transparent', height:45, width:45, 'box-shadow': '0px 0px 0px 0px '+this.props.theme['card_shadow_color'],'margin': '15px','padding': '0px','border-radius': '50%', backdropFilter: bd, WebkitBackdropFilter: wkbd, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'auto', border: '1px solid '+this.props.theme['card_shadow_color']}}>
                     {this.render_detail_item('17', {'src':this.props.theme['search'], 'style': { height:24, width:'auto', translate: '0px -2px' }})}
                 </div>
             </div>

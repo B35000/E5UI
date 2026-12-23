@@ -167,8 +167,8 @@ class home_page extends Component {
 
     componentDidMount() {
         this.set_cupcake_data()
-        var w = this.details_container.current?.getBoundingClientRect().width
-        var w2 = this.posts_container.current?.getBoundingClientRect().width
+        var w = this.details_container.current?.offsetWidth
+        var w2 = this.posts_container.current?.offsetWidth
         if(w2 == null) w2 = 0
         if(w == null) w = 0
         this.setState({details_container_width: w, posts_container_width: w2})
@@ -805,6 +805,7 @@ class home_page extends Component {
         var orientation = this.props.details_orientation;
         if(width < 1100){
             //large
+            const list_width = ((width*(11/12)-25)*(5/12))-20
             if(orientation == this.props.app_state.loc['1420']/* 'left' */){
                 return(
                     <div>
@@ -814,7 +815,7 @@ class home_page extends Component {
                             </div>
 
                             <div ref={this.posts_container} className="col-5" style={{height: (middle+55)}}>
-                                {this.render_post_list_group(size, (middle+133))}
+                                {this.render_post_list_group(size, (middle+133), list_width)}
                             </div>
                         </div>
                     </div>
@@ -824,7 +825,7 @@ class home_page extends Component {
                     <div>
                         <div className="row" style={{height:(middle+54), 'padding':'0px 10px 0px 15px'}}>
                             <div ref={this.posts_container} className="col-5" style={{height: (middle+55)}}>
-                                {this.render_post_list_group(size, (middle+133))}
+                                {this.render_post_list_group(size, (middle+133), list_width)}
                             </div>
                             
                             <div ref={this.details_container} className="col-7" style={{'padding':'3px 0px 0px 0px', 'margin':'0px 0px 0px 0px', 'background-color':this.props.theme['nav_bar_color'], backdropFilter: "blur(5px)", WebkitBackdropFilter: "blur(5px)",'border-radius': '15px', height: (middle+55), backgroundImage: `${this.props.linear_gradient_text(this.props.theme['nav_bar_color'])}, url(${this.props.get_default_background()})`, backgroundRepeat: 'no-repeat', backgroundSize: 'cover', 'box-shadow': '0px 0px 1px 1px '+this.props.theme['card_shadow_color']}}>
@@ -836,6 +837,7 @@ class home_page extends Component {
             }
         }else{
             //extra-large
+            const list_width = ((width*(11/12)-25)*(4/12))-20
             if(orientation == this.props.app_state.loc['1420']/* 'left' */){
                 return(
                     <div>
@@ -849,7 +851,7 @@ class home_page extends Component {
                             </div>
 
                             <div ref={this.posts_container} className="col-4" style={{height: (middle+55)}}>
-                                {this.render_post_list_group(size, (middle+133))}
+                                {this.render_post_list_group(size, (middle+133), list_width)}
                             </div>
                             
                         </div>
@@ -860,7 +862,7 @@ class home_page extends Component {
                     <div>
                         <div className="row" style={{height:(middle+54), 'padding':'0px 1px 0px 15px'}}>
                             <div ref={this.posts_container} className="col-4" style={{height: (middle+55)}}>
-                                {this.render_post_list_group(size, (middle+133))}
+                                {this.render_post_list_group(size, (middle+133), list_width)}
                             </div>
                             
                             <div ref={this.details_container} className="col-4" style={{'padding':'3px 0px 0px 0px', 'margin':'0px 0px 0px 0px', 'background-color':this.props.theme['nav_bar_color'], backdropFilter: "blur(5px)", WebkitBackdropFilter: "blur(5px)",'border-radius': '15px', height: (middle+55), backgroundImage: `${this.props.linear_gradient_text(this.props.theme['nav_bar_color'])}, url(${this.props.get_default_background()})`, backgroundRepeat: 'no-repeat', backgroundSize: 'cover', 'box-shadow': '0px 0px 1px 1px '+this.props.theme['card_shadow_color']}}>
@@ -991,7 +993,7 @@ class home_page extends Component {
             return(
                 <div className="row" style={{height:middle, width:width-10, 'margin':'0px 0px 0px 0px'}}>
                     <div className="col-6" style={{}}>
-                        {this.render_post_list_group(size, h+10)}
+                        {this.render_post_list_group(size, h+10, ((width/2)-25))}
                     </div>
 
                     <div className="col-6" style={{'padding':'3px 1px 0px 0px', 'background-color':this.props.theme['nav_bar_color'], backdropFilter: "blur(5px)", WebkitBackdropFilter: "blur(5px)",'border-radius': '15px', height: (middle), backgroundImage: `${this.props.linear_gradient_text(this.props.theme['nav_bar_color'])}, url(${this.props.get_default_background()})`, backgroundRepeat: 'no-repeat', backgroundSize: 'cover', 'box-shadow': '0px 0px 1px 1px '+this.props.theme['card_shadow_color']}}>
@@ -1008,7 +1010,7 @@ class home_page extends Component {
                     </div>
 
                     <div className="col-6" style={{}}>
-                        {this.render_post_list_group(size, h+10)}
+                        {this.render_post_list_group(size, h+10, ((width/2)-25))}
                     </div>
 
                 </div>
@@ -1111,7 +1113,7 @@ class home_page extends Component {
                                 transition 
                             }}
                         >
-                            {this.render_post_list_group(size, h + 10)}
+                            {this.render_post_list_group(size, h + 10, w)}
                         </div>
 
                         <div
@@ -1182,7 +1184,7 @@ class home_page extends Component {
                             transition 
                         }}
                     >
-                        {this.render_post_list_group(size, h + 10)}
+                        {this.render_post_list_group(size, h + 10, w)}
                     </div>
             </div>
         );
@@ -5686,7 +5688,7 @@ class home_page extends Component {
                 <div>
                     {this.render_space_if_first_item()}
                     {this.render_line_if_enabled()}
-                    {this.render_search_tags_views()}
+                    {this.render_search_tags_views(width)}
                 </div>
                 
             )
@@ -5694,13 +5696,12 @@ class home_page extends Component {
         return(
             <div>
                 {this.render_line_if_enabled()}
-                {/* {this.render_search_tags_views()} */}
                 <div style={{'position': 'relative'}}>
                     <div style={{'width':'100%', 'height':'100%','z-index':'0', 'position': 'absolute'}}>
                         {render_active_page()}
                     </div>
                     <div style={{'width':'100%', 'z-index':'2', 'position': 'absolute', 'margin':'0px 0px 0px 0px', pointerEvents: 'none',}}>
-                        {this.render_search_tags_views()}
+                        {this.render_search_tags_views(width)}
                     </div>
                 </div>
                 
@@ -5725,43 +5726,43 @@ class home_page extends Component {
         }
     }
 
-    render_post_list_group_if_touch_screen(size, height){
-        var obj = {'?':0, 'e':1, 'w':2}
-        var pos = obj[this.state.page];
-        var subtract = size == 'm' ? 60 : 60
-        var h = (this.state.search_visible && this.is_page_valid()) ? height-subtract : height+2
-        var subtract2 = this.should_show_line() == true ? 10 : 0
-        h -= subtract2;
-        if(size == 'm') h-= 4
-        return(
-            <div>
-                {this.render_line_if_enabled()}
-                {this.render_search_tags_views()}
-                <ViewPager tag="main">
-                    <Frame className="frame">
-                        <Track swipe={this.is_swiping_enabled()} ref={c => this.track = c} viewsToShow={1} currentView={pos} onViewChange={(e) => this.handleChange2(e)} className="track">
-                            <View className="view">
-                                <div>
-                                    {this.render_post_list_group2(size, '?', this.work_list_section, h)}
-                                </div>
-                            </View>
-                            <View className="view">
-                                <div>
-                                    {this.render_post_list_group2(size, 'e', this.explore_list_section, h)}
-                                </div>
-                            </View>
-                            <View className="view">
-                                <div>
-                                    {this.render_post_list_group2(size, 'w', this.wallet_list_section, h)}
-                                </div>
-                            </View>
-                        </Track>
-                    </Frame>
-                </ViewPager>
-            </div>
-        )
+    // render_post_list_group_if_touch_screen(size, height){
+    //     var obj = {'?':0, 'e':1, 'w':2}
+    //     var pos = obj[this.state.page];
+    //     var subtract = size == 'm' ? 60 : 60
+    //     var h = (this.state.search_visible && this.is_page_valid()) ? height-subtract : height+2
+    //     var subtract2 = this.should_show_line() == true ? 10 : 0
+    //     h -= subtract2;
+    //     if(size == 'm') h-= 4
+    //     return(
+    //         <div>
+    //             {this.render_line_if_enabled()}
+    //             {this.render_search_tags_views()}
+    //             <ViewPager tag="main">
+    //                 <Frame className="frame">
+    //                     <Track swipe={this.is_swiping_enabled()} ref={c => this.track = c} viewsToShow={1} currentView={pos} onViewChange={(e) => this.handleChange2(e)} className="track">
+    //                         <View className="view">
+    //                             <div>
+    //                                 {this.render_post_list_group2(size, '?', this.work_list_section, h)}
+    //                             </div>
+    //                         </View>
+    //                         <View className="view">
+    //                             <div>
+    //                                 {this.render_post_list_group2(size, 'e', this.explore_list_section, h)}
+    //                             </div>
+    //                         </View>
+    //                         <View className="view">
+    //                             <div>
+    //                                 {this.render_post_list_group2(size, 'w', this.wallet_list_section, h)}
+    //                             </div>
+    //                         </View>
+    //                     </Track>
+    //                 </Frame>
+    //             </ViewPager>
+    //         </div>
+    //     )
         
-    }
+    // }
 
     should_show_line(){
         var beacon_node_enabled = this.props.app_state.beacon_node_enabled
@@ -5857,11 +5858,11 @@ class home_page extends Component {
         return x
     }
 
-    render_search_tags_views(){
+    render_search_tags_views(width){
         if(this.state.search_visible && this.is_page_valid()){
             return(
                 <div>
-                    <HomepageSearchbar ref={(el) => (this.top_search_bar = el)}  app_state={this.props.app_state} theme={this.props.theme} get_page_id={this.get_page_id.bind(this)} search_current_objects={this.search_current_objects.bind(this)} search_string={this.search_string.bind(this)} reset_current_objects={this.reset_current_objects.bind(this)} when_search_button_tapped={this.when_search_button_tapped.bind(this)} size={this.props.screensize} is_showing_search_bar={this.state.is_showing_search_bar} show_search_bar={this.show_search_bar.bind(this)}
+                    <HomepageSearchbar ref={(el) => (this.top_search_bar = el)}  app_state={this.props.app_state} theme={this.props.theme} get_page_id={this.get_page_id.bind(this)} search_current_objects={this.search_current_objects.bind(this)} search_string={this.search_string.bind(this)} reset_current_objects={this.reset_current_objects.bind(this)} when_search_button_tapped={this.when_search_button_tapped.bind(this)} size={this.props.screensize} is_showing_search_bar={this.state.is_showing_search_bar} show_search_bar={this.show_search_bar.bind(this)} should_push_search_to_right={this.should_push_search_to_right()} width={width}
                     />
                 </div>
             )
@@ -5887,6 +5888,20 @@ class home_page extends Component {
                 <div style={{height: x}}/>
             )
         }
+    }
+
+    should_push_search_to_right(){
+        if(this.state.page == 'w'){
+            var selected_item = this.state.wallet_page_tags_object['i'].active
+            if(
+                selected_item == this.props.app_state.loc['1218']/* 'ends ☝️' */ || 
+                selected_item == this.props.app_state.loc['1219']/* 'spends 🫰' */
+            ){
+                return true
+            }
+            else return false
+        }
+        return false;
     }
 
     is_page_valid(){

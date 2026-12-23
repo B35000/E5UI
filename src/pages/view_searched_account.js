@@ -131,7 +131,7 @@ class SearchedAccountPage extends Component {
 
     render(){
         var selected_item = this.get_selected_item(this.state.searched_account_page_tags_object, this.state.searched_account_page_tags_object['i'].active)
-        var f = this.props.app_state.rounded_edges == this.props.app_state.loc['1593li']/* sharp */ ? 90 : 103
+        var f = 90
         // if(selected_item == this.props.app_state.loc['1705']/* 'pending-withdraws' */ || selected_item == 'e' || selected_item == this.props.app_state.loc['1770i']/* 'activity' */){
         //     f = 96
         // }
