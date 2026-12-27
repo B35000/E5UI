@@ -3602,6 +3602,7 @@ class PostListSection extends Component {
                                 {index == 0 && (
                                     <div>
                                         {this.render_space_if_first_item(0)}
+                                        <div style={{height: 5}}/>
                                     </div>
                                 )}
                                 {this.render_animated_view(this.render_E5s_object(item['data'], index, item['id']), item['id'], {'padding': '1px 5px 1px 5px'}, index, items.length)}

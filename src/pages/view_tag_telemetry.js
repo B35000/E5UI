@@ -181,8 +181,7 @@ class ViewTagTelemetry extends Component {
             <div style={{}}>
                 {this.props.app_state.is_searching_tag_price_data == true && (
                     <div>
-                        {this.render_small_skeleton_object()}
-                        {this.render_small_skeleton_object()}
+                        {this.render_skeleton_object()}
                     </div>
                 )}
                 {this.props.app_state.is_searching_tag_price_data == false && (
@@ -191,7 +190,7 @@ class ViewTagTelemetry extends Component {
                     </div>
                 )}
 
-                {(this.props.app_state.tag_trend_data[tag] == null || (this.props.app_state.tag_trend_data[tag] != null && this.props.app_state.tag_trend_data[tag].length == 0)) && (
+                {(this.props.app_state.tag_trend_data[tag] == null || (this.props.app_state.tag_trend_data[tag] != null && this.props.app_state.tag_trend_data[tag].length == 0)) && this.props.app_state.is_searching_tag_price_data == false && (
                     <div>
                         {this.render_empty_object()}
                     </div>
@@ -208,6 +207,7 @@ class ViewTagTelemetry extends Component {
                 {this.props.app_state.is_searching_tag_price_data == true && (
                     <div>
                         {this.render_small_skeleton_object()}
+                        {this.render_small_skeleton_object()}
                     </div>
                 )}
                 {this.props.app_state.is_searching_tag_price_data == false && (
@@ -216,7 +216,7 @@ class ViewTagTelemetry extends Component {
                     </div>
                 )}
 
-                {(this.props.app_state.tag_price_data[tag] == null || (this.props.app_state.tag_price_data[tag] != null && this.props.app_state.tag_price_data[tag].length == 0)) && (
+                {(this.props.app_state.tag_price_data[tag] == null || (this.props.app_state.tag_price_data[tag] != null && this.props.app_state.tag_price_data[tag].length == 0)) && this.props.app_state.is_searching_tag_price_data == false && (
                     <div>
                         {this.render_empty_views(3)}
                     </div>
@@ -767,17 +767,20 @@ class ViewTagTelemetry extends Component {
                     {this.render_detail_item('3', {'title':this.props.app_state.loc['2509bf']/* 'Y-Axis: Upload Hits.' */, 'details':this.props.app_state.loc['2391']/* 'X-Axis: Time' */, 'size':'s'})}
 
 
-                    {this.render_detail_item('0')}
-                    {this.render_detail_item('3', {'title':this.props.app_state.loc['2509bg']/* 'Search Hits.' */, 'details':this.props.app_state.loc['2509bh']/* 'Chart containing the average search hits for objects using that tag.' */, 'size':'l'})}
-                    <div style={{height: 10}}/>
+                    {search_data_filtered.length > 0 && (
+                        <div>
+                            {this.render_detail_item('0')}
+                            {this.render_detail_item('3', {'title':this.props.app_state.loc['2509bg']/* 'Search Hits.' */, 'details':this.props.app_state.loc['2509bh']/* 'Chart containing the average search hits for objects using that tag.' */, 'size':'l'})}
+                            <div style={{height: 10}}/>
 
-                    {this.render_detail_item('6', {'dataPoints':search_data_dps.dps, 'start_time': search_data_dps.starting_time, 'end_time':search_data_dps.ending_time})}
-                    <div style={{height: 10}}/>
-                    {this.render_detail_item('3', {'title':this.props.app_state.loc['2509bi']/* 'Y-Axis: Search Hits.' */, 'details':this.props.app_state.loc['2391']/* 'X-Axis: Time' */, 'size':'s'})}
-                    <div style={{height: 10}}/>
+                            {this.render_detail_item('6', {'dataPoints':search_data_dps.dps, 'start_time': search_data_dps.starting_time, 'end_time':search_data_dps.ending_time})}
+                            <div style={{height: 10}}/>
+                            {this.render_detail_item('3', {'title':this.props.app_state.loc['2509bi']/* 'Y-Axis: Search Hits.' */, 'details':this.props.app_state.loc['2391']/* 'X-Axis: Time' */, 'size':'s'})}
+                            <div style={{height: 10}}/>
 
-                    <Tags font={this.props.app_state.font} page_tags_object={this.state.selected_time_filter_chart_tags_object2} tag_size={'l'} when_tags_updated={this.when_selected_time_filter_chart_tags_object_updated2.bind(this)} theme={this.props.theme}/>
-
+                            <Tags font={this.props.app_state.font} page_tags_object={this.state.selected_time_filter_chart_tags_object2} tag_size={'l'} when_tags_updated={this.when_selected_time_filter_chart_tags_object_updated2.bind(this)} theme={this.props.theme}/>
+                        </div>
+                    )}
                 </div>
             )
         }
@@ -795,14 +798,14 @@ class ViewTagTelemetry extends Component {
 
             if(i==upload_data.length-1){
                 var diff = Date.now() - upload_data[i]['time']
-                var count = Math.floor(diff/30);
+                var count = Math.floor(diff/100);
                 for(var t=0; t<diff; t+=count){
                     data.push(data[data.length-1]*0.999)      
                 }
             }
             else{
                 var diff = upload_data[i+1]['time'] - upload_data[i]['time']
-                var count = Math.floor(diff/30);
+                var count = Math.floor(diff/100);
                 for(var t=0; t<diff; t+=count){
                     data.push(data[data.length-1]*0.999)      
                 }
@@ -817,7 +820,7 @@ class ViewTagTelemetry extends Component {
         var largest = 0;
         var factor = Math.round(data.length/noOfDps) +1;
         for(var i = 0; i < noOfDps; i++) {
-            if(i < 100 && data.length > 200){
+            if(i < 100 && data.length > 200 && true == false){
                 var sum = 0
                 var slice = data.slice(factor * xVal, factor * (xVal+1))
                 for(var j = 0; j < slice.length; j++) {
@@ -838,7 +841,7 @@ class ViewTagTelemetry extends Component {
             }
             // console.log('get_upload_data_datapoints', factor, xVal, original_y_val)
             if(yVal != null){
-                var indicator = number_with_commas(original_y_val)+' '+this.props.app_state.loc['2509bj']/* requests */
+                var indicator = original_y_val < 1000 ? original_y_val : number_with_commas(Math.round(original_y_val))+' '+this.props.app_state.loc['2509bj']/* requests */
                 if(i%(Math.round(noOfDps/3)) == 0 && i != 0 && yVal != 0){
                     dps.push({x: xVal,y: yVal, indexLabel:""+indicator});//
                 }else{
@@ -900,6 +903,43 @@ class ViewTagTelemetry extends Component {
                 transform: 'translate(-50%, -50%)',
                 width: 'auto',
                 height: 30,
+                objectFit: 'contain',
+                opacity: 0.9,
+            },
+        };
+        return(
+            <div>
+                <SkeletonTheme baseColor={this.props.theme['loading_base_color']} highlightColor={this.props.theme['loading_highlight_color']}>
+                    <div style={styles.container}>
+                        <Skeleton style={styles.skeletonBox} />
+                        <img src={this.props.app_state.theme['letter']} alt="" style={styles.centerImage} />
+                    </div>
+                </SkeletonTheme>
+            </div>
+        )
+    }
+
+    render_skeleton_object(){
+        const styles = {
+            container: {
+                position: 'relative',
+                width: '100%',
+                height: 160,
+                borderRadius: '15px',
+                overflow: 'hidden',
+            },
+            skeletonBox: {
+                width: '100%',
+                height: '100%',
+                borderRadius: '15px',
+            },
+            centerImage: {
+                position: 'absolute',
+                top: '50%',
+                left: '50%',
+                transform: 'translate(-50%, -50%)',
+                width: 'auto',
+                height: 60,
                 objectFit: 'contain',
                 opacity: 0.9,
             },

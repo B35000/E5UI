@@ -3345,14 +3345,14 @@ class E5DetailsSection extends Component {
 
             if(i==upload_data.length-1){
                 var diff = Date.now() - upload_data[i]['time']
-                var count = Math.floor(diff/30);
+                var count = Math.floor(diff/100);
                 for(var t=0; t<diff; t+=count){
                     data.push(data[data.length-1]*0.999)      
                 }
             }
             else{
                 var diff = upload_data[i+1]['time'] - upload_data[i]['time']
-                var count = Math.floor(diff/30);
+                var count = Math.floor(diff/100);
                 for(var t=0; t<diff; t+=count){
                     data.push(data[data.length-1]*0.999)      
                 }
@@ -3367,7 +3367,7 @@ class E5DetailsSection extends Component {
         var largest = 0;
         var factor = Math.round(data.length/noOfDps) +1;
         for(var i = 0; i < noOfDps; i++) {
-            if(i < 100 && data.length > 200){
+            if(i < 100 && data.length > 200 && true == false){
                 var sum = 0
                 var slice = data.slice(factor * xVal, factor * (xVal+1))
                 for(var j = 0; j < slice.length; j++) {
@@ -3388,7 +3388,7 @@ class E5DetailsSection extends Component {
             }
             // console.log('get_upload_data_datapoints', factor, xVal, original_y_val)
             if(yVal != null){
-                var indicator = number_with_commas(original_y_val)+' '+this.props.app_state.loc['2509bj']/* requests */
+                var indicator = original_y_val < 1000 ? original_y_val : number_with_commas(Math.round(original_y_val))+' '+this.props.app_state.loc['2509bj']/* requests */
                 if(i%(Math.round(noOfDps/3)) == 0 && i != 0 && yVal != 0){
                     dps.push({x: xVal,y: yVal, indexLabel:""+indicator});//
                 }else{
