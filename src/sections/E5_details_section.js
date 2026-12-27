@@ -3345,13 +3345,15 @@ class E5DetailsSection extends Component {
 
             if(i==upload_data.length-1){
                 var diff = Date.now() - upload_data[i]['time']
-                for(var t=0; t<diff; t+=230000){
+                var count = Math.floor(diff/30);
+                for(var t=0; t<diff; t+=count){
                     data.push(data[data.length-1]*0.999)      
                 }
             }
             else{
                 var diff = upload_data[i+1]['time'] - upload_data[i]['time']
-                for(var t=0; t<diff; t+=230000){
+                var count = Math.floor(diff/30);
+                for(var t=0; t<diff; t+=count){
                     data.push(data[data.length-1]*0.999)      
                 }
             }
@@ -3396,7 +3398,7 @@ class E5DetailsSection extends Component {
             } 
         }
 
-        const chart_starting_time = upload_data[0]['time']
+        const chart_starting_time = upload_data.length == 0 ? Date.now()-(1000*60*60*24) : upload_data[0]['time']
         const chart_ending_time = Date.now()
 
         return { dps, largest, starting_time: chart_starting_time, ending_time: chart_ending_time }

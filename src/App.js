@@ -895,6 +895,7 @@ import TermsOfServicePage from './pages/terms_of_service_page'
 import RequestRefundPage from './pages/request_refund_page'
 import ConfigureSpendStructuresPage from './pages/configure_spend_structures_page'
 import BulkUpdateOrderStatusPage from './pages/bulk_update_order_statuses'
+import ViewTagTelemetry from './pages/view_tag_telemetry'
 
 import english from "./texts/english";
 // import cities from "./resources/cities";
@@ -2222,7 +2223,7 @@ class App extends Component {
     dialog_bottomsheet:false, pay_upcoming_subscriptions_bottomsheet:false, send_receive_coin_bottomsheet:false, pick_file_bottomsheet:false, buy_album_bottomsheet:false, edit_audiopost_bottomsheet:false, is_audio_pip_showing:false, full_audio_bottomsheet:false, add_to_playlist_bottomsheet:false, view_pdf_bottomsheet:false, buy_video_bottomsheet:false, edit_videopost_bottomsheet:false, full_video_bottomsheet:false, edit_nitropost_bottomsheet:false, buy_nitro_storage_bottomsheet:false, configure_nitro_node_bottomsheet:false, dialer_bottomsheet:false, view_notification_log_bottomsheet:false, view_contextual_transfer_bottomsheet:false, edit_poll_bottomsheet:false, view_vote_poll_bottomsheet:false, view_calculate_poll_result_bottomsheet:false, view_stage_creator_payout_result_bottomsheet:false,
     fulfil_auction_bid_bottomsheet:false, view_iframe_link_bottomsheet:false, set_map_location_bottomsheet:false, view_map_location_pins_bottomsheet:false, view_call_interface_bottomsheet:false, view_purchase_credits_bottomsheet:false, view_configure_obligations_bottomsheet:false, exchange_deposit_bottomsheet:false, bridge_ether_bottomsheet:false, send_purchase_request_bottomsheet:false, view_storefront_request_bottomsheet:false, edit_certificate_bottomsheet:false, mint_certificate_bottomsheet:false, transfer_certificate_bottomsheet:false, fractionalize_certificate_bottomsheet:false, transfer_stake_bottomsheet:false, add_stake_bottomsheet:false, coupon_payment_bottomsheet:false, staged_coupon_bottomsheet:false,
     quick_send_bottomsheet:false, edit_crossexchange_bottomsheet: false, crossexchange_swap_bottomsheet:false, bridge_coin_bottomsheet:false, swap_ether_bottomsheet:false, select_certificate_bottomsheet:false, certificate_chain_bottomsheet:false, new_bag_bottomsheet:false,
-    quick_purchase_storage_bottomsheet:false, terms_of_service_bottomsheet:false, assess_certificate_bottomsheet:false, request_refund_bottomsheet:false, view_configure_spend_structures_bottomsheet:false, view_bulk_update_order_statuses_bottomsheet:false,
+    quick_purchase_storage_bottomsheet:false, terms_of_service_bottomsheet:false, assess_certificate_bottomsheet:false, request_refund_bottomsheet:false, view_configure_spend_structures_bottomsheet:false, view_bulk_update_order_statuses_bottomsheet:false, view_tag_telemetry_bottomsheet:false,
 
     syncronizing_progress:0,/* progress of the syncronize loading screen */
     account:null, size:'s', height: window.innerHeight, width: window.innerWidth, beacon_node_enabled:false, country_data:this.get_country_data(),
@@ -3293,7 +3294,7 @@ class App extends Component {
       'ᓚ₍ ^. .^₎',
       '(˵ •̀ ᴗ - ˵ ) ✧',
       'ᕙ(  •̀ ᗜ •́  )ᕗ',
-      '( ｡ •̀ ᴖ •́ ｡)',
+      '(｡ •̀ ᴖ •́ ｡)',
       '৻(  •̀ ᗜ •́  ৻)',
       '( ˶ˆ꒳ˆ˵ )',
       '(¬`‸´¬)',
@@ -5542,6 +5543,7 @@ class App extends Component {
     this.request_refund_page = React.createRef();
     this.view_configure_spend_structures_page = React.createRef();
     this.view_bulk_update_order_statuses_page = React.createRef();
+    this.view_tag_telemetry_page = React.createRef();
 
     this.focused_page = this.getLocale()['1196']/* 'jobs' */
     this.has_gotten_contracts = false;
@@ -6852,7 +6854,7 @@ class App extends Component {
         send_receive_bottomsheet: false, stack_bottomsheet: false, wiki_bottomsheet: false, new_object_bottomsheet: false, view_image_bottomsheet:false, new_store_item_bottomsheet:false, mint_token_bottomsheet:false, transfer_token_bottomsheet:false, enter_contract_bottomsheet: false, extend_contract_bottomsheet: false, exit_contract_bottomsheet:false, new_proposal_bottomsheet:false, vote_proposal_bottomsheet: false, submit_proposal_bottomsheet:false, pay_subscription_bottomsheet:false, cancel_subscription_bottomsheet: false,collect_subscription_bottomsheet: false, modify_subscription_bottomsheet:false, modify_contract_bottomsheet:false, modify_token_bottomsheet:false,exchange_transfer_bottomsheet:false, force_exit_bottomsheet:false, archive_proposal_bottomsheet:false, freeze_unfreeze_bottomsheet:false, authmint_bottomsheet:false, moderator_bottomsheet:false, respond_to_job_bottomsheet:false, view_application_contract_bottomsheet:false, view_transaction_bottomsheet:false, view_transaction_log_bottomsheet:false, add_to_bag_bottomsheet:false, fulfil_bag_bottomsheet:false, view_bag_application_contract_bottomsheet: false, direct_purchase_bottomsheet: false, scan_code_bottomsheet:false, send_job_request_bottomsheet:false, view_job_request_bottomsheet:false, view_job_request_contract_bottomsheet:false, withdraw_ether_bottomsheet: false, edit_object_bottomsheet:false, edit_token_bottomsheet:false, edit_channel_bottomsheet: false, edit_contractor_bottomsheet: false, edit_job_bottomsheet:false, edit_post_bottomsheet: false, edit_storefront_bottomsheet:false, give_award_bottomsheet: false, add_comment_bottomsheet:false, depthmint_bottomsheet:false, searched_account_bottomsheet: false, rpc_settings_bottomsheet:false, confirm_run_bottomsheet:false, edit_proposal_bottomsheet:false, successful_send_bottomsheet:false, view_number_bottomsheet:false, stage_royalties_bottomsheet:false, view_staged_royalties_bottomsheet:false,
         dialog_bottomsheet:false, pay_upcoming_subscriptions_bottomsheet:false, send_receive_coin_bottomsheet:false, pick_file_bottomsheet:false, buy_album_bottomsheet:false, edit_audiopost_bottomsheet:false, is_audio_pip_showing:false, full_audio_bottomsheet:false, add_to_playlist_bottomsheet:false, view_pdf_bottomsheet:false, buy_video_bottomsheet:false, edit_videopost_bottomsheet:false, full_video_bottomsheet:false, edit_nitropost_bottomsheet:false, buy_nitro_storage_bottomsheet:false, configure_nitro_node_bottomsheet:false, dialer_bottomsheet:false, view_notification_log_bottomsheet:false, view_contextual_transfer_bottomsheet:false, edit_poll_bottomsheet:false, view_vote_poll_bottomsheet:false, view_calculate_poll_result_bottomsheet:false, view_stage_creator_payout_result_bottomsheet:false,
         fulfil_auction_bid_bottomsheet:false, view_iframe_link_bottomsheet:false, set_map_location_bottomsheet:false, view_map_location_pins_bottomsheet:false, view_call_interface_bottomsheet:false, view_purchase_credits_bottomsheet:false, view_configure_obligations_bottomsheet:false, exchange_deposit_bottomsheet:false, bridge_ether_bottomsheet:false, send_purchase_request_bottomsheet:false, view_storefront_request_bottomsheet:false, edit_certificate_bottomsheet:false, mint_certificate_bottomsheet:false, transfer_certificate_bottomsheet:false, fractionalize_certificate_bottomsheet:false, transfer_stake_bottomsheet:false, add_stake_bottomsheet:false, coupon_payment_bottomsheet:false, staged_coupon_bottomsheet:false, quick_send_bottomsheet:false, edit_crossexchange_bottomsheet:false, crossexchange_swap_bottomsheet:false, bridge_coin_bottomsheet:false, swap_ether_bottomsheet:false, select_certificate_bottomsheet:false, certificate_chain_bottomsheet:false, new_bag_bottomsheet:false, quick_purchase_storage_bottomsheet:false, terms_of_service_bottomsheet:false, assess_certificate_bottomsheet:false, request_refund_bottomsheet:false,
-        view_configure_spend_structures_bottomsheet:false, view_bulk_update_order_statuses_bottomsheet:false,
+        view_configure_spend_structures_bottomsheet:false, view_bulk_update_order_statuses_bottomsheet:false, view_tag_telemetry_bottomsheet:false,
       })
 
       return cached_state_obj
@@ -9139,6 +9141,7 @@ class App extends Component {
           {this.render_request_refund_bottomsheet()}
           {this.render_view_configure_spend_structures_bottomsheet()}
           {this.render_view_bulk_update_order_statuses_bottomsheet()}
+          {this.render_view_tag_telemetry_bottomsheet()}
 
 
           {this.render_set_map_location_bottomsheet()}
@@ -9968,6 +9971,15 @@ class App extends Component {
   }
 
   when_select_deselect_work_tag(tag, pos){
+    if(pos == 3500){
+      this.show_view_tag_telemetry('?', tag)
+    }
+    else{
+      this.when_select_deselect_work_tag2(tag, pos)
+    }
+  }
+
+  when_select_deselect_work_tag2(tag, pos){
     var clone = this.state.job_section_tags.slice()
     const index = clone.indexOf(tag);
     if (index > -1) { // only splice array when item is found
@@ -9983,6 +9995,15 @@ class App extends Component {
   }
 
   when_select_deselect_explore_tag(tag, pos){
+    if(pos == 3500){
+      this.show_view_tag_telemetry('e', tag)
+    }
+    else{
+      this.when_select_deselect_explore_tag2(tag, pos);
+    }
+  }
+
+  when_select_deselect_explore_tag2(tag, pos){
     var clone = this.state.explore_section_tags.slice()
     const index = clone.indexOf(tag);
     if (index > -1) { // only splice array when item is found
@@ -12532,7 +12553,7 @@ class App extends Component {
       when_rounded_edges_option_changed={this.when_rounded_edges_option_changed.bind(this)} load_targets_obligation_data={this.load_targets_obligation_data.bind(this)} load_target_or_object_accounts_obligation_data={this.load_target_or_object_accounts_obligation_data.bind(this)} get_signature_for_obligation_data={this.get_signature_for_obligation_data.bind(this)} add_fulfil_obligations_transaction_to_stack={this.add_fulfil_obligations_transaction_to_stack.bind(this)} set_emit_tagged_addresses_for_current_run_in_state={this.set_emit_tagged_addresses_for_current_run_in_state.bind(this)} check_for_any_tagged_accounts_in_object={this.check_for_any_tagged_accounts_in_object.bind(this)} when_notifications_permissions_option_changed={this.when_notifications_permissions_option_changed.bind(this)} reload_end_spend_balance={this.reload_end_spend_balance.bind(this)} set_up_socket_connection_and_initialize_listeners={this.set_up_socket_connection_and_initialize_listeners.bind(this)} show_quick_send_bottomsheet={this.show_quick_send_bottomsheet.bind(this)} set_hash={this.set_hash.bind(this)} when_language_selected={this.when_language_selected.bind(this)} remove_content_languag_setting={this.remove_content_languag_setting.bind(this)} when_e5_link_tapped={this.when_e5_link_tapped.bind(this)} fetch_last_transaction_time={this.fetch_last_transaction_time.bind(this)} stop_sharing_with_target={this.stop_sharing_with_target.bind(this)} pause_sharing_on_all={this.pause_sharing_on_all.bind(this)} show_view_map_location_pins={this.show_view_map_location_pins.bind(this)} show_terms_of_service_bottomsheet={this.show_terms_of_service_bottomsheet.bind(this)} when_minimalist_mode_option_changed={this.when_minimalist_mode_option_changed.bind(this)}
       is_minimalist_mode_enabled={this.is_minimalist_mode_enabled.bind(this)}
 
-      when_device_theme_background_pattern_changed={this.when_device_theme_background_pattern_changed.bind(this)}
+      when_device_theme_background_pattern_changed={this.when_device_theme_background_pattern_changed.bind(this)} generate_address_from_seed_being_set={this.generate_address_from_seed_being_set.bind(this)}
       />
     )
   }
@@ -35819,6 +35840,79 @@ class App extends Component {
 
 
 
+  render_view_tag_telemetry_bottomsheet(){
+    if(this.state.view_tag_telemetry_bottomsheet2 != true) return;
+    var os = getOS()
+    return this.renderBottomSheet(
+      this.render_view_tag_telemetry_element(),
+      this.state.view_tag_telemetry_bottomsheet,
+      this.open_view_tag_telemetry_bottomsheet,
+      this.state.height-70
+    )
+  }
+
+  render_view_tag_telemetry_element(){
+    var size = this.getScreenSize();
+    return(
+      <div>
+        <ViewTagTelemetry ref={this.view_tag_telemetry_page} app_state={this.state} get_account_id_from_alias={this.get_account_id_from_alias.bind(this)} view_number={this.view_number.bind(this)} size={size} height={this.state.height} width={this.state.width} theme={this.state.theme} notify={this.prompt_top_notification.bind(this)} show_view_iframe_link_bottomsheet={this.show_view_iframe_link_bottomsheet.bind(this)} when_file_link_tapped={this.when_file_link_tapped.bind(this)} when_e5_link_tapped={this.when_e5_link_tapped.bind(this)} calculate_actual_balance={this.calculate_actual_balance.bind(this)} get_searched_tag_price_data_for_search={this.get_searched_tag_price_data_for_search.bind(this)} when_select_deselect_work_tag2={this.when_select_deselect_work_tag2.bind(this)} when_select_deselect_explore_tag2={this.when_select_deselect_explore_tag2.bind(this)}
+        />
+      </div>
+    )
+  }
+
+  open_view_tag_telemetry_bottomsheet(){
+    this.when_bottomsheet_opened_or_closed('open_view_tag_telemetry_bottomsheet')
+    if(this.state.view_tag_telemetry_bottomsheet == true){
+      //closing
+      this.view_tag_telemetry_bottomsheet = this.view_transaction_page.current?.state;
+
+      this.setState({view_tag_telemetry_bottomsheet: !this.state.view_tag_telemetry_bottomsheet});
+      var me = this;
+      setTimeout(function() {
+        me.setState({view_tag_telemetry_bottomsheet2: false});
+      }, (1 * 1000));
+    }else{
+      //opening
+      this.setState({view_tag_telemetry_bottomsheet2: true});
+      var me = this;
+      setTimeout(function() {
+        if(me.state != null){
+          me.setState({view_tag_telemetry_bottomsheet: !me.state.view_tag_telemetry_bottomsheet});
+
+          if(me.view_tag_telemetry_bottomsheet != null){
+            // me.view_transaction_page.current?.setState(me.view_tag_telemetry_bottomsheet)
+          }
+        }
+      }, (1 * 200));
+    }
+  }
+
+  show_view_tag_telemetry(section, tag){
+    this.open_view_tag_telemetry_bottomsheet()
+    var me = this;
+    setTimeout(function() {
+      if(me.view_tag_telemetry_page.current != null){
+        me.view_tag_telemetry_page.current.set_data(section, tag)
+      }
+    }, (1 * 1100));
+    this.get_searched_tag_price_data_for_search(tag)
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -36631,6 +36725,14 @@ class App extends Component {
 
     await this.wait(3000)
     await this.generate_account_data_for_each_coin(seed)
+  }
+
+  generate_address_from_seed_being_set(added_tags, set_salt, selected_item){
+    if(added_tags.length == 0 || set_salt == 0 || selected_item == 'e') return ''
+    const seed = added_tags.join(' | ') + set_salt + selected_item;
+    var web3_url = this.get_web3_url_from_e5('E35')
+    var account = this.get_account_from_seed(seed, web3_url);
+    return account.address
   }
 
   generate_one_account_for_all_e5s(seed){
@@ -61712,11 +61814,14 @@ class App extends Component {
     const start_time = Date.now() - (70*7*24*60*60*1000)
 
     const tag_price_data = await this.get_tag_price_data(keywords, end_time, start_time, filter_type, filter_languages, filter_states, filter_e5s, false);
+    console.log('get_searched_tag_price_data_for_search', 'tag price data', tag_price_data)
 
     const filter_object_types = []
     const end_time2 = Date.now()
     const start_time2 = Date.now() - (70*7*24*60*60*1000)
     const tag_trend_data = await this.get_tag_trends_data(keywords, end_time2, start_time2, filter_type, filter_languages, filter_states, filter_object_types, false)
+
+    console.log('get_searched_tag_price_data_for_search', 'tag trend data', tag_trend_data)
 
     const processed_trend_data = await this.get_process_tag_trend_data(tag_trend_data)
     const processed_tag_data = await this.process_tag_price_data(tag_price_data)
@@ -66717,6 +66822,7 @@ class App extends Component {
   }
 
   async emit_view_object_event(object_e5_id){
+    if(!this.do_i_have_a_minimum_amount_of_ether_for_indexer_post()) return;
     const viewed_objects_clone = this.state.viewed_objects.slice()
     if(viewed_objects_clone.includes(object_e5_id) || this.state.emit_record_data_view[object_e5_id] != null){
       console.error('emit_view_object_event', 'already viewed object', object_e5_id, viewed_objects_clone.includes(object_e5_id), this.state.emit_record_data_view[object_e5_id])
@@ -66745,6 +66851,7 @@ class App extends Component {
   }
 
   async emit_view_object_events(object_e5_ids){
+    if(!this.do_i_have_a_minimum_amount_of_ether_for_indexer_post()) return;
     const ids = object_e5_ids.filter((id) => {
       return (this.state.emit_record_data_view[id] == null)
     })

@@ -210,7 +210,7 @@ class StackPage extends Component {
         default_upload_limit:(0), custom_gateway_text:'', follow_account_text:'', censor_keyword_text:'', search_identifier:'', stack_size_in_bytes:{}, is_calculating_stack:{}, can_switch_e5s:true, 
         setting_text:'', 
         
-        selected_obligation_year: new Date().getFullYear(), typed_content_language:''
+        selected_obligation_year: new Date().getFullYear(), typed_content_language:'', targeted_wallet_address:''
     };
 
     constructor(props) {
@@ -2533,6 +2533,11 @@ class StackPage extends Component {
                 {is_running == true || (this.props.app_state.did_just_set_wallet == true && this.props.app_state.pre_launch_fetch_loading == true) ? (
                     <div onClick={() => this.when_skeleton_object_clicked(is_running)}>
                         {this.render_small_skeleton_object()}
+                        {this.props.app_state.current_run_hash[this.props.app_state.selected_e5] != null && (
+                            <div>
+                                {this.render_detail_item('10', {'text':this.props.app_state.loc['1593oa']/* 'Your Run is in the Mempool! Tap the loader above to view it in the blockexplorer.' */, 'textsize':'10px', 'font':this.props.app_state.font})}
+                            </div>
+                        )}
                     </div>
                 ) : (
                     <div>
@@ -18450,7 +18455,7 @@ class StackPage extends Component {
     render_wallet_balances_if_any(){
         if(this.props.app_state.did_just_set_wallet == true && this.props.app_state.pre_launch_fetch_loading == true){
             return(
-                <div>
+                <div onClick={() => this.restart_set_wallet_if_stalled()}>
                     {this.render_skeleton_object()}
                 </div>
             )
@@ -18619,8 +18624,9 @@ class StackPage extends Component {
     render_when_set_wallet_button(){
         if(this.props.app_state.did_just_set_wallet == true && this.props.app_state.pre_launch_fetch_loading == true){
             return(
-                <div>
+                <div onClick={() => this.restart_set_wallet_if_stalled()}>
                     {this.render_small_skeleton_object()}
+                    {this.state.targeted_wallet_address != '' && this.render_detail_item('10', {'text':start_and_end(this.state.targeted_wallet_address), 'textsize':'10px', 'font':this.props.app_state.font})}
                 </div>
             )
         }
@@ -18628,6 +18634,7 @@ class StackPage extends Component {
             <div>
                 <div style={{}}>
                     {this.render_detail_item('5',{'text':this.props.app_state.loc['1558']/* 'Set Wallet' */,'action':'when_set_wallet_button_tapped'})}
+                    {this.state.targeted_wallet_address != '' && this.render_detail_item('10', {'text':start_and_end(this.state.targeted_wallet_address), 'textsize':'10px', 'font':this.props.app_state.font})}
                 </div>
             </div>
         )
@@ -18651,6 +18658,9 @@ class StackPage extends Component {
 
     when_thyme_tags_updated(tag_group){
         this.setState({get_wallet_thyme_tags_object: tag_group})
+        setTimeout(() => {
+            this.set_wallet_address_text()
+        }, (500));
     }
 
     get_seed_randomizer_setting_object_updated(tag_obj){
@@ -18659,9 +18669,18 @@ class StackPage extends Component {
 
     when_new_salt_figure_set(number){
         this.setState({set_salt: number})
+        setTimeout(() => {
+            this.set_wallet_address_text()
+        }, (500));
+    }
+
+    restart_set_wallet_if_stalled(){
+        if(this.last_set_wallet_attempt != null && this.last_set_wallet_attempt > Date.now() - (1000*35)) return;
+        this.when_set_wallet_button_tapped()
     }
 
     when_set_wallet_button_tapped(){
+        this.last_set_wallet_attempt = Date.now();
         var selected_item = this.get_selected_item(this.state.get_wallet_thyme_tags_object, this.state.get_wallet_thyme_tags_object['i'].active)
 
         var selected_item_2 = this.get_selected_item(this.state.get_seed_randomizer_setting_object, this.state.get_seed_randomizer_setting_object['i'].active)
@@ -18683,6 +18702,27 @@ class StackPage extends Component {
             }, (1 * 900));
         }
         
+    }
+
+    set_wallet_address_text(){
+        var thyme = this.get_selected_item(this.state.get_wallet_thyme_tags_object, this.state.get_wallet_thyme_tags_object['i'].active)
+        var tags = this.state.added_tags.join(' | ');
+        var salt = this.state.set_salt
+
+        if(thyme == 'e'){
+            thyme = 'a'
+        }
+
+        setTimeout(() => {
+            var current_thyme = this.get_selected_item(this.state.get_wallet_thyme_tags_object, this.state.get_wallet_thyme_tags_object['i'].active)
+            if(current_thyme == 'e'){
+                current_thyme = 'a'
+            }
+            if(this.state.added_tags.join(' | ') == tags && salt == this.state.set_salt && thyme == current_thyme){
+                const address = this.props.generate_address_from_seed_being_set(this.state.added_tags, this.state.set_salt, thyme)
+                this.setState({targeted_wallet_address: address})
+            }
+        }, (900));
     }
 
 
@@ -18709,6 +18749,10 @@ class StackPage extends Component {
             cloned_seed_array.push(typed_word)
             this.setState({added_tags: cloned_seed_array, typed_word:''})
             // this.props.notify('word added', 800)
+            
+            setTimeout(() => {
+                this.set_wallet_address_text()
+            }, (500));
         }
     }
 
@@ -18717,6 +18761,10 @@ class StackPage extends Component {
         var cloned_seed_array = this.state.added_tags.slice()
         cloned_seed_array = cloned_seed_array.concat(entities)
         this.setState({added_tags: cloned_seed_array, typed_word:''})
+
+        setTimeout(() => {
+            this.set_wallet_address_text()
+        }, (500));
     }
 
     delete_entered_seed_word(word, pos){
@@ -18726,6 +18774,10 @@ class StackPage extends Component {
             cloned_seed_array.splice(index, 1); // 2nd parameter means remove one item only
         }
         this.setState({added_tags: cloned_seed_array})
+
+        setTimeout(() => {
+            this.set_wallet_address_text()
+        }, (500));
     }
 
     hasWhiteSpace(s) {
@@ -18781,7 +18833,6 @@ class StackPage extends Component {
             'relativepower':this.props.app_state.loc['2738cx']/* wei */,
         }
     }
-
 
     get_balance_amount_in_ether(){
         const e5 = this.props.app_state.selected_e5 == 'E25' ? 'E35' : this.props.app_state.selected_e5

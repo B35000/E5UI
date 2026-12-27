@@ -2030,7 +2030,19 @@ class ViewGroups extends Component {
             this.props.delete_added_tag(tag, pos)
         }
         else if(action_id == 'select_deselect_tag'){
-            this.props.select_deselect_tag(tag, pos)
+            const me = this;
+            if(Date.now() - this.last_all_click_time < 200){
+                //double tap
+                me.props.select_deselect_tag(tag, 3500)
+                clearTimeout(this.all_timeout);
+            }else{
+                this.all_timeout = setTimeout(function() {
+                    clearTimeout(this.all_timeout);
+                    // single tap
+                    me.props.select_deselect_tag(tag, 0)
+                }, 200);
+            }
+            this.last_all_click_time = Date.now();
         }
         else if(action_id == 'when_contract_exchange_tapped'){
             this.props.when_contract_exchange_tapped(tag, pos, this.props.object)

@@ -681,6 +681,7 @@ class home_page extends Component {
             var navbar_width = this.props.width
             var tag_width = width
             var tag_bar_margin = '0px 0px 0px 0px'
+            var border = '0px solid '+this.props.theme['card_shadow_color']
             if(this.props.app_state.rounded_edges == this.props.app_state.loc['1593lj']/* 'rounded' */){
                 bottom_bar = 61
                 radius = '20px'
@@ -689,6 +690,7 @@ class home_page extends Component {
                 tag_bar_margin = '8px 10px 0px 10px'
                 tag_width = width-20
                 middle -= 8
+                // border = '1px solid '+this.props.theme['card_shadow_color']
             }
             const os = getOS();
             return (
@@ -698,7 +700,7 @@ class home_page extends Component {
                     <div style={{position: 'relative', zIndex: 1, 'width': '100%'}}>
                         <div style={{backgroundImage: `url(${back})` , backgroundRepeat: 'no-repeat', backgroundSize: 'cover', 'overflow-y': 'hidden', 'overflow-x': 'hidden', 'padding':'0px', 'margin':'0px', 'width': '100%'}}>
                             
-                            <div style={{height:top_bar, 'width': tag_width, 'padding':'9px 10px 0px 10px', 'overflow-y': 'hidden', 'overflow-x': 'hidden', backdropFilter: "blur(5px)", WebkitBackdropFilter: "blur(5px)", 'margin':tag_bar_margin}}>
+                            <div style={{height:top_bar, 'width': tag_width, 'padding':'9px 10px 0px 10px', 'overflow-y': 'hidden', 'overflow-x': 'hidden', backdropFilter: "blur(5px)", WebkitBackdropFilter: "blur(5px)", 'margin':tag_bar_margin, border:border}}>
                                 {this.render_top_tag_bar(size, tag_width-7)}
                             </div>
                             
@@ -706,7 +708,7 @@ class home_page extends Component {
                             {os != 'Android' && os != 'iOS' ? this.render_post_details_with_orientation_for_non_touch_screens(middle, width, size) : this.render_post_details_with_orientation(middle, width, size)}
                             <div style={{height:5}}/>
                             
-                            <div style={{height:bottom_bar, width: navbar_width, 'background-color':  navbar_color, 'border-radius': radius, 'padding':'0px 0px 0px 0px', 'margin':navbar_margin, backdropFilter: "blur(5px)", WebkitBackdropFilter: "blur(5px)", 'overflow-y': 'hidden', 'overflow-x': 'hidden'}}>
+                            <div style={{height:bottom_bar, width: navbar_width, 'background-color':  navbar_color, 'border-radius': radius, 'padding':'0px 0px 0px 0px', 'margin':navbar_margin, backdropFilter: "blur(5px)", WebkitBackdropFilter: "blur(5px)", 'overflow-y': 'hidden', 'overflow-x': 'hidden', border: border}}>
                                 {this.render_navbar_button_group(size, navbar_width)}
                             </div>
                             
@@ -734,6 +736,7 @@ class home_page extends Component {
             var navbar_margin = '0px 0px 0px 0px'
             var navbar_width = this.props.width
             var w = this.props.width
+            var border = '0px solid '+this.props.theme['card_shadow_color']
             if(this.props.app_state.rounded_edges == this.props.app_state.loc['1593lj']/* 'rounded' */){
                 bottom_bar = 72
                 radius = '20px'
@@ -743,6 +746,7 @@ class home_page extends Component {
                 w = this.props.width - 20
                 x = 72
                 x += 6;
+                // border = '1px solid '+this.props.theme['card_shadow_color']
             }
 
             const minimalist_mode_enabled = this.props.is_minimalist_mode_enabled() && this.props.app_state.minimalist_mode != 'e'
@@ -763,7 +767,7 @@ class home_page extends Component {
                                 </div>
                                 {minimalist_mode_enabled == false && (
                                     <div style={{position: 'absolute', zIndex: 4, marginTop:this.props.height-x}}>
-                                        <div style={{height:bottom_bar, width:navbar_width, 'background-color': navbar_color,'display':'flex', 'align-items': 'center', 'border-radius': radius, 'padding':'0px 0px 0px 0px', 'margin':navbar_margin, backdropFilter: "blur(5px)", WebkitBackdropFilter: "blur(5px)", 'overflow-y': 'hidden', 'overflow-x': 'hidden'}}>
+                                        <div style={{height:bottom_bar, width:navbar_width, 'background-color': navbar_color,'display':'flex', 'align-items': 'center', 'border-radius': radius, 'padding':'0px 0px 0px 0px', 'margin':navbar_margin, backdropFilter: "blur(5px)", WebkitBackdropFilter: "blur(5px)", 'overflow-y': 'hidden', 'overflow-x': 'hidden', border: border}}>
                                             {this.render_navbar_button_group(size, navbar_width)}
                                         </div>
                                     </div>
@@ -894,17 +898,19 @@ class home_page extends Component {
             var radius = '0px'
             var w = this.props.width
             var tag_width = width
+            var border = '0px solid '+this.props.theme['card_shadow_color']
             if(this.props.app_state.rounded_edges == this.props.app_state.loc['1593lj']/* 'rounded' */){
                 navbar_margin = '8px 10px 0px 10px'
                 var radius = '20px'
                 w = this.props.width-20
                 tag_width = this.props.width-20
                 x += 6;
+                // border = '1px solid '+this.props.theme['card_shadow_color']
             }
             return(
                 <div style={{position: 'relative', minHeight: '100vh'}}>
                     {this.state.page != 'm' && (
-                        <div style={{height:top_bar, width:tag_width, 'padding':'7px 0px 0px 0px', backdropFilter: "blur(5px)", WebkitBackdropFilter: "blur(5px)", 'border-radius': radius, 'margin':navbar_margin,position: 'absolute', zIndex: 5}}>
+                        <div style={{height:top_bar, width:tag_width, 'padding':'7px 0px 0px 0px', backdropFilter: "blur(5px)", WebkitBackdropFilter: "blur(5px)", 'border-radius': radius, 'margin':navbar_margin,position: 'absolute', zIndex: 5, border: border}}>
                             {this.render_top_tag_bar(size, w)}
                         </div>
                     )}
@@ -924,12 +930,14 @@ class home_page extends Component {
             var radius = '0px'
             var w = this.props.width
             var tag_width = width
+            var border = '0px solid '+this.props.theme['card_shadow_color']
             if(this.props.app_state.rounded_edges == this.props.app_state.loc['1593lj']/* 'rounded' */){
                 var radius = '20px'
                 w = this.props.width-20
                 tag_width = this.props.width-20
                 x += 6;
                 navbar_margin = `${this.props.height-x}px 10px 8px 10px`
+                // border = '1px solid '+this.props.theme['card_shadow_color']
             }
             return(
                 <div style={{position: 'relative', minHeight: '100vh'}}>
@@ -942,7 +950,7 @@ class home_page extends Component {
                     </div>
 
                     {this.state.page != 'm' && (
-                        <div style={{height:top_bar, width:tag_width, 'padding':'7px 0px 0px 0px', backdropFilter: "blur(5px)", WebkitBackdropFilter: "blur(5px)", 'border-radius': radius, 'margin':navbar_margin, position: 'absolute', zIndex: 5}}>
+                        <div style={{height:top_bar, width:tag_width, 'padding':'7px 0px 0px 0px', backdropFilter: "blur(5px)", WebkitBackdropFilter: "blur(5px)", 'border-radius': radius, 'margin':navbar_margin, position: 'absolute', zIndex: 5, border: border}}>
                             {this.render_top_tag_bar(size, w)}
                         </div>
                     )}
@@ -973,7 +981,7 @@ class home_page extends Component {
         var back = this.props.theme['background']
         var bar_width = 77
         return(
-            <div className="col-1" style={{'margin':'20px 0px 2px 0px'}}>
+            <div className="col-1" style={{'margin':'20px 0px 2px 0px', border: '0px solid '+this.props.theme['card_shadow_color']}}>
                 <div style={{height:15, width:bar_width, 'background-color': navbar_color,'border-radius': '20px 20px 0px 0px', opacity:0.25}}/>
                 <div style={{height:15, width:bar_width, 'background-color': navbar_color, opacity:0.35,}}/>
                 <div style={{height:15, width:bar_width, 'background-color': navbar_color, opacity:0.55,}}/>

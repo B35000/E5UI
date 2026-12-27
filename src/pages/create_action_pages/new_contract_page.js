@@ -822,7 +822,7 @@ class NewContractPage extends Component {
             default_vote_bounty_split_proportion: bigInt('3e16'),/* 3% */
             max_extend_enter_contract_limit: (60*60*24*120),/* 4m0 */
             default_minimum_end_vote_bounty_amount: bigInt('0'),
-            default_proposal_expiry_duration_limit: (60*60*9), /* 5 hr */
+            default_proposal_expiry_duration_limit: (60*60*18), /* 18 hr */
             max_enter_contract_duration: (60*60*24*120),/* 4 mo */
 
             auto_wait_tags_object:auto_wait,
