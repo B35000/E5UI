@@ -674,7 +674,7 @@ class home_page extends Component {
             );
         }
         else if(size == 'm'){
-            var middle = this.props.height-126;
+            var middle = this.props.height-120;
             var bottom_bar = 65;
             var radius = '0px'
             var navbar_margin = '0px 0px 0px 0px'
@@ -682,6 +682,8 @@ class home_page extends Component {
             var tag_width = width
             var tag_bar_margin = '0px 0px 0px 0px'
             var border = '0px solid '+this.props.theme['card_shadow_color']
+            var top_margin_for_middle = top_bar;
+            var bottom_margin_for_middle = bottom_bar
             if(this.props.app_state.rounded_edges == this.props.app_state.loc['1593lj']/* 'rounded' */){
                 bottom_bar = 61
                 radius = '20px'
@@ -691,6 +693,8 @@ class home_page extends Component {
                 tag_width = width-20
                 middle -= 8
                 // border = '1px solid '+this.props.theme['card_shadow_color']
+                top_margin_for_middle += 9
+                bottom_margin_for_middle = bottom_bar + 4
             }
             const os = getOS();
             return (
@@ -698,20 +702,31 @@ class home_page extends Component {
                 minHeight: '100vh'}}>
                     {is_sharing && this.render_location_pulse()}
                     <div style={{position: 'relative', zIndex: 1, 'width': '100%'}}>
-                        <div style={{backgroundImage: `url(${back})` , backgroundRepeat: 'no-repeat', backgroundSize: 'cover', 'overflow-y': 'hidden', 'overflow-x': 'hidden', 'padding':'0px', 'margin':'0px', 'width': '100%'}}>
-                            
-                            <div style={{height:top_bar, 'width': tag_width, 'padding':'9px 10px 0px 10px', 'overflow-y': 'hidden', 'overflow-x': 'hidden', backdropFilter: "blur(5px)", WebkitBackdropFilter: "blur(5px)", 'margin':tag_bar_margin, border:border}}>
+                        <div style={{backgroundImage: `url(${back})` , backgroundRepeat: 'no-repeat', backgroundSize: 'cover', 'overflow-y': 'hidden', 'overflow-x': 'hidden', 'padding':'0px', 'margin':'0px', 'width': '100%', position: 'absolute', zIndex: 1, 'height':'100%'}}>
+                            {/* <div style={{height:top_bar, 'width': tag_width, 'padding':'9px 10px 0px 10px', 'overflow-y': 'hidden', 'overflow-x': 'hidden', backdropFilter: "blur(5px)", WebkitBackdropFilter: "blur(5px)", 'margin':tag_bar_margin, border:border}}>
                                 {this.render_top_tag_bar(size, tag_width-7)}
-                            </div>
+                            </div> */}
                             
-                            <div style={{height:5}}/>
+                            {/* <div style={{height:5}}/>
                             {os != 'Android' && os != 'iOS' ? this.render_post_details_with_orientation_for_non_touch_screens(middle, width, size) : this.render_post_details_with_orientation(middle, width, size)}
                             <div style={{height:5}}/>
                             
                             <div style={{height:bottom_bar, width: navbar_width, 'background-color':  navbar_color, 'border-radius': radius, 'padding':'0px 0px 0px 0px', 'margin':navbar_margin, backdropFilter: "blur(5px)", WebkitBackdropFilter: "blur(5px)", 'overflow-y': 'hidden', 'overflow-x': 'hidden', border: border}}>
                                 {this.render_navbar_button_group(size, navbar_width)}
+                            </div> */}
+                        </div>
+                        <div style={{position: 'absolute', zIndex: 4, 'width': '100%'}}>
+                            <div style={{height:top_bar, 'width': tag_width, 'padding':'9px 10px 0px 10px', 'overflow-y': 'hidden', 'overflow-x': 'hidden', backdropFilter: "blur(5px)", WebkitBackdropFilter: "blur(5px)", 'margin':tag_bar_margin, border:border}}>
+                                {this.render_top_tag_bar(size, tag_width-7)}
                             </div>
+                        </div>
+                        <div style={{position: 'absolute', zIndex: 2, 'width': '100%'}}>
+                            {os != 'Android' && os != 'iOS' ? this.render_post_details_with_orientation_for_non_touch_screens(middle, width, size, top_margin_for_middle, bottom_margin_for_middle) : this.render_post_details_with_orientation(middle, width, size, top_margin_for_middle, bottom_margin_for_middle)}
+                            <div style={{height:5+top_margin_for_middle}}/>
                             
+                            <div style={{height:bottom_bar, width: navbar_width, 'background-color':  navbar_color, 'border-radius': radius, 'padding':'0px 0px 0px 0px', 'margin':navbar_margin, backdropFilter: "blur(5px)", WebkitBackdropFilter: "blur(5px)", 'overflow-y': 'hidden', 'overflow-x': 'hidden', border: border}}>
+                                {this.render_navbar_button_group(size, navbar_width)}
+                            </div>
                         </div>
                     </div>
                         
@@ -993,9 +1008,9 @@ class home_page extends Component {
         )
     }
 
-    render_post_details_with_orientation_for_non_touch_screens(middle, width, size){
+    render_post_details_with_orientation_for_non_touch_screens(middle, width, size, top_bar, bottom_bar){
         var orientation = this.props.details_orientation;
-        var h = middle
+        var h = middle + bottom_bar
         var w = this.props.width/2
         if(orientation == this.props.app_state.loc['1419']/* 'right' */){
             return(
@@ -1004,7 +1019,7 @@ class home_page extends Component {
                         {this.render_post_list_group(size, h+10, ((width/2)-25))}
                     </div>
 
-                    <div className="col-6" style={{'padding':'3px 1px 0px 0px', 'background-color':this.props.theme['nav_bar_color'], backdropFilter: "blur(5px)", WebkitBackdropFilter: "blur(5px)",'border-radius': '15px', height: (middle), backgroundImage: `${this.props.linear_gradient_text(this.props.theme['nav_bar_color'])}, url(${this.props.get_default_background()})`, backgroundRepeat: 'no-repeat', backgroundSize: 'cover', 'box-shadow': '0px 0px 1px 1px '+this.props.theme['card_shadow_color']}}>
+                    <div className="col-6" style={{'padding':'3px 1px 0px 0px', 'background-color':this.props.theme['nav_bar_color'], backdropFilter: "blur(5px)", WebkitBackdropFilter: "blur(5px)",'border-radius': '15px', height: (middle), backgroundImage: `${this.props.linear_gradient_text(this.props.theme['nav_bar_color'])}, url(${this.props.get_default_background()})`, backgroundRepeat: 'no-repeat', backgroundSize: 'cover', 'box-shadow': '0px 0px 1px 1px '+this.props.theme['card_shadow_color'], marginTop: top_bar}}>
                         {this.render_post_detail_object(size, h, w)}
                     </div>
 
@@ -1013,7 +1028,7 @@ class home_page extends Component {
         }else{
             return(
                 <div className="row" style={{height:middle, width:width-10, 'margin':'0px 0px 0px 0px', 'padding':'0px 0px 0px 15px'}}>
-                    <div className="col-6" style={{'padding':'3px 1px 0px 0px', 'background-color':this.props.theme['nav_bar_color'], backdropFilter: "blur(5px)", WebkitBackdropFilter: "blur(5px)",'border-radius': '15px', height: (middle), backgroundImage: `${this.props.linear_gradient_text(this.props.theme['nav_bar_color'])}, url(${this.props.get_default_background()})`, backgroundRepeat: 'no-repeat', backgroundSize: 'cover', 'box-shadow': '0px 0px 1px 1px '+this.props.theme['card_shadow_color']}}>
+                    <div className="col-6" style={{'padding':'3px 1px 0px 0px', 'background-color':this.props.theme['nav_bar_color'], backdropFilter: "blur(5px)", WebkitBackdropFilter: "blur(5px)",'border-radius': '15px', height: (middle), backgroundImage: `${this.props.linear_gradient_text(this.props.theme['nav_bar_color'])}, url(${this.props.get_default_background()})`, backgroundRepeat: 'no-repeat', backgroundSize: 'cover', 'box-shadow': '0px 0px 1px 1px '+this.props.theme['card_shadow_color'], marginTop: top_bar}}>
                         {this.render_post_detail_object(size, h, w)}
                     </div>
 
@@ -1088,8 +1103,8 @@ class home_page extends Component {
         this.setState({ isDragging: false, dragProgress: 0 });
     };
 
-    render_post_details_with_orientation(middle, width, size) {
-        const h = middle;
+    render_post_details_with_orientation(middle, width, size, top_bar, bottom_bar) {
+        const h = middle + bottom_bar;
         const w = this.props.width / 2;
         const isRight = this.isRightOriented();
         const { dragProgress, isDragging } = this.state;
@@ -1139,6 +1154,7 @@ class home_page extends Component {
                                 boxShadow: '0px 0px 1px 1px ' + this.props.theme['card_shadow_color'],
                                 transform: `translateX(${detailTranslate}%)`,
                                 transition,
+                                marginTop: top_bar,
                             }}
                         >
                             {this.render_post_detail_object(size, h, w)}
@@ -1164,7 +1180,6 @@ class home_page extends Component {
                     touchAction: 'pan-y',
                     padding: '0px 0px 0px 15px'
                 }}>
-
                     <div
                         className="col-6"
                         style={{
@@ -1180,6 +1195,7 @@ class home_page extends Component {
                             boxShadow: '0px 0px 1px 1px ' + this.props.theme['card_shadow_color'],
                             transform: `translateX(${detailTranslate}%)`,
                             transition,
+                            marginTop: top_bar,
                         }}
                     >
                         {this.render_post_detail_object(size, h, w)}
@@ -5701,6 +5717,28 @@ class home_page extends Component {
                 
             )
         }
+        if(this.props.screensize == 'm'){
+            var x = 50;
+            if(this.props.app_state.rounded_edges == this.props.app_state.loc['1593lj']/* 'rounded' */){
+                x += 6;
+            }
+            x += this.get_additional_height()
+
+            return(
+                <div>
+                    {this.render_line_if_enabled()}
+                    <div style={{'position': 'relative'}}>
+                        <div style={{'width':'100%', 'height':'100%','z-index':'0', 'position': 'absolute'}}>
+                            {render_active_page()}
+                        </div>
+                        <div style={{'width':'100%', 'z-index':'2', 'position': 'absolute', marginTop:x, pointerEvents: 'none',}}>
+                            {this.render_search_tags_views(width)}
+                        </div>
+                    </div>
+                </div>
+            )
+        }
+        
         return(
             <div>
                 {this.render_line_if_enabled()}
@@ -5712,7 +5750,6 @@ class home_page extends Component {
                         {this.render_search_tags_views(width)}
                     </div>
                 </div>
-                
             </div>
         )
         

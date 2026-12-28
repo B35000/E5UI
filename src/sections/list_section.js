@@ -1288,7 +1288,7 @@ class PostListSection extends Component {
         if(index == count-1){
             var size = this.props.size;
             if(size == 'l') return;
-            var height = size == 's' ? 100 : 80;
+            var height = 100;
             if(this.props.app_state.homepage_tags_position != this.props.app_state.loc['1593k']/* top */ && size == 's'){
                 height += 50
             }
@@ -1296,9 +1296,21 @@ class PostListSection extends Component {
                 height += 10
             }
             const page = this.props.get_page_id()
-            if(page == '?ee' || page == 'eee'){
+            const coins_page = 'we'+this.props.app_state.loc['1264j']/* 'coins 🪙' */
+            const ethers_page = 'we'+this.props.app_state.loc['1217']/* 'ethers ⚗️' */
+            if(page == coins_page || page == ethers_page){
+                // if(size == 's'){
+                //     height -= 30
+                // }
+                // else 
+                if(size == 'm'){
+                    height += 40
+                }
+            }
+            else if((page == '?ee' || page == 'eee') && size == 's'){
                 height += 70
             }
+            
             const minimalist_mode_enabled = this.props.is_minimalist_mode_enabled() && this.props.app_state.minimalist_mode != 'e'
             if(minimalist_mode_enabled == true){
                 height = 70
@@ -1313,7 +1325,7 @@ class PostListSection extends Component {
         if(index == 0){
             let x = 0
             const orientation = this.props.app_state.homepage_tags_position
-            if(this.props.size == 's' && orientation == this.props.app_state.loc['1593k']/* top */){
+            if((this.props.size == 's' && orientation == this.props.app_state.loc['1593k']/* top */) || this.props.size == 'm'){
                 x += 50
                 if(this.props.app_state.rounded_edges == this.props.app_state.loc['1593lj']/* 'rounded' */){
                     x += 6;
@@ -1330,9 +1342,6 @@ class PostListSection extends Component {
                     />
                 </AnimatePresence>
             )
-            // return(
-            //     <div style={{height: x}}/>
-            // )
         }
     }
 
