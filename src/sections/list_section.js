@@ -491,7 +491,7 @@ class PostListSection extends Component {
         var middle = this.props.height
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
 
         if(tag_id == this.props.app_state.loc['1264i']/* 'wallet-notifications' */){
@@ -1212,7 +1212,7 @@ class PostListSection extends Component {
         var middle = this.props.height
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65
@@ -1287,28 +1287,36 @@ class PostListSection extends Component {
     render_space_if_last_item(index, count){
         if(index == count-1){
             var size = this.props.size;
-            if(size == 'l') return;
             var height = 100;
+            if(size == 'l') height = 30;
             if(this.props.app_state.homepage_tags_position != this.props.app_state.loc['1593k']/* top */ && size == 's'){
                 height += 50
             }
-            if(this.props.app_state.rounded_edges == this.props.app_state.loc['1593lj']/* 'rounded' */){
+            if(this.props.app_state.rounded_edges == this.props.app_state.loc['1593lj']/* 'rounded' */ && size != 'l'){
                 height += 10
             }
             const page = this.props.get_page_id()
             const coins_page = 'we'+this.props.app_state.loc['1264j']/* 'coins 🪙' */
             const ethers_page = 'we'+this.props.app_state.loc['1217']/* 'ethers ⚗️' */
-            if(page == coins_page || page == ethers_page){
-                // if(size == 's'){
-                //     height -= 30
-                // }
-                // else 
+            if(page == coins_page || page == ethers_page || this.props.app_state.minified_content == this.props.app_state.loc['1593fj']/* 'enabled' */){
                 if(size == 'm'){
                     height += 40
+                }
+                else if(size == 'l'){
+                    height += 50
                 }
             }
             else if((page == '?ee' || page == 'eee') && size == 's'){
                 height += 70
+            }
+            
+            const storefront = 'e'+this.props.app_state.loc['1215']/* 'storefront' */
+            const audioport = 'e'+this.props.app_state.loc['1264k']/* 'audioport' */
+            const videoport = 'e'+this.props.app_state.loc['1264p']/* 'videoport' */
+            if(this.props.app_state.explore_display_type == this.props.app_state.loc['1593gw']/* 'image-oriented' */ && (
+                page.startsWith(storefront) || page.startsWith(audioport) || page.startsWith(videoport)
+            )){
+                height += 40
             }
             
             const minimalist_mode_enabled = this.props.is_minimalist_mode_enabled() && this.props.app_state.minimalist_mode != 'e'
@@ -1325,7 +1333,7 @@ class PostListSection extends Component {
         if(index == 0){
             let x = 0
             const orientation = this.props.app_state.homepage_tags_position
-            if((this.props.size == 's' && orientation == this.props.app_state.loc['1593k']/* top */) || this.props.size == 'm'){
+            if((this.props.size == 's' && orientation == this.props.app_state.loc['1593k']/* top */) || this.props.size == 'm' || this.props.size == 'l'){
                 x += 50
                 if(this.props.app_state.rounded_edges == this.props.app_state.loc['1593lj']/* 'rounded' */){
                     x += 6;
@@ -1624,7 +1632,7 @@ class PostListSection extends Component {
         const width = this.state.screen_width
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65
@@ -1876,7 +1884,7 @@ class PostListSection extends Component {
         var middle = this.props.height
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65
@@ -2086,7 +2094,7 @@ class PostListSection extends Component {
         var middle = this.props.height
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65
@@ -2272,7 +2280,7 @@ class PostListSection extends Component {
         var middle = this.props.height
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65
@@ -2432,7 +2440,7 @@ class PostListSection extends Component {
         var middle = this.props.height
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65
@@ -2610,7 +2618,7 @@ class PostListSection extends Component {
         var middle = this.props.height
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65
@@ -2826,7 +2834,7 @@ class PostListSection extends Component {
         var middle = this.props.height
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65
@@ -2994,7 +3002,7 @@ class PostListSection extends Component {
         var width = this.state.screen_width;
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65
@@ -3159,7 +3167,7 @@ class PostListSection extends Component {
         var middle = this.props.height
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65
@@ -3566,7 +3574,7 @@ class PostListSection extends Component {
         var middle = this.props.height
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65
@@ -3797,7 +3805,7 @@ class PostListSection extends Component {
         var middle = this.props.height-153;
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65
@@ -4429,7 +4437,7 @@ class PostListSection extends Component {
         var middle = this.props.height
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65
@@ -4763,7 +4771,7 @@ class PostListSection extends Component {
         var middle = this.props.height
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65
@@ -4980,7 +4988,7 @@ class PostListSection extends Component {
         var middle = this.props.height
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65
@@ -5159,7 +5167,7 @@ class PostListSection extends Component {
         var middle = this.props.height
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65
@@ -5439,7 +5447,7 @@ class PostListSection extends Component {
         var middle = this.props.height
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65
@@ -5745,7 +5753,7 @@ class PostListSection extends Component {
         var middle = this.props.height
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65
@@ -6114,7 +6122,7 @@ class PostListSection extends Component {
         var middle = this.props.height
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         var col = Math.round(400 / 200)
         var w = (this.state.screen_width / 2) - 5
@@ -6262,7 +6270,7 @@ class PostListSection extends Component {
         var middle = this.props.height
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65
@@ -6677,7 +6685,7 @@ return data['data']
         var middle = this.props.height
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65
@@ -6903,7 +6911,7 @@ return data['data']
         var middle = this.props.height
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         var col = Math.round(400 / 200)
         var w = (this.state.screen_width / 2) - 5
@@ -7259,7 +7267,7 @@ return data['data']
         var middle = this.props.height;
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65
@@ -7444,7 +7452,7 @@ return data['data']
         var middle = this.props.height;
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65
@@ -7696,7 +7704,7 @@ return data['data']
         var middle = this.props.height
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65
@@ -7985,7 +7993,7 @@ return data['data']
         var middle = this.props.height
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65
@@ -8138,7 +8146,7 @@ return data['data']
         var middle = this.props.height
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65
@@ -8333,7 +8341,7 @@ return data['data']
         var middle = this.props.height
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65
@@ -8485,7 +8493,7 @@ return data['data']
         var middle = this.props.height
         var size = this.props.size;
         if(size == 'l'){
-            middle = this.props.height-80;
+            middle = this.props.height;
         }
         else if(size == 'm'){
             middle = this.props.height+65

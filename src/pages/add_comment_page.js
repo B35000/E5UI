@@ -1354,6 +1354,14 @@ class AddCommentPage extends Component {
             this.props.notify(this.props.app_state.loc['1041']/* 'Type something.' */, 1700)
             return
         }
+        else if((this.state.entered_image_objects.length > 0 || this.state.entered_pdf_objects.length > 0) && (this.props.app_state.user_account_id['E35'] > 1100 || this.props.app_state.user_account_id['E35'] == 1  || this.props.app_state.user_account_id['E35'] == null)){
+            this.props.notify(this.props.app_state.loc['1042m']/* 'You cant use media as of now.' */, 4000)
+            return;
+        }
+        else if(/!\[.*?\]\(.*?\)/.test(this.state.markdown) == true && this.props.can_sender_include_image_in_markdown() == false){
+            this.props.notify(this.props.app_state.loc['2738au']/* 'You cant use media links in markdown right now.' */, 4000)
+            return;
+        }
         var tx = {};
         var page = this.state.page
 
