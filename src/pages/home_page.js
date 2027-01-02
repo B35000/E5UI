@@ -5685,7 +5685,6 @@ class home_page extends Component {
             if(this.props.app_state.rounded_edges == this.props.app_state.loc['1593lj']/* 'rounded' */){
                 x += 6;
             }
-            x += this.get_additional_height()
 
             return(
                 <div>

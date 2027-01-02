@@ -5882,6 +5882,7 @@ class App extends Component {
     if(this.basic_coin_data_interval != null) clearInterval(this.basic_coin_data_interval);
     if(this.views_interval != null) clearInterval(this.views_interval);
     if(this.block_demand_interval != null) clearInterval(this.block_demand_interval);
+    if(this.pending_block_usage_interval != null) clearInterval(this.pending_block_usage_interval);
 
     this.set_cookies()
     this.delete_data_in_db_when_app_closed()
@@ -5919,6 +5920,7 @@ class App extends Component {
     if(this.basic_coin_data_interval != null) clearInterval(this.basic_coin_data_interval);
     if(this.views_interval != null) clearInterval(this.views_interval);
     if(this.block_demand_interval != null) clearInterval(this.block_demand_interval);
+    if(this.pending_block_usage_interval != null) clearInterval(this.pending_block_usage_interval);
     
     var obj = {'sluggish':1000_000, 'slow':500_000, 'average':290_000, 'fast':90_000}
     obj[this.getLocale()['1421']/* sluggish */] = 1000_000
@@ -5962,6 +5964,7 @@ class App extends Component {
       me.basic_coin_data_interval = setInterval(() => me.load_coin_and_externals_data(), (1000*60*60))
       me.views_interval = setInterval(() => me.load_socket_object_views(), 40*1000)
       me.block_demand_interval = setInterval(() => me.get_and_set_block_demand_levels(), 65*1000)
+      me.pending_block_usage_interval = setInterval(() => me.get_and_set_pending_block_usage(), 13*1000)
     }, (1 * 100));
     
     this.schedule_audio_pip_visibility_because_of_inactivity()
@@ -41198,12 +41201,12 @@ class App extends Component {
     //   method: "txpool_status",
     //   params: []
     // });
-    const tx_count = await web3.eth.getBlockTransactionCount('pending');
-    await this.wait(this.state.web3_delay)
+    // const tx_count = await web3.eth.getBlockTransactionCount('pending');
+    // await this.wait(this.state.web3_delay)
     const pending_block = await web3.eth.getBlock('pending')
     // const pending = parseInt(status.pending, 16)
     // const queued = parseInt(status.queued, 16)
-    const pending = tx_count.toString()
+    const pending = 0/* tx_count.toString() */
     const pending_utilization = ((pending_block.gasUsed * 100) / pending_block.gasLimit)
 
     const pending_block_tx_count = structuredClone(this.state.pending_block_info)
@@ -41240,6 +41243,20 @@ class App extends Component {
     clone[e5] = parseInt(gasPrice)
     if(e5 == 'E35') clone['E25'] = parseInt(gasPrice)
     this.setState({gas_price: clone})
+  }
+
+  get_and_set_pending_block_usage = async () => {
+    const e5 = this.state.selected_e5 == 'E25' ? 'E35' : this.state.selected_e5;
+    const web3 = this.get_web3_instance_from_e5(e5);
+    const pending_block = await web3.eth.getBlock('pending')
+    const pending = 0/* tx_count.toString() */
+    const pending_utilization = ((pending_block.gasUsed * 100) / pending_block.gasLimit)
+
+    const pending_block_tx_count = structuredClone(this.state.pending_block_info)
+    pending_block_tx_count[e5] = { pending, pending_utilization }
+    if(e5 == 'E35') pending_block_tx_count['E25'] = { pending, pending_utilization }
+
+    this.setState({ pending_block_info: pending_block_tx_count })
   }
 
 
