@@ -1316,7 +1316,9 @@ class PostListSection extends Component {
             if(this.props.app_state.explore_display_type == this.props.app_state.loc['1593gw']/* 'image-oriented' */ && (
                 page.startsWith(storefront) || page.startsWith(audioport) || page.startsWith(videoport)
             )){
-                height += 40
+                if(size == 's'){
+                    height += 60
+                }
             }
             
             const minimalist_mode_enabled = this.props.is_minimalist_mode_enabled() && this.props.app_state.minimalist_mode != 'e'

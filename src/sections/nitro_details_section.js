@@ -1569,12 +1569,14 @@ class NitroDetailsSection extends Component {
             purchase_history != null &&
             (Date.now()/1000) - last_purchase_time > (200)
         ){
+            const limit_exceeded = this.has_indexer_storage_purchase_to_usage_ratio_been_exceeded(object)
+            const alpha = limit_exceeded == true ? 0.5 : 1.0
             return(
                 <div>
                     {this.render_detail_item('0')}
                     {this.render_detail_item('3', {'size':'l', 'title':this.props.app_state.loc['c2527ba']/* '🏷️ Buy storage' */, 'details':this.props.app_state.loc['c2527bb']/* 'Acquire storage from the provider in their respective node.' */})}
                     <div style={{height:10}}/>
-                    <div onClick={()=> this.buy_storage(object)}>
+                    <div style={{opacity: alpha}} onClick={()=> this.buy_storage(object)}>
                         {this.render_detail_item('5', {'text':this.props.app_state.loc['c2527ba']/* 'Buy Storage' */, 'action':''},)}
                     </div>
                 </div>
@@ -1582,7 +1584,23 @@ class NitroDetailsSection extends Component {
         }
     }
 
+    has_indexer_storage_purchase_to_usage_ratio_been_exceeded(object){
+        const node_details = this.props.app_state.nitro_node_details[object['e5_id']]
+        const buy_limit = node_details['max_buyable_capacity'];
+        const available_space_in_mbs = parseFloat(node_details['acquired_space']) - parseFloat(node_details['utilized_space'])
+        
+        const ratio_left = this.props.app_state.indexer_storage_purchase_to_usage_ratio.split(':')[0];
+        const ratio_right = this.props.app_state.indexer_storage_purchase_to_usage_ratio.split(':')[1];
+
+        const max_amount = (parseFloat(ratio_right) * parseFloat(buy_limit)) / parseFloat(ratio_left);
+        return available_space_in_mbs > max_amount
+    }
+
     buy_storage(object){
+        if(this.has_indexer_storage_purchase_to_usage_ratio_been_exceeded(object)){
+            this.props.notify(this.props.app_state.loc['c2527eo']/* 'Use what you\'ve already bought first.' */, 6000)
+            return;
+        }
         this.props.show_buy_nitro_storage_bottomsheet(object)
     }
 

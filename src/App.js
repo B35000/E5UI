@@ -2246,7 +2246,7 @@ class App extends Component {
 
     web3:'', e5_address:'',
     
-    sync_steps:(11), qr_code_scanning_page:'clear_purchaase', tag_size:23, title_size:135, nitro_link_size:72, image_size_limit:5_000_000, ipfs_delay:90, web3_delay:2700, max_tags_count:7, indexed_title_size:32, iTransfer_identifier_size:53, upload_object_size_limit:(153*1024), max_candidates_count:23, max_poll_nitro_calculator_count:35, max_input_text_length:1029, max_post_bulk_load_count: 35, fetch_object_time_limit: (1000*60*2), file_load_step_count:23, calculate_creator_payout_time_limit:(1000*60*2), moderator_note_max_length:135, pin_description_size:72, transaction_note_length:65, condition_title_size:65, bag_name_max_length:23, entered_text_max_length:135, can_upload_files:false,
+    sync_steps:(11), qr_code_scanning_page:'clear_purchaase', tag_size:23, title_size:135, nitro_link_size:72, image_size_limit:5_000_000, ipfs_delay:90, web3_delay:2700, max_tags_count:7, indexed_title_size:32, iTransfer_identifier_size:53, upload_object_size_limit:(153*1024), max_candidates_count:23, max_poll_nitro_calculator_count:35, max_input_text_length:1029, max_post_bulk_load_count: 35, fetch_object_time_limit: (1000*60*2), file_load_step_count:23, calculate_creator_payout_time_limit:(1000*60*2), moderator_note_max_length:135, pin_description_size:72, transaction_note_length:65, condition_title_size:65, bag_name_max_length:23, entered_text_max_length:135, can_upload_files:false, indexer_storage_purchase_to_usage_ratio:'1:10',
 
     object_messages:{}, job_responses:{}, contractor_applications:{}, my_applications:[], my_contract_applications:{}, hidden:[], direct_purchases:{}, direct_purchase_fulfilments:{}, my_contractor_applications:{}, award_data:{},
     
@@ -2345,7 +2345,7 @@ class App extends Component {
 
     object_event_loader:{}, contract_obligation_payment_info:{}, certificate_assessments:{}, logged_purchases:{}, is_loading_storefront_refund_requests:{}, storefront_refund_requests:{}, storefront_refund_approvals:{}, storefront_refund_finalizations:{}, backup_file_streaming_data:{}, contract_spend_structure_actions:{},
 
-    bulk_update_progress_data:{}
+    bulk_update_progress_data:{}, pending_block_info:{},
   };
 
   //export NODE_OPTIONS="--max-old-space-size=8192" 
@@ -5881,6 +5881,7 @@ class App extends Component {
     if(this.location_interval != null) clearInterval(this.location_interval);
     if(this.basic_coin_data_interval != null) clearInterval(this.basic_coin_data_interval);
     if(this.views_interval != null) clearInterval(this.views_interval);
+    if(this.block_demand_interval != null) clearInterval(this.block_demand_interval);
 
     this.set_cookies()
     this.delete_data_in_db_when_app_closed()
@@ -5917,6 +5918,7 @@ class App extends Component {
     if(this.location_interval != null) clearInterval(this.location_interval);
     if(this.basic_coin_data_interval != null) clearInterval(this.basic_coin_data_interval);
     if(this.views_interval != null) clearInterval(this.views_interval);
+    if(this.block_demand_interval != null) clearInterval(this.block_demand_interval);
     
     var obj = {'sluggish':1000_000, 'slow':500_000, 'average':290_000, 'fast':90_000}
     obj[this.getLocale()['1421']/* sluggish */] = 1000_000
@@ -5959,6 +5961,7 @@ class App extends Component {
       me.location_interval = setInterval(() => me.broadcast_location_to_target(), 9000)
       me.basic_coin_data_interval = setInterval(() => me.load_coin_and_externals_data(), (1000*60*60))
       me.views_interval = setInterval(() => me.load_socket_object_views(), 40*1000)
+      me.block_demand_interval = setInterval(() => me.get_and_set_block_demand_levels(), 65*1000)
     }, (1 * 100));
     
     this.schedule_audio_pip_visibility_because_of_inactivity()
@@ -7398,6 +7401,13 @@ class App extends Component {
     ]
   }
 
+  get_view_only_countries(){
+    return [
+      // 'all',
+      'United States', 
+    ]
+  }
+
   get_country_code(country){
     const obj = this.get_country_data()
     var data = {}
@@ -7955,6 +7965,18 @@ class App extends Component {
     var user_country = this.get_location_info().userCountry
 
     if(!obj.includes(user_country)){
+      return false
+    }
+    return true
+  }
+
+  is_view_only(){
+    var obj = this.get_view_only_countries();
+    var user_country = this.get_location_info().userCountry
+    if(!obj.includes(user_country)){
+      return false
+    }
+    else if(obj.includes('all') && user_country == 'Kenya'){
       return false
     }
     return true
@@ -12553,7 +12575,7 @@ class App extends Component {
       when_rounded_edges_option_changed={this.when_rounded_edges_option_changed.bind(this)} load_targets_obligation_data={this.load_targets_obligation_data.bind(this)} load_target_or_object_accounts_obligation_data={this.load_target_or_object_accounts_obligation_data.bind(this)} get_signature_for_obligation_data={this.get_signature_for_obligation_data.bind(this)} add_fulfil_obligations_transaction_to_stack={this.add_fulfil_obligations_transaction_to_stack.bind(this)} set_emit_tagged_addresses_for_current_run_in_state={this.set_emit_tagged_addresses_for_current_run_in_state.bind(this)} check_for_any_tagged_accounts_in_object={this.check_for_any_tagged_accounts_in_object.bind(this)} when_notifications_permissions_option_changed={this.when_notifications_permissions_option_changed.bind(this)} reload_end_spend_balance={this.reload_end_spend_balance.bind(this)} set_up_socket_connection_and_initialize_listeners={this.set_up_socket_connection_and_initialize_listeners.bind(this)} show_quick_send_bottomsheet={this.show_quick_send_bottomsheet.bind(this)} set_hash={this.set_hash.bind(this)} when_language_selected={this.when_language_selected.bind(this)} remove_content_languag_setting={this.remove_content_languag_setting.bind(this)} when_e5_link_tapped={this.when_e5_link_tapped.bind(this)} fetch_last_transaction_time={this.fetch_last_transaction_time.bind(this)} stop_sharing_with_target={this.stop_sharing_with_target.bind(this)} pause_sharing_on_all={this.pause_sharing_on_all.bind(this)} show_view_map_location_pins={this.show_view_map_location_pins.bind(this)} show_terms_of_service_bottomsheet={this.show_terms_of_service_bottomsheet.bind(this)} when_minimalist_mode_option_changed={this.when_minimalist_mode_option_changed.bind(this)}
       is_minimalist_mode_enabled={this.is_minimalist_mode_enabled.bind(this)}
 
-      when_device_theme_background_pattern_changed={this.when_device_theme_background_pattern_changed.bind(this)} generate_address_from_seed_being_set={this.generate_address_from_seed_being_set.bind(this)}
+      when_device_theme_background_pattern_changed={this.when_device_theme_background_pattern_changed.bind(this)} generate_address_from_seed_being_set={this.generate_address_from_seed_being_set.bind(this)} is_view_only={this.is_view_only.bind(this)} get_and_set_block_demand_levels={this.get_and_set_block_demand_levels.bind(this)} get_and_set_gas_prices={this.get_and_set_gas_prices.bind(this)}
       />
     )
   }
@@ -12563,6 +12585,7 @@ class App extends Component {
     if(this.is_minimalist_mode_enabled()){
       if(this.state.active_full_stack_snap_point == null || this.state.active_full_stack_snap_point == '55px' || this.state.active_full_stack_snap_point == '0px'){
         this.setState({active_full_stack_snap_point: '705px'})
+        this.get_and_set_block_demand_levels()
       }
       else if(this.state.active_full_stack_snap_point == '705px'){
         if(this.state.minimalist_mode != 'e'){
@@ -12593,6 +12616,7 @@ class App extends Component {
           me.stack_page.current?.run_transactions(true, false)
         }
       }, (1 * 200));
+      this.get_and_set_block_demand_levels()
     }
   }
 
@@ -41134,6 +41158,88 @@ class App extends Component {
 
     // this.load_e5_wallet_icons(e5)
 
+  }
+
+  get_and_set_block_demand_levels = async (should_ignore_gas_prices='') => {
+    const e5 = this.state.selected_e5 == 'E25' ? 'E35' : this.state.selected_e5;
+    if(this.loaded_block_demand_levels != null && this.loaded_block_demand_levels[e5] > Date.now()-(1000*65)){
+      return;
+    }
+    if(this.loaded_block_demand_levels == null) this.loaded_block_demand_levels = {};
+    this.loaded_block_demand_levels[e5] = Date.now()
+    
+    const web3 = this.get_web3_instance_from_e5(e5);
+    const blockNumber = await web3.eth.getBlockNumber()
+    await this.wait(this.state.web3_delay)
+    const last_blocks = [];
+    var count = 30
+    var start = parseInt(blockNumber)-count;
+    if(blockNumber < count){
+      start = 0;
+    }
+    var time = 0
+    for (let i = blockNumber; i > start ; i--) {
+      await this.wait(this.state.web3_delay)
+      var block = await web3.eth.getBlock(i)
+      last_blocks.push(block)
+      if(time == 0){
+        time = parseInt(block.timestamp)
+      }
+      else if(time != parseInt(block.timestamp) && i <= blockNumber-5){
+        break;
+      }
+    }
+
+    const last_blocks_clone = structuredClone(this.state.last_blocks)
+    last_blocks_clone[e5] = last_blocks.slice().reverse()
+    if(e5 == 'E35') last_blocks_clone['E25'] = last_blocks.reverse();
+    await this.wait(this.state.web3_delay)
+    // const status = await web3.currentProvider.request({
+    //   method: "txpool_status",
+    //   params: []
+    // });
+    const tx_count = await web3.eth.getBlockTransactionCount('pending');
+    await this.wait(this.state.web3_delay)
+    const pending_block = await web3.eth.getBlock('pending')
+    // const pending = parseInt(status.pending, 16)
+    // const queued = parseInt(status.queued, 16)
+    const pending = tx_count.toString()
+    const pending_utilization = ((pending_block.gasUsed * 100) / pending_block.gasLimit)
+
+    const pending_block_tx_count = structuredClone(this.state.pending_block_info)
+    pending_block_tx_count[e5] = { pending, pending_utilization }
+    if(e5 == 'E35') pending_block_tx_count['E25'] = { pending, pending_utilization }
+
+    if(should_ignore_gas_prices != 'ignore_gas_prices'){
+      await this.wait(this.state.web3_delay)
+      const gasPrice = await web3.eth.getGasPrice();
+      const clone = structuredClone(this.state.gas_price)
+      clone[e5] = parseInt(gasPrice)
+      if(e5 == 'E35') clone['E25'] = parseInt(gasPrice)
+      this.setState({gas_price: clone})
+    }
+
+    this.setState({
+      last_blocks: last_blocks_clone, 
+      pending_block_info: pending_block_tx_count
+    })
+      
+  }
+
+  get_and_set_gas_prices = async () => {
+    const e5 = this.state.selected_e5 == 'E25' ? 'E35' : this.state.selected_e5;
+    if(this.loaded_block_demand_levels != null && this.loaded_block_demand_levels[e5] > Date.now()-(1000*65)){
+      return;
+    }
+    if(this.loaded_block_demand_levels == null) this.loaded_block_demand_levels = {};
+    this.loaded_block_demand_levels[e5] = Date.now()
+
+    const web3 = this.get_web3_instance_from_e5(e5);
+    const gasPrice = await web3.eth.getGasPrice();
+    const clone = structuredClone(this.state.gas_price)
+    clone[e5] = parseInt(gasPrice)
+    if(e5 == 'E35') clone['E25'] = parseInt(gasPrice)
+    this.setState({gas_price: clone})
   }
 
 

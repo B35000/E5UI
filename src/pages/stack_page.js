@@ -2470,10 +2470,15 @@ class StackPage extends Component {
         var button_opacity = is_running == true ? 0.4 : 1.0
         var button_text = is_running == true ? this.props.app_state.loc['1593cs']/* 'Running...' */ : (this.props.app_state.loc['1456']/* 'Run ' */+this.props.app_state.selected_e5+this.props.app_state.loc['1457']/* ' Transactions' */)
 
+        if(this.props.is_view_only() == true) button_opacity = 0.5;
+
         var estimated_gas_consumption_proportion = ((parseFloat(this.estimated_gas_consumed()) * 100) / parseFloat(this.get_e5_run_limit(this.props.app_state.selected_e5)));
         estimated_gas_consumption_proportion = estimated_gas_consumption_proportion > 100 ? 100 : estimated_gas_consumption_proportion
 
         const balance_e5 = this.props.app_state.selected_e5 == 'E25' ? 'E35' : this.props.app_state.selected_e5
+        const networkd_utilization = this.get_network_utilization_rate_average(this.props.app_state.selected_e5)
+        const pending_count = this.props.app_state.pending_block_info[this.props.app_state.selected_e5]?.pending
+        const pending_utilization = this.props.app_state.pending_block_info[this.props.app_state.selected_e5]?.pending_utilization
         return(
             <div>
                 {this.render_now_calling_message_if_any()}
@@ -2519,10 +2524,19 @@ class StackPage extends Component {
                 <div style={{height:10}}/>
                 {this.render_message_if_calculating_stack_gas_figures()}
 
-                <div style={{'background-color': this.props.theme['card_background_color'], 'box-shadow': '0px 0px 0px 0px '+this.props.theme['card_shadow_color'],'margin': '0px 0px 0px 0px','padding': '10px 5px 5px 5px','border-radius': '8px' }} onClick={() => this.props.view_number({'title':this.props.app_state.loc['1454']/* 'Gas Price' */, 'number':gas_price, 'relativepower':this.props.app_state.loc['2738cx']/* wei */})}>
+                <div style={{'background-color': this.props.theme['card_background_color'], 'box-shadow': '0px 0px 0px 0px '+this.props.theme['card_shadow_color'],'margin': '0px 0px 0px 0px','padding': '10px 5px 5px 5px','border-radius': '8px' }} onClick={() => this.get_and_set_gas_prices()}>
                     {this.render_detail_item('2', { 'style':'l', 'title':this.props.app_state.loc['1454']/* 'Gas Price' */, 'subtitle':this.format_power_figure(gas_price), 'barwidth':this.calculate_bar_width(gas_price), 'number':this.format_account_balance_figure(gas_price), 'barcolor':'#606060', 'relativepower':this.props.app_state.loc['2738cx']/* wei */, })}
 
                     {this.render_detail_item('2', { 'style':'l', 'title':this.props.app_state.loc['1455']/* 'Gas Price in Gwei' */, 'subtitle':this.format_power_figure(gas_price/10**9), 'barwidth':this.calculate_bar_width(gas_price/10**9), 'number':(gas_price/10**9), 'barcolor':'#606060', 'relativepower':'gwei', })}
+                </div>
+                <div style={{height:10}}/>
+
+                <div style={{'background-color': this.props.theme['card_background_color'], 'box-shadow': '0px 0px 0px 0px '+this.props.theme['card_shadow_color'],'margin': '0px 0px 0px 0px','padding': '10px 5px 5px 5px','border-radius': '8px' }} onClick={() => this.get_and_set_block_demand_levels()}>
+                    {this.render_detail_item('2', { 'style':'l', 'title':this.props.app_state.loc['1593oc']/* 'Ether Utilization Rate (Last 5 Blocks).' */, 'subtitle':this.format_power_figure(networkd_utilization), 'barwidth':networkd_utilization+'%', 'number':networkd_utilization+'%', 'barcolor':'', 'relativepower':this.props.app_state.loc['1881']/* proportion */, })}
+
+                    {pending_count != null && this.render_detail_item('2', { 'style':'l', 'title':this.props.app_state.loc['1593od']/* 'Transaction Count in Pending Block.' */, 'subtitle':this.format_power_figure(pending_count), 'barwidth':this.calculate_bar_width(pending_count), 'number':this.format_account_balance_figure(pending_count), 'barcolor':'', 'relativepower':this.props.app_state.loc['1378']/* 'transactions' */, })}
+
+                    {this.render_detail_item('2', { 'style':'l', 'title':this.props.app_state.loc['1593of']/* ''Pending Block Utilization'' */, 'subtitle':this.format_power_figure(pending_utilization), 'barwidth':pending_utilization+'%', 'number':pending_utilization+'%', 'barcolor':'', 'relativepower':this.props.app_state.loc['1881']/* proportion */, })}
                 </div>
 
                 {this.render_arweave_network_fee_if_selected()}
@@ -2552,6 +2566,30 @@ class StackPage extends Component {
                 {this.show_throttled_message_if_throttled()}
             </div>
         )
+    }
+
+    async get_and_set_block_demand_levels(){
+        this.props.notify(this.props.app_state.loc['1593og']/* 'Refreshing Block Usage Info...' */, 3500);
+        await this.props.get_and_set_block_demand_levels('ignore_gas_prices')
+    }
+
+    async get_and_set_gas_prices(){
+        this.props.notify(this.props.app_state.loc['1593oe']/* 'Refreshing Gas Price Info...' */, 3500);
+        await this.props.get_and_set_gas_prices()
+    }
+
+    get_network_utilization_rate_average(e5){
+        var noOfDps = this.props.app_state.last_blocks[e5] == null ? 0 : this.props.app_state.last_blocks[e5].length-1;
+        var total = 0
+        for(var i = 0; i < noOfDps; i++) {
+            if(this.props.app_state.last_blocks[e5][i] != null){
+                const block_gas_used = this.props.app_state.last_blocks[e5][i].gasUsed
+                const block_gas_limit = this.props.app_state.last_blocks[e5][i].gasLimit
+                total += ((block_gas_used * 100) / block_gas_limit)
+            }
+        }
+        if(total == 0) return 0;
+        return (total / noOfDps).toFixed(6)
     }
 
     get_throttled_data(){
@@ -3511,9 +3549,15 @@ class StackPage extends Component {
         }
         else{
             if(!silently){
-                this.props.show_confirm_run_bottomsheet(run_data)
+                if(this.props.is_view_only() == true){
+                    this.props.notify(this.props.app_state.loc['1593ob']/* 'You cant make a run yet.' */, 9000)
+                }else{
+                    this.props.show_confirm_run_bottomsheet(run_data)
+                }
             }else{
-                this.run_transactions(false/* calculate_gas */, true/* silently */)
+                if(this.props.is_view_only() == false){
+                    this.run_transactions(false/* calculate_gas */, true/* silently */)
+                }
             }
             
         }

@@ -233,6 +233,10 @@ class PickFilePage extends Component {
         var formatted_size = this.format_data_size(max_size)
         var fs = formatted_size['size']+' '+formatted_size['unit']
 
+        const object = this.fetch_my_active_nitro()
+        const limit_exceeded = this.has_indexer_storage_purchase_to_usage_ratio_been_exceeded(object)
+        const alpha = limit_exceeded == true ? 0.5 : 1.0
+
         return(
             <div>
                 {this.render_detail_item('4',{'font':this.props.app_state.font, 'textsize':'13px','text':this.render_title_text().replace(/\p{Extended_Pictographic}/gu, '')})}
@@ -244,7 +248,7 @@ class PickFilePage extends Component {
                 <div style={{'padding': '5px'}}>
                     {this.render_open_options_picker_upload_button()}
                 </div>
-                <div style={{'padding': '5px'}} onClick={() => this.open_purchase_storage_space()}>
+                <div style={{'padding': '5px', opacity: alpha}} onClick={() => this.open_purchase_storage_space()}>
                     {this.render_detail_item('5', {'text':this.props.app_state.loc['2961c']/* 'Purchase Storage 💾' */, 'action':''})}
                 </div>
                 <div style={{'margin': '5px 5px 5px 5px'}}>
@@ -275,7 +279,23 @@ class PickFilePage extends Component {
 
     open_purchase_storage_space(){
         const object = this.fetch_my_active_nitro()
+        if(this.has_indexer_storage_purchase_to_usage_ratio_been_exceeded(object)){
+            this.props.notify(this.props.app_state.loc['c2527eo']/* 'Use what you\'ve already bought first.' */, 6000)
+            return;
+        }
         this.props.show_quick_purchase_storage_bottomsheet(object)
+    }
+
+    has_indexer_storage_purchase_to_usage_ratio_been_exceeded(object){
+        const node_details = this.props.app_state.nitro_node_details[object['e5_id']]
+        const buy_limit = node_details['max_buyable_capacity'];
+        const available_space_in_mbs = parseFloat(node_details['acquired_space']) - parseFloat(node_details['utilized_space'])
+        
+        const ratio_left = this.props.app_state.indexer_storage_purchase_to_usage_ratio.split(':')[0];
+        const ratio_right = this.props.app_state.indexer_storage_purchase_to_usage_ratio.split(':')[1];
+
+        const max_amount = (parseFloat(ratio_right) * parseFloat(buy_limit)) / parseFloat(ratio_left);
+        return available_space_in_mbs > max_amount
     }
 
     fetch_my_active_nitro(){
